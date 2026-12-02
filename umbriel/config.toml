@@ -148,7 +148,7 @@ scroll_factor = 0.5
 # Focus can follow the pointer across tiled, floating, and pinned windows.
 #
 [input.focus]
-follows_mouse = true
+follows_mouse = "sloppy"
 
 # Confine touch input to one display.
 #
@@ -330,13 +330,13 @@ default_pinned = true
 # background_render = true
 
 # Named scratchpads can launch an application when toggled while empty.
-[[scratchpad]]
-name = "music"
-spawn_when_empty = "spotify"
-
-[[window_rule]]
-match.app_id = "^spotify$"
-default_scratchpad = "music"
+# [[scratchpad]]
+# name = "music"
+# spawn_when_empty = "spotify"
+#
+# [[window_rule]]
+# match.app_id = "^spotify$"
+# default_scratchpad = "music"
 
 # Give scratchpad windows their own border colors.
 # [[window_rule]]
@@ -385,3 +385,7 @@ action = "overview-open"
 # effect = "workspace_wipe"
 # duration_ms = 300
 # curve = "easeout"
+
+[environment]
+QT_QPA_PLATFORMTHEME = "kde"
+
