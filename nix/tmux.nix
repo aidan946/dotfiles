@@ -35,6 +35,7 @@
       set -g set-clipboard on
       set -g detach-on-destroy off
       set -g renumber-windows on
+      set -g window-status-current-style default
 
       bind -n S-left prev
       bind -n S-right next

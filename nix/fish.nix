@@ -11,7 +11,6 @@
       fish_config theme choose catppuccin-mocha --color-theme=dark
 
       carapace _carapace | source
-      eval (opam env)
       zoxide init fish | source
       mise activate fish | source
     '';

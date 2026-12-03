@@ -41,7 +41,7 @@
     pixi
     nixd
     nixfmt
-    opam
+    roc
 
     ast-grep
     fd
