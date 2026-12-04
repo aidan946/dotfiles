@@ -44,6 +44,7 @@ local parsers = {
   'python',
   'query',
   'regex',
+  'roc',
   'ruby',
   'rust',
   'scss',

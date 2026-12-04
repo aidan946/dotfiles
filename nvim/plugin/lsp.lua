@@ -112,7 +112,6 @@ local servers = {
     },
   },
   nixd = {},
-  ocaml_lsp = {},
   ols = {},
   ruby_lsp = {},
   ruff = {},
@@ -130,7 +129,6 @@ local ensure_installed = {
   'gopls',
   'kdlfmt',
   'lua-language-server',
-  'ocaml-lsp',
   'ols',
   'ruff',
   'ruby-lsp',
@@ -175,3 +173,10 @@ vim.lsp.config('lua_ls', {
 })
 
 vim.lsp.enable 'gleam'
+
+vim.lsp.config('roc', {
+  cmd = { 'roc', 'experimental-lsp' },
+  filetypes = { 'roc' },
+  root_markers = { 'main.roc', '.git' },
+})
+vim.lsp.enable 'roc'

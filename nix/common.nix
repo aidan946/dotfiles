@@ -39,6 +39,7 @@
     zoxide
 
     pixi
+    uv
     nixd
     nixfmt
     roc
@@ -51,6 +52,7 @@
 
     codecrafters-cli
     exercism
+    bootdev-cli
   ];
 
   home.file = {
