@@ -68,6 +68,7 @@
     ./bash.nix
     ./fish.nix
     ./ghostty.nix
+    ./herdr.nix
     ./kitty.nix
     ./nushell.nix
     ./starship.nix

@@ -3,7 +3,12 @@
 {
   home.homeDirectory = "/home/aidan";
 
-  imports = [ ../nix/common.nix ];
+  imports = [
+    ../nix/common.nix
+    ../nix/mango.nix
+    ../nix/noctalia.nix
+    ../nix/umbriel.nix
+  ];
 
   nixpkgs.config.allowUnfree = true;
   home.packages = with pkgs; [
