@@ -27,6 +27,7 @@
     carapace
     eza
     git
+    herdr
     jjui
     jujutsu
     lazysql

@@ -92,7 +92,6 @@ let
         action = "window-close";
         repeat = false;
       };
-      "Mod+Escape" = "session-quit";
       "Mod+Shift+Escape" = {
         action = "shortcuts-inhibit-toggle";
         allow_when_inhibited = true;
@@ -261,7 +260,9 @@ let
           title = "^(Picture-in-Picture|Picture in picture)$";
         };
         default_floating = true;
+        default_focused = false;
         default_maximize = false;
+        default_pinned = true;
         default_position = {
           x = 20;
           y = 20;

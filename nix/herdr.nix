@@ -1,7 +1,6 @@
 {
   programs.herdr = {
     enable = true;
-    package = null;
     mutableSettings = true;
     settings = {
       onboarding = false;
