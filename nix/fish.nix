@@ -13,6 +13,7 @@
       carapace _carapace | source
       zoxide init fish | source
       mise activate fish | source
+      opam env --shell fish | source
     '';
   };
 

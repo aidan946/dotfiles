@@ -39,11 +39,11 @@
     vim
     zoxide
 
+    opam
     pixi
-    uv
     nixd
     nixfmt
-    roc
+    uv
 
     ast-grep
     fd
@@ -82,6 +82,7 @@
     settings.user = {
       name = "Aidan";
       email = "aidanstevens90@gmail.com";
+      init.defaultBranch = "main";
     };
   };
 

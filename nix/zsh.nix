@@ -28,6 +28,7 @@
       eval "$(mise hook-env -s zsh)"
 
       eval "$(zoxide init zsh)"
+      eval "$(opam env --shell zsh)"
     '';
   };
 

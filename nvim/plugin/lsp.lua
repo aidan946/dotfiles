@@ -112,6 +112,7 @@ local servers = {
     },
   },
   nixd = {},
+  ocamllsp = {},
   ols = {},
   ruby_lsp = {},
   ruff = {},

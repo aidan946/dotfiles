@@ -25,6 +25,7 @@ let
         vrr = "disabled";
         tearing = true;
         workspaces = 5;
+        workspace_axis = "horizontal";
       };
       DP-3 = {
         mode = "3440x1440@144";
@@ -37,9 +38,11 @@ let
         tearing = true;
         focus_at_startup = true;
         workspaces = 5;
+        workspace_axis = "horizontal";
       };
       eDP-1 = {
         workspaces = 5;
+        workspace_axis = "horizontal";
         scale = 1.25;
       };
     };
@@ -49,6 +52,13 @@ let
       };
       shadow = {
         enabled = false;
+      };
+    };
+    animation = {
+      workspaces = {
+        style = "slide";
+        # spring:<damping>,<stiffness> — higher stiffness settles faster (docs example uses 800)
+        curve = "spring:1,1200";
       };
     };
     input = {

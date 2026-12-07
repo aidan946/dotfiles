@@ -19,6 +19,7 @@
       eval "$(mise hook-env -s bash)"
 
       eval "$(zoxide init bash)"
+      eval "$(opam env --shell bash)"
     '';
   };
 
