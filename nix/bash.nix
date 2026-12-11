@@ -10,6 +10,8 @@
     };
 
     initExtra = ''
+      export PATH="$HOME/.config/emacs/bin:$PATH"
+
       source <(carapace _carapace bash)
 
       eval "$(/opt/homebrew/bin/brew shellenv)"

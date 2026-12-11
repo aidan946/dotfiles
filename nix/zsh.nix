@@ -19,6 +19,8 @@
     };
 
     initContent = ''
+      export PATH="$HOME/.config/emacs/bin:$PATH"
+
       source <(carapace _carapace zsh)
 
       eval "$(/opt/homebrew/bin/brew shellenv)"

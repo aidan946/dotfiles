@@ -54,6 +54,19 @@
     shellcheck
     shfmt
 
+    beam29Packages.expert
+    eslint_d
+    gopls
+    kdlfmt
+    lua-language-server
+    ols
+    ruff
+    rust-analyzer
+    stylua
+    vscode-langservers-extracted
+    vtsls
+    zls
+
     codecrafters-cli
     exercism
     bootdev-cli

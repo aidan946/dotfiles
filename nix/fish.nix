@@ -27,6 +27,7 @@
     "$HOME/.nix-profile/bin"
     "$HOME/.nix-profile/etc/bin"
     "$HOME/.local/bin"
+    "$HOME/.config/emacs/bin"
     "$HOME/.cabal/bin"
     "$HOME/.ghcup/bin"
   ];

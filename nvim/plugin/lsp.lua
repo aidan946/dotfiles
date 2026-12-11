@@ -1,8 +1,6 @@
 vim.pack.add {
   'https://github.com/folke/lazydev.nvim',
   'https://github.com/neovim/nvim-lspconfig',
-  'https://github.com/mason-org/mason.nvim',
-  'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim',
   'https://github.com/j-hui/fidget.nvim',
   'https://github.com/rachartier/tiny-code-action.nvim',
   'https://github.com/rachartier/tiny-inline-diagnostic.nvim',
@@ -117,25 +115,6 @@ local servers = {
   vtsls = {},
   zls = {},
 }
-
-local ensure_installed = {
-  'clangd',
-  'eslint_d',
-  'eslint-lsp',
-  'expert',
-  'gopls',
-  'kdlfmt',
-  'lua-language-server',
-  'ols',
-  'ruff',
-  'rust-analyzer',
-  'stylua',
-  'vtsls',
-  'zls',
-}
-
-require('mason').setup()
-require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
 for name, server in pairs(servers) do
   vim.lsp.config(name, server)
