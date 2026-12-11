@@ -1,4 +1,5 @@
 (package! catppuccin-theme)
+(package! ultra-scroll)
 
 (package! gleam-ts-mode)
 (package! roc-ts-mode)

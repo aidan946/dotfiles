@@ -50,22 +50,7 @@
     fzf
     ripgrep
     tree-sitter
-
-    shellcheck
-    shfmt
-
-    beam29Packages.expert
-    eslint_d
-    gopls
-    kdlfmt
-    lua-language-server
-    ols
-    ruff
-    rust-analyzer
-    stylua
-    vscode-langservers-extracted
-    vtsls
-    zls
+    html-tidy
 
     codecrafters-cli
     exercism
@@ -74,6 +59,7 @@
 
   home.file = {
     ".config/doom".source = ../doom;
+    ".config/mise/conf.d/dotfiles.toml".source = ../mise/dotfiles.toml;
     ".config/nvim/after".source = ../nvim/after;
     ".config/nvim/lua".source = ../nvim/lua;
     ".config/nvim/plugin".source = ../nvim/plugin;

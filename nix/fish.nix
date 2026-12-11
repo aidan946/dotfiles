@@ -7,6 +7,7 @@
     };
     interactiveShellInit = ''
       set -g fish_greeting
+      fish_add_path --global --path $HOME/.config/emacs/bin
 
       fish_config theme choose catppuccin-mocha --color-theme=dark
 
@@ -28,6 +29,8 @@
     "$HOME/.nix-profile/etc/bin"
     "$HOME/.local/bin"
     "$HOME/.config/emacs/bin"
+    "$HOME/.local/share/mise/shims"
+    "$HOME/.opam/default/bin"
     "$HOME/.cabal/bin"
     "$HOME/.ghcup/bin"
   ];

@@ -19,11 +19,21 @@
       :n "H" #'centaur-tabs-backward
       :n "L" #'centaur-tabs-forward)
 
-(set-eglot-client! '(elixir-mode elixir-ts-mode heex-ts-mode) '("expert" "--stdio"))
-(set-eglot-client! '(nix-mode nix-ts-mode) '("nixd"))
-(set-eglot-client! 'gleam-ts-mode '("gleam" "lsp"))
-(set-eglot-client! 'roc-ts-mode '("roc" "experimental-lsp"))
-(set-eglot-client! 'templ-ts-mode '("templ" "lsp"))
+(after! lsp-mode
+  (pcase-dolist (`(,id ,modes ,command)
+                 '(("elixir" (elixir-mode elixir-ts-mode heex-ts-mode) ("expert" "--stdio"))
+                   ("nix"    (nix-mode nix-ts-mode) ("nixd"))
+                   ("gleam"  (gleam-ts-mode) ("gleam" "lsp"))
+                   ("roc"    (roc-ts-mode)   ("roc" "experimental-lsp"))
+                   ("templ"  (templ-ts-mode) ("templ" "lsp"))))
+    (dolist (mode modes)
+      (add-to-list 'lsp-language-id-configuration (cons mode id)))
+    (lsp-register-client
+     (make-lsp-client
+      :new-connection (lsp-stdio-connection command)
+      :activation-fn (lsp-activate-on id)
+      :server-id (intern (concat "my-" id))
+      :priority 10))))  ; win over lsp-mode's built-in clients
 
 (use-package! gleam-ts-mode
   :mode "\\.gleam\\'")
@@ -40,12 +50,26 @@
              templ-ts-mode-local-vars-hook)
            :append #'lsp!)
 
+(use-package! ultra-scroll
+  :init
+  (setq scroll-conservatively 101
+        scroll-margin 0)
+  :config
+  (ultra-scroll-mode 1))
+
 
 (setq org-directory "~/org/")
+;; Load obsidian only for notes in the vault: loading and indexing it is slow
 (use-package! obsidian
-  :hook (doom-first-file . global-obsidian-mode)
+  :defer t
   :init
-  (setopt obsidian-directory "~/obsidian/personal"))
+  (setopt obsidian-directory "~/obsidian/personal")
+  (add-hook! 'markdown-mode-hook
+    (defun +obsidian-enable-in-vault-h ()
+      (when (and buffer-file-name
+                 (file-in-directory-p buffer-file-name "~/obsidian/personal"))
+        (require 'obsidian)
+        (obsidian-mode 1)))))
 
 (setq shell-file-name (executable-find "zsh"))
 (setq-default vterm-shell "/etc/profiles/per-user/aidan/bin/fish"
