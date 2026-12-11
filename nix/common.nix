@@ -32,7 +32,7 @@
     jujutsu
     lazysql
     lazygit
-    neovim
+    # neovim
     starship
     superfile
     tmux
@@ -50,6 +50,9 @@
     fzf
     ripgrep
     tree-sitter
+
+    shellcheck
+    shfmt
 
     codecrafters-cli
     exercism
@@ -74,6 +77,7 @@
     ./nushell.nix
     ./starship.nix
     ./tmux.nix
+    ./zellij.nix
     ./zsh.nix
   ];
 

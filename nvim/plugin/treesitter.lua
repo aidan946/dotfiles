@@ -45,13 +45,11 @@ local parsers = {
   'query',
   'regex',
   'roc',
-  'ruby',
   'rust',
   'scss',
   'sql',
   'svelte',
   'templ',
-  'tmux',
   'tsx',
   'typescript',
   'typst',
@@ -65,24 +63,44 @@ local parsers = {
 
 require('nvim-treesitter').install(parsers)
 
+local filetypes = {}
+for _, lang in ipairs(parsers) do
+  vim.list_extend(filetypes, vim.treesitter.language.get_filetypes(lang))
+end
+
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = parsers,
-  callback = function(event)
-    if event.match ~= 'minifiles' then
-      vim.treesitter.start()
-    end
+  pattern = filetypes,
+  callback = function()
+    pcall(vim.treesitter.start)
   end,
 })
 
 require('nvim-treesitter-textobjects').setup {
-  move = {
-    enable = true,
-    set_jumps = true,
-    keys = {
-      goto_next_start = { [']f'] = '@function.outer', [']c'] = '@class.outer', [']a'] = '@parameter.inner' },
-      goto_next_end = { [']F'] = '@function.outer', [']C'] = '@class.outer', [']A'] = '@parameter.inner' },
-      goto_previous_start = { ['[f'] = '@function.outer', ['[c'] = '@class.outer', ['[a'] = '@parameter.inner' },
-      goto_previous_end = { ['[F'] = '@function.outer', ['[C'] = '@class.outer', ['[A'] = '@parameter.inner' },
-    },
-  },
+  move = { set_jumps = true },
 }
+
+local move = function(fn, query, desc)
+  return function()
+    require('nvim-treesitter-textobjects.move')[fn](query, 'textobjects')
+  end, desc
+end
+
+local moves = {
+  { ']f', 'goto_next_start', '@function.outer', 'Next function start' },
+  { ']c', 'goto_next_start', '@class.outer', 'Next class start' },
+  { ']a', 'goto_next_start', '@parameter.inner', 'Next parameter start' },
+  { ']F', 'goto_next_end', '@function.outer', 'Next function end' },
+  { ']C', 'goto_next_end', '@class.outer', 'Next class end' },
+  { ']A', 'goto_next_end', '@parameter.inner', 'Next parameter end' },
+  { '[f', 'goto_previous_start', '@function.outer', 'Previous function start' },
+  { '[c', 'goto_previous_start', '@class.outer', 'Previous class start' },
+  { '[a', 'goto_previous_start', '@parameter.inner', 'Previous parameter start' },
+  { '[F', 'goto_previous_end', '@function.outer', 'Previous function end' },
+  { '[C', 'goto_previous_end', '@class.outer', 'Previous class end' },
+  { '[A', 'goto_previous_end', '@parameter.inner', 'Previous parameter end' },
+}
+
+for _, m in ipairs(moves) do
+  local rhs, desc = move(m[2], m[3], m[4])
+  vim.keymap.set({ 'n', 'x', 'o' }, m[1], rhs, { desc = desc })
+end

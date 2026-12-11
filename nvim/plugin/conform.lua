@@ -14,7 +14,6 @@ require('conform').setup {
     end
   end,
   formatters_by_ft = {
-    eruby = { 'erb_format' },
     lua = { 'stylua' },
     ocaml = { 'ocamlformat' },
     ocamlinterface = { 'ocamlformat' },

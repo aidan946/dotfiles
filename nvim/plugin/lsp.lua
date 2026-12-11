@@ -89,8 +89,6 @@ vim.diagnostic.config {
   virtual_text = false,
 }
 
-local capabilities = require('blink.cmp').get_lsp_capabilities()
-
 local servers = {
   clangd = {},
   eslint = {
@@ -114,7 +112,6 @@ local servers = {
   nixd = {},
   ocamllsp = {},
   ols = {},
-  ruby_lsp = {},
   ruff = {},
   rust_analyzer = {},
   vtsls = {},
@@ -123,7 +120,6 @@ local servers = {
 
 local ensure_installed = {
   'clangd',
-  'erb-formatter',
   'eslint_d',
   'eslint-lsp',
   'expert',
@@ -132,7 +128,6 @@ local ensure_installed = {
   'lua-language-server',
   'ols',
   'ruff',
-  'ruby-lsp',
   'rust-analyzer',
   'stylua',
   'vtsls',
@@ -143,7 +138,6 @@ require('mason').setup()
 require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
 for name, server in pairs(servers) do
-  server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
   vim.lsp.config(name, server)
   vim.lsp.enable(name)
 end

@@ -3,15 +3,6 @@ vim.pack.add {
   'https://github.com/saghen/blink.compat',
   'https://github.com/nvim-mini/mini.snippets',
 }
-local capabilities = require('blink.cmp').get_lsp_capabilities()
-
-vim.api.nvim_create_autocmd('User', {
-  pattern = 'BlinkCmpLua',
-  callback = function()
-    vim.opt_completeopt = { 'menu', 'menuone', 'noselect' }
-  end,
-})
-
 local make_stop = function()
   local au_opts = { pattern = '*:n', once = true }
   au_opts.callback = function()
@@ -26,7 +17,6 @@ vim.api.nvim_create_autocmd('User', opts)
 
 require 'blink.compat'
 
-local gen_loader = require('mini.snippets').gen_loader
 require('mini.snippets').setup {}
 
 require('blink.cmp').setup {

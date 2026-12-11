@@ -12,7 +12,7 @@ require('snacks').setup {
     timeout = 3000,
   },
   quickfile = { enabled = true },
-  picker = { endabled = false },
+  picker = { enabled = true },
   scratch = { enabled = false },
   scope = { enabled = true },
   statuscolumn = { enabled = true },

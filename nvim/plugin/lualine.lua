@@ -1,7 +1,4 @@
 vim.pack.add { 'https://github.com/nvim-lualine/lualine.nvim' }
-local lualine_require = require 'lualine_require'
-lualine_require.require = require
-
 vim.g.lualine_laststatus = vim.o.laststatus
 if vim.fn.argc(-1) > 0 then
   vim.o.statusline = ' '
@@ -17,5 +14,4 @@ require('lualine').setup {
     globalstatus = vim.o.laststatus == 3,
     disabled_filetypes = { statusline = { 'dashboard', 'alpha', 'ministarter' } },
   },
-  extensions = { 'lazy' },
 }
