@@ -19,8 +19,6 @@ zls = "latest"
 "npm:vscode-langservers-extracted" = "latest"
 
 # formatters and linters
-ruff = "latest"
-black = "latest"
 shellcheck = "latest"
 shfmt = "latest"
 stylua = "latest"
@@ -30,8 +28,11 @@ stylua = "latest"
 "npm:stylelint" = "latest"
 
 # extras used by Doom modules
-pipenv = "latest"
-"pipx:pytest" = "latest"
 "go:github.com/fatih/gomodifytags" = "latest"
 "go:github.com/cweill/gotests/gotests" = "latest"
 "go:github.com/x-motemen/gore/cmd/gore" = "latest"
+
+# acp servers
+"npm:@agentclientprotocol/claude-agent-acp" = "latest"
+"npm:@agentclientprotocol/codex-acp" = "latest"
+"npm:pi-acp" = "latest"

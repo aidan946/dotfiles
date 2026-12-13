@@ -1,10 +1,15 @@
+;;; $DOOMDIR/packages.el -*- lexical-binding: t; no-byte-compile: t -*-
+
 (package! catppuccin-theme)
-(package! ultra-scroll)
 
-(package! gleam-ts-mode)
-(package! roc-ts-mode)
-(package! templ-ts-mode)
-(package! kdl-mode)
+(package! ocaml-eglot)
 
-(package! obsidian)
+(package! gleam-ts-mode
+  :recipe (:host github
+           :repo "gleam-lang/gleam-mode"
+           :branch "main"
+           :files ("gleam-ts-*.el")))
 
+(package! shell-maker)
+(package! acp)
+(package! agent-shell)

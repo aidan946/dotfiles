@@ -1,4 +1,4 @@
-{ pkgs, lib, inputs, ... }:
+{ pkgs, ... }:
 
 {
   home.homeDirectory = "/home/aidan";
@@ -22,11 +22,6 @@
   dconf.settings = {
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
-    };
-    # GTK apps (Emacs) read these instead of the compositor's repeat settings
-    "org/gnome/desktop/peripherals/keyboard" = {
-      delay = lib.hm.gvariant.mkUint32 200;
-      repeat-interval = lib.hm.gvariant.mkUint32 25;
     };
   };
 
