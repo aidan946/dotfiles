@@ -1,4 +1,9 @@
-{ pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   home.username = "aidan";
@@ -58,7 +63,8 @@
   ];
 
   home.file = {
-    ".config/doom".source = ../doom;
+    ".config/doom".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/doom";
     ".config/mise/conf.d/dotfiles.toml".source = ../mise/dotfiles.toml;
     ".config/nvim/after".source = ../nvim/after;
     ".config/nvim/lua".source = ../nvim/lua;
