@@ -29,7 +29,6 @@
     fish
     nushell
 
-    carapace
     eza
     git
     herdr
@@ -38,7 +37,6 @@
     lazysql
     lazygit
     # neovim
-    starship
     superfile
     tmux
     vim
@@ -80,7 +78,6 @@
     ./herdr.nix
     ./kitty.nix
     ./nushell.nix
-    ./starship.nix
     ./tmux.nix
     ./zellij.nix
     ./zsh.nix
