@@ -267,7 +267,7 @@ let
       }
       {
         match = {
-          title = "^(Picture-in-Picture|Picture in picture)$";
+          title = "^Picture[ -]in[ -][Pp]icture$";
         };
         default_floating = true;
         default_focused = false;
