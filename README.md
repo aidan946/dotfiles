@@ -1,29 +1,43 @@
 # Dotfiles
 
-Keep this checkout at `~/dotfiles`. Doom, Zed, iNiR and Neovim’s package lock use that path. The root flake pins Nixpkgs and Home Manager for all three systems.
+To install on a fresh machine.
 
-## Apply a configuration
+## 1. Install Nix and clone
 
-Run the command for your host from the repository root with Nix flakes enabled.
+Skip the Nix install on NixOS.
 
-| Host | Command |
+```sh
+sh <(curl -L https://nixos.org/nix/install) --daemon
+```
+
+```sh
+git clone https://github.com/aidan946/dotfiles.git ~/dotfiles
+```
+
+```sh
+cd ~/dotfiles
+```
+
+On NixOS without Git, run `nix-shell -p git` first.
+
+## 2. Apply the config
+
+| Machine | Command |
 | --- | --- |
-| Standalone Linux | `home-manager switch --flake .#aidan` |
-| macOS | `sudo darwin-rebuild switch --flake .#aidan` |
-| NixOS with hardware settings in /etc/nixos | `sudo nixos-rebuild switch --flake .#aidan-nixos --impure` |
+| Linux laptop | `nix --extra-experimental-features 'nix-command flakes' run home-manager -- switch --flake .#aidan@laptop` |
+| Linux desktop | `nix --extra-experimental-features 'nix-command flakes' run home-manager -- switch --flake .#aidan@desktop` |
+| macOS | `sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin -- switch --flake .#aidan` |
+| NixOS | `sudo nixos-rebuild switch --flake .#aidan-nixos --impure` |
 
-NixOS also accepts a Git-tracked `nixos/hardware-configuration.nix` for pure builds. Keep the machine’s actual filesystem and boot settings. Niri is the default session and Plasma remains available.
+After the first run, use `home-manager switch --flake .` on Linux and `sudo darwin-rebuild switch --flake .#aidan` on macOS.
 
-Standalone Linux uses the host’s Mise, Neovim 0.13, Emacs, terminals and desktop programs. Run `mise install` after activation to install the editor tools. OCaml uses an OPAM switch with `ocaml-lsp-server` and `ocamlformat`. To use Fish as your login shell, ensure its executable is listed in `/etc/shells` and run `chsh -s "$(command -v fish)"` from Bash or Zsh.
+## 3. Finish setup
 
-## Configuration ownership
+| Step | Command |
+| --- | --- |
+| Install editor tools | `mise install` |
+| Allow fish as a login shell | `command -v fish \| sudo tee -a /etc/shells` |
+| Switch to fish | `chsh -s "$(command -v fish)"` |
 
-- Shared packages, session paths, Git identity and `OBSIDIAN_VAULT` live in [common.nix](nix/common.nix).
-- [workspaces.nix](nix/workspaces.nix) shares workspace numbers, directions and startup commands between Mango and Umbriel.
-- [desktop.nix](nix/desktop.nix) links the editable Zed files and the current [iNiR profile](niri/inir/config.kdl) on standalone Linux. Install iNiR separately for its startup scripts. [niri/config.kdl](niri/config.kdl) is the alternate profile. Noctalia manages the generated theme separately.
-- Home Manager backs up conflicting files with a `.backup` suffix. Compare existing backups before another migration.
-- Neovim writes plugin revisions directly to [nvim/nvim-pack-lock.json](nvim/nvim-pack-lock.json). Restart Neovim after switching generations.
-
-## Check changes
-
-Build without switching with `nix build --no-link .#homeConfigurations.aidan.activationPackage`. After switching, validate the installed desktop configuration with `mango -p`, `umbriel config validate`, `niri validate`, `noctalia config validate` and `zellij setup --check`.
+- On standard linux, install Mise, Neovim 0.13, Emacs and iNiR with the system package manager before step 2.
+- For OCaml, run `opam install ocaml-lsp-server ocamlformat` in your OPAM switch.

@@ -1,16 +1,11 @@
 {
   pkgs,
   inputs,
-  config,
   ...
 }:
 
 {
   home.homeDirectory = "/home/aidan";
-
-  # Neovim 0.12 only reads the lockfile from its config directory.
-  xdg.configFile."nvim/nvim-pack-lock.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/nvim/nvim-pack-lock.json";
 
   imports = [ ../nix/common.nix ];
 

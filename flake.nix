@@ -30,6 +30,17 @@
       ...
     }:
     let
+      mkHome =
+        profile:
+        home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          modules = [
+            ./home-manager/home.nix
+            profile
+          ];
+        };
+      laptop = mkHome ./home-manager/laptop.nix;
+      desktop = mkHome ./home-manager/desktop.nix;
       integrated = home: {
         home-manager = {
           useGlobalPkgs = true;
@@ -40,9 +51,12 @@
       };
     in
     {
-      homeConfigurations.aidan = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        modules = [ ./home-manager/home.nix ];
+      homeConfigurations = {
+        "aidan@aidan-linux-laptop" = laptop;
+        "aidan@aidan-linux-desktop" = desktop;
+        "aidan@laptop" = laptop;
+        "aidan@desktop" = desktop;
+        aidan = laptop; # Preserve the existing standalone laptop command.
       };
 
       darwinConfigurations.aidan = nix-darwin.lib.darwinSystem {

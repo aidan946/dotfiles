@@ -1,10 +1,7 @@
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
--- Neovim 0.12 uses a fixed path under stdpath('config').
-if vim.fn.exists '+packlockfile' == 1 then
-  vim.o.packlockfile = '~/dotfiles/nvim/nvim-pack-lock.json'
-end
+vim.o.packlockfile = '~/dotfiles/nvim/nvim-pack-lock.json'
 
 vim.g.have_nerd_font = true
 

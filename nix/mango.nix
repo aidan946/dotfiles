@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, machine, ... }:
 
 let
   inherit (import ./workspaces.nix) autostart directions numbers;
@@ -137,18 +137,6 @@ let
       numlock_on = 1;
       xkb_rules_layout = "au";
       xkb_rules_options = "caps:escape";
-      # Trackpad
-      # need relogin to make it apply
-      disable_trackpad = 0;
-      tap_to_click = 1;
-      tap_and_drag = 1;
-      drag_lock = 1;
-      trackpad_natural_scrolling = 1;
-      trackpad_scroll_factor = "0.5";
-      trackpad_disable_while_typing = 1;
-      trackpad_left_handed = 0;
-      trackpad_middle_button_emulation = 0;
-      swipe_min_threshold = 1;
       # mouse
       # need relogin to make it apply
       mouse_natural_scrolling = 0;
@@ -162,17 +150,27 @@ let
       scratchpad_width_ratio = "0.8";
       scratchpad_height_ratio = "0.9";
       border_px = 4;
+    }
+    // lib.optionalAttrs machine.laptop {
+      # Trackpad
+      # need relogin to make it apply
+      disable_trackpad = 0;
+      tap_to_click = 1;
+      tap_and_drag = 1;
+      drag_lock = 1;
+      trackpad_natural_scrolling = 1;
+      trackpad_scroll_factor = "0.5";
+      trackpad_disable_while_typing = 1;
+      trackpad_left_handed = 0;
+      trackpad_middle_button_emulation = 0;
+      swipe_min_threshold = 1;
     };
     exec_once = autostart;
     env = [
       # Environment
       "QT_QPA_PLATFORMTHEME,kde"
     ];
-    monitor_rule = [
-      "name:DP-2,width:1920,height:1080,refresh:239.761,x:3440,y:360"
-      "name:DP-3,width:3440,height:1440,refresh:144.001,x:0,y:0"
-      "name:eDP-1,scale:1.25"
-    ];
+    monitor_rule = machine.mangoMonitors;
     tag_rule = map (n: "id:${n},layout_name:dwindle") numbers;
     bind = [
       # ---------------------------------------------------------------- apps / session
@@ -202,9 +200,8 @@ let
     ]
     ++ directional "SUPER+CTRL" "focusmon"
     ++ directional "SUPER+CTRL+SHIFT" "tagmon"
+    ++ lib.optional (!machine.laptop) "SUPER+SHIFT,p,spawn_shell,~/.config/mango/toggle-monitors.sh"
     ++ [
-      # turn external monitors off/on (umbriel: dpms-off)
-      "SUPER+SHIFT,p,spawn_shell,~/.config/mango/toggle-monitors.sh"
       # ---------------------------------------------------------------- window state
       "SUPER,v,togglefloating,"
       "SUPER,p,toggleglobal,"
@@ -288,7 +285,7 @@ let
       "SUPER,UP,focusdir,left"
       "SUPER,DOWN,focusdir,right"
     ];
-    gesturebind = [
+    gesturebind = lib.optionals machine.laptop [
       # Gesture Bindings
       "none,left,3,focusdir,left"
       "none,right,3,focusdir,right"
@@ -367,13 +364,4 @@ in
     )
     + "\n";
 
-  xdg.configFile."mango/toggle-monitors.sh" = {
-    executable = true;
-    text = ''
-      #!/bin/sh
-      # Toggle both desktop monitors (DP-3 + DP-2) using mango's built-in toggle_monitor.
-      mmsg dispatch toggle_monitor,DP-3
-      mmsg dispatch toggle_monitor,DP-2
-    '';
-  };
 }

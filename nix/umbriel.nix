@@ -1,5 +1,6 @@
 {
   config,
+  machine,
   pkgs,
   lib,
   ...
@@ -53,39 +54,7 @@ let
       autostart = autostart ++ [ "systemctl --user start emacs.service emacs-notes.service" ];
       show_cheatsheet = false;
     };
-    output = {
-      DP-2 = {
-        mode = "1920x1080@239.761";
-        position = [
-          3440
-          360
-        ];
-        scale = 1.0;
-        vrr = "disabled";
-        tearing = true;
-        workspaces = 9;
-        workspace_axis = "horizontal";
-      };
-      DP-3 = {
-        mode = "3440x1440@144";
-        position = [
-          0
-          0
-        ];
-        scale = 1.0;
-        vrr = "disabled";
-        tearing = true;
-        focus_at_startup = true;
-        layout.mode = "scrolling";
-        workspaces = 9;
-        workspace_axis = "horizontal";
-      };
-      eDP-1 = {
-        workspaces = 9;
-        workspace_axis = "horizontal";
-        scale = 1.25;
-      };
-    };
+    output = machine.umbrielOutputs;
     appearance = {
       border_width = 2;
       corner_radius = 8;
@@ -117,14 +86,16 @@ let
       mouse = {
         accel_profile = "flat";
       };
+      focus = {
+        follows_mouse = "sloppy";
+      };
+    }
+    // lib.optionalAttrs machine.laptop {
       touchpad = {
         tap = true;
         natural_scroll = true;
         left_handed = false;
         scroll_factor = 0.5;
-      };
-      focus = {
-        follows_mouse = "sloppy";
       };
     };
     keybinds =
@@ -135,7 +106,7 @@ let
           action = "spawn kitty";
           repeat = false;
         };
-        "Mod+Shift+B" = once "spawn noctalia msg bar-toggle default eDP-1";
+        "Mod+Shift+B" = once "spawn noctalia msg bar-toggle default ${machine.primary}";
         "Mod+B" = {
           action = "spawn zen-browser";
           repeat = false;

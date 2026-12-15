@@ -52,7 +52,4 @@ include "config.d/90-user-extra.kdl"
 
 include optional=true "noctalia.kdl"
 
-output "eDP-1" {
-    mode "2256x1504@60.001"
-    scale 1.25
-}
+include optional=true "outputs.kdl"
