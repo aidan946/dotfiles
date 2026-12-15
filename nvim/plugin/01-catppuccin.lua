@@ -1,7 +1,7 @@
 vim.pack.add { { src = 'https://github.com/catppuccin/nvim', name = 'catppuccin' } }
 
 -- Keep generated data outside Home Manager's read-only lua/ and plugin/ trees.
-local path = vim.fs.joinpath(vim.fs.dirname(vim.fn.stdpath 'config'), 'noctalia/generated/terminal.json')
+local path = vim.fs.joinpath(vim.fs.dirname(vim.fn.stdpath 'config'), 'noctalia/generated/syntax.json')
 local previous
 local function apply_palette()
   local file = io.open(path, 'r')
@@ -18,7 +18,24 @@ local function apply_palette()
       palette = colors
     end
   end
-  require('catppuccin').setup { transparent_background = true, color_overrides = { all = palette } }
+  -- The statusline's normal mode follows the wallpaper accent rather than blue.
+  local accent = palette.accent
+  palette.accent = nil
+  require('catppuccin').setup {
+    transparent_background = true,
+    color_overrides = { all = palette },
+    integrations = {
+      lualine = {
+        all = function()
+          if not accent then return {} end
+          return {
+            normal = { a = { bg = accent }, b = { fg = accent } },
+            inactive = { a = { fg = accent } },
+          }
+        end,
+      },
+    },
+  }
   vim.cmd.colorscheme 'catppuccin-nvim'
   previous = contents
 end

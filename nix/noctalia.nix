@@ -8,6 +8,7 @@
 let
   # Use the same roles for the Catppuccin integrations in Neovim and tmux.
   color = role: "{{colors.${role}.default.hex}}";
+  shade = role: filter: "{{colors.${role}.default.hex | ${filter}}}";
   palette = lib.mapAttrs (_: color) {
     base = "terminal_background";
     mantle = "surface_container_low";
@@ -36,6 +37,32 @@ let
     rosewater = "secondary";
     peach = "terminal_bright_yellow";
   };
+  # Code highlighting takes its hues from the ANSI colours, which keep six
+  # distinct hues (tinted by the wallpaper). Only the pastel Material accents
+  # stay on the slots that rarely colour code, so every name gets its own hue.
+  syntaxPalette =
+    palette
+    // lib.mapAttrs (_: color) {
+      mauve = "terminal_normal_magenta";
+      pink = "terminal_bright_magenta";
+      lavender = "tertiary";
+      flamingo = "primary";
+      maroon = "terminal_bright_red";
+      sapphire = "terminal_bright_blue";
+    }
+    # Material's surface tones sit within a few percent of the background, so
+    # line numbers, indent guides and statusline sections nearly vanish. Step
+    # the neutrals off the background as Catppuccin does instead.
+    // lib.mapAttrs (_: shade "terminal_background") {
+      crust = "darken 3";
+      mantle = "darken 2";
+      surface0 = "lighten 8";
+      surface1 = "lighten 16";
+      surface2 = "lighten 24";
+      overlay0 = "lighten 34";
+      overlay1 = "lighten 44";
+      overlay2 = "lighten 54";
+    };
   tmuxName =
     name:
     if name == "base" then
@@ -58,6 +85,16 @@ let
     terminal_palette = template "palette.json" "noctalia/generated/terminal.json" (
       builtins.toJSON palette
     );
+    # Neovim and Emacs feed this to Catppuccin. tmux, Zellij and other UI keep
+    # the shared palette, so their accent stays the wallpaper's primary colour.
+    syntax_palette =
+      template "syntax.json" "noctalia/generated/syntax.json" (
+        # accent is the wallpaper's primary colour, for UI such as the statusline.
+        builtins.toJSON (syntaxPalette // { accent = color "primary"; })
+      )
+      // {
+        post_hook = "for s in server notes; do emacsclient -s $s -e '(my/apply-noctalia-palette)' >/dev/null 2>&1 || true; done";
+      };
     tmux_palette =
       template "tmux.conf" "tmux/themes/noctalia.conf" (
         lib.concatStringsSep "\n" (
@@ -142,13 +179,60 @@ let
               "border.focused" = palette.mauve;
               "element.selected" = color "terminal_selection_bg";
               "element.hover" = palette.surface1;
-              syntax = {
-                keyword.color = palette.mauve;
-                function.color = palette.blue;
-                string.color = palette.green;
-                type.color = palette.yellow;
-                comment.color = palette.overlay0;
-              };
+              syntax =
+                let
+                  c = color: { inherit color; };
+                in
+                with syntaxPalette;
+                {
+                  keyword = c mauve;
+                  function = c blue;
+                  "function.builtin" = c peach;
+                  constructor = c sapphire;
+                  string = c green;
+                  "string.escape" = c pink;
+                  "string.regex" = c pink;
+                  "string.special" = c pink;
+                  "string.special.symbol" = c flamingo;
+                  type = c yellow;
+                  enum = c yellow;
+                  constant = c peach;
+                  number = c peach;
+                  boolean = c peach;
+                  operator = c sky;
+                  property = c lavender;
+                  attribute = c yellow;
+                  variable = c text;
+                  "variable.special" = c red;
+                  "variable.parameter" = c maroon;
+                  label = c sapphire;
+                  tag = c mauve;
+                  namespace = c lavender;
+                  preproc = c pink;
+                  embedded = c text;
+                  punctuation = c overlay2;
+                  "punctuation.bracket" = c overlay2;
+                  "punctuation.delimiter" = c overlay2;
+                  "punctuation.special" = c sky;
+                  "punctuation.list_marker" = c teal;
+                  title = c blue // {
+                    font_weight = 700;
+                  };
+                  link_text = c blue;
+                  link_uri = c sapphire;
+                  emphasis = c red // {
+                    font_style = "italic";
+                  };
+                  "emphasis.strong" = c red // {
+                    font_weight = 700;
+                  };
+                  comment = c overlay0 // {
+                    font_style = "italic";
+                  };
+                  "comment.doc" = c overlay1 // {
+                    font_style = "italic";
+                  };
+                };
             };
           }
         ];
@@ -157,6 +241,19 @@ let
   };
 in
 {
+  home.activation.vesktopNoctaliaTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    settings="${config.xdg.configHome}/vesktop/settings/settings.json"
+    if [ ! -s "$settings" ]; then
+      run mkdir -p "$(dirname "$settings")"
+      run sh -c 'echo "{}" > "$1"' _ "$settings"
+    fi
+    if ! ${pkgs.jq}/bin/jq -e '(.enabledThemes // []) | index("noctalia.theme.css")' "$settings" >/dev/null; then
+      tmp="$(mktemp)"
+      ${pkgs.jq}/bin/jq '.enabledThemes = ((.enabledThemes // []) + ["noctalia.theme.css"])' "$settings" > "$tmp"
+      run mv "$tmp" "$settings"
+    fi
+  '';
+
   programs.noctalia = {
     enable = true;
     package = null;
@@ -289,7 +386,6 @@ in
         templates = {
           user = userTemplates;
           builtin_ids = [
-            "emacs"
             "gtk3"
             "gtk4"
             "hyprland"

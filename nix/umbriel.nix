@@ -15,6 +15,10 @@ let
   };
 
   emacsClient = "emacsclient --alternate-editor=";
+  openCapture = pkgs.writeShellScript "open-capture" ''
+    systemctl --user start emacs-notes.service
+    exec emacsclient -s notes -e "(my/capture)"
+  '';
 
   settings = {
     # Noctalia rewrites this sibling file when the wallpaper changes.
@@ -25,7 +29,7 @@ let
         "vicinae server"
         "noctalia"
         "dbus-update-activation-environment --systemd --all"
-        "systemctl --user start emacs.service"
+        "systemctl --user start emacs.service emacs-notes.service"
         "wl-paste --type text --watch cliphist store"
       ];
       show_cheatsheet = false;
@@ -358,9 +362,9 @@ let
         default_pinned = true;
       }
       (scratchpadRule "music" "^[Ss]potify$")
-      (scratchpadRule "discord" "^[Dd]iscord$")
+      (scratchpadRule "discord" "^([Dd]iscord|vesktop)$")
       {
-        match.title = "^Obsidian Capture$";
+        match.app_id = "^emacs-notes$";
         default_scratchpad = "notes";
         default_floating_size_px = {
           width = 680;
@@ -419,11 +423,11 @@ let
       {
         name = "notes";
         hide_when_empty = true;
-        spawn_when_empty = "${emacsClient} -e \"(my/capture)\"";
+        spawn_when_empty = "${openCapture}";
       }
       {
         name = "discord";
-        spawn_when_empty = "discord";
+        spawn_when_empty = "vesktop";
       }
       {
         name = "music";
@@ -445,6 +449,17 @@ in
     Categories=Development;TextEditor;
     StartupWMClass=Emacs
   '';
+
+  systemd.user.services.emacs-notes = {
+    Unit.Description = "Emacs daemon for quick notes capture";
+    Service = {
+      Type = "notify";
+      # x-resource-name becomes the Wayland app id of frames this daemon makes.
+      ExecStart = "/usr/bin/emacs --fg-daemon=notes --eval \"(setq x-resource-name \\\"emacs-notes\\\")\"";
+      SuccessExitStatus = 15;
+      Restart = "on-failure";
+    };
+  };
 
   xdg.configFile."umbriel/config.toml".source = toml.generate "umbriel-config.toml" settings;
 }

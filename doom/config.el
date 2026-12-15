@@ -11,10 +11,34 @@
 
 (setq doom-font (font-spec :family "Maple Mono" :size 22 :weight 'regular))
 
-(setq catppuccin-flavor 'mocha)
-(setq doom-theme (if (file-readable-p (expand-file-name "noctalia-theme.el" custom-theme-directory))
-                     'noctalia
-                   'catppuccin))
+(defvar my/noctalia-syntax-file
+  (expand-file-name "noctalia/generated/syntax.json"
+                    (or (getenv "XDG_CONFIG_HOME") "~/.config"))
+  "Wallpaper palette Noctalia writes in Catppuccin's colour names.")
+
+(defun my/noctalia-palette ()
+  "Return the generated palette as an alist, or nil when there is none."
+  (when (file-readable-p my/noctalia-syntax-file)
+    (ignore-errors
+      (with-temp-buffer
+        (insert-file-contents my/noctalia-syntax-file)
+        (json-parse-buffer :object-type 'alist)))))
+
+;; Catppuccin keeps a defined value for its palette, so setting it before the
+;; theme loads recolours every face. Without a palette it stays stock Mocha.
+(when-let* ((palette (my/noctalia-palette)))
+  (setq catppuccin-mocha-colors palette))
+
+(defun my/apply-noctalia-palette ()
+  "Reload Catppuccin with the current wallpaper palette."
+  (interactive)
+  (when-let* ((palette (my/noctalia-palette)))
+    (setq catppuccin-mocha-colors palette)
+    (when (memq 'catppuccin custom-enabled-themes)
+      (load-theme 'catppuccin t))))
+
+(setq catppuccin-flavor 'mocha
+      doom-theme 'catppuccin)
 
 (setq display-line-numbers-type 'relative)
 
@@ -38,27 +62,29 @@
 
 ;;; TODO comments
 
+;; Follow the palette: these refresh whenever a theme loads.
+(defun my/hl-todo-colors-h ()
+  (when (fboundp 'catppuccin-color)
+    (let ((faces '(("TODO" . blue) ("FIXME" . red) ("FIX" . red) ("BUG" . red)
+                   ("HACK" . peach) ("WARN" . yellow) ("WARNING" . yellow)
+                   ("NOTE" . green) ("INFO" . green) ("PERF" . mauve)
+                   ("TEST" . pink) ("REVIEW" . teal) ("DEPRECATED" . peach))))
+      (setq hl-todo-keyword-faces
+            (mapcar (lambda (face) (cons (car face) (catppuccin-color (cdr face))))
+                    faces))
+      (custom-set-faces `(hl-todo ((t :foreground ,(catppuccin-color 'base) :weight bold))))
+      (dolist (buffer (buffer-list))
+        (with-current-buffer buffer
+          (when (bound-and-true-p hl-todo-mode)
+            (hl-todo-mode -1)
+            (hl-todo-mode 1)))))))
+(add-hook 'doom-load-theme-hook #'my/hl-todo-colors-h)
+
 (after! hl-todo
   (setq hl-todo-color-background t
         hl-todo-highlight-punctuation ":"
-        hl-todo-wrap-movement t
-        hl-todo-keyword-faces
-        '(("TODO"       . "#89b4fa")
-          ("FIXME"      . "#f38ba8")
-          ("FIX"        . "#f38ba8")
-          ("BUG"        . "#f38ba8")
-          ("HACK"       . "#fab387")
-          ("WARN"       . "#f9e2af")
-          ("WARNING"    . "#f9e2af")
-          ("NOTE"       . "#a6e3a1")
-          ("INFO"       . "#a6e3a1")
-          ("PERF"       . "#cba6f7")
-          ("TEST"       . "#f5c2e7")
-          ("REVIEW"     . "#94e2d5")
-          ("DEPRECATED" . "#fab387"))))
-
-(custom-set-faces!
-  '(hl-todo :foreground "#1e1e2e" :weight bold))
+        hl-todo-wrap-movement t)
+  (my/hl-todo-colors-h))
 
 ;;; Shells
 
