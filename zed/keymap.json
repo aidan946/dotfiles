@@ -65,8 +65,14 @@
       "shift-tab": "editor::Backtab",
       "ctrl-k ctrl-q": "editor::Rewrap",
       "ctrl-k q": "editor::Rewrap",
-      "ctrl-backspace": ["editor::DeleteToPreviousWordStart", { "ignore_newlines": false, "ignore_brackets": false }],
-      "ctrl-delete": ["editor::DeleteToNextWordEnd", { "ignore_newlines": false, "ignore_brackets": false }],
+      "ctrl-backspace": [
+        "editor::DeleteToPreviousWordStart",
+        { "ignore_newlines": false, "ignore_brackets": false },
+      ],
+      "ctrl-delete": [
+        "editor::DeleteToNextWordEnd",
+        { "ignore_newlines": false, "ignore_brackets": false },
+      ],
       "cut": "editor::Cut",
       "shift-delete": "editor::Cut",
       "ctrl-x": "editor::Cut",
@@ -87,7 +93,10 @@
       "pageup": "editor::MovePageUp",
       "alt-pageup": "editor::PageUp",
       "shift-pageup": "editor::SelectPageUp",
-      "home": ["editor::MoveToBeginningOfLine", { "stop_at_soft_wraps": true, "stop_at_indent": true }],
+      "home": [
+        "editor::MoveToBeginningOfLine",
+        { "stop_at_soft_wraps": true, "stop_at_indent": true },
+      ],
       "down": "editor::MoveDown",
       "pagedown": "editor::MovePageDown",
       "alt-pagedown": "editor::PageDown",
@@ -111,8 +120,14 @@
       "ctrl-l": "editor::SelectLine",
       "ctrl-shift-i": "editor::Format",
       "alt-shift-o": "editor::OrganizeImports",
-      "shift-home": ["editor::SelectToBeginningOfLine", { "stop_at_soft_wraps": true, "stop_at_indent": true }],
-      "shift-end": ["editor::SelectToEndOfLine", { "stop_at_soft_wraps": true }],
+      "shift-home": [
+        "editor::SelectToBeginningOfLine",
+        { "stop_at_soft_wraps": true, "stop_at_indent": true },
+      ],
+      "shift-end": [
+        "editor::SelectToEndOfLine",
+        { "stop_at_soft_wraps": true },
+      ],
       "ctrl-alt-space": "editor::ShowCharacterPalette",
       "ctrl-;": "editor::ToggleLineNumbers",
       "ctrl-'": "editor::ToggleSelectedDiffHunks",
@@ -223,7 +238,10 @@
       "ctrl-alt-shift-n": "agent::ToggleNewThreadMenu",
       "ctrl-shift-e": "project_panel::ToggleFocus",
       "ctrl-tab": "agents_sidebar::ToggleThreadSwitcher",
-      "ctrl-shift-tab": ["agents_sidebar::ToggleThreadSwitcher", { "select_last": true }],
+      "ctrl-shift-tab": [
+        "agents_sidebar::ToggleThreadSwitcher",
+        { "select_last": true },
+      ],
     },
   },
   {
@@ -540,7 +558,10 @@
       "ctrl-[": "editor::Outdent",
       "ctrl-]": "editor::Indent",
       "shift-alt-up": ["editor::AddSelectionAbove", { "skip_soft_wrap": true }], // Insert Cursor Above
-      "shift-alt-down": ["editor::AddSelectionBelow", { "skip_soft_wrap": true }], // Insert Cursor Below
+      "shift-alt-down": [
+        "editor::AddSelectionBelow",
+        { "skip_soft_wrap": true },
+      ], // Insert Cursor Below
       "ctrl-shift-k": "editor::DeleteLine",
       "alt-up": "editor::MoveLineUp",
       "alt-down": "editor::MoveLineDown",
@@ -554,15 +575,30 @@
       "ctrl-shift-down": ["editor::SelectNext", { "replace_newest": false }], // editor.action.addSelectionToNextFindMatch
       "ctrl-shift-up": ["editor::SelectPrevious", { "replace_newest": false }], // editor.action.addSelectionToPreviousFindMatch
       "ctrl-k ctrl-d": ["editor::SelectNext", { "replace_newest": true }], // editor.action.moveSelectionToNextFindMatch  / find_under_expand_skip
-      "ctrl-k ctrl-shift-d": ["editor::SelectPrevious", { "replace_newest": true }], // editor.action.moveSelectionToPreviousFindMatch
+      "ctrl-k ctrl-shift-d": [
+        "editor::SelectPrevious",
+        { "replace_newest": true },
+      ], // editor.action.moveSelectionToPreviousFindMatch
       "ctrl-k ctrl-i": "editor::Hover",
       "ctrl-k ctrl-b": "editor::BlameHover",
-      "ctrl-/": ["editor::ToggleComments", { "advance_downwards": false, "comment_empty_lines": true }],
-      "ctrl-k ctrl-c": ["editor::ToggleComments", { "advance_downwards": false, "comment_empty_lines": true }],
+      "ctrl-/": [
+        "editor::ToggleComments",
+        { "advance_downwards": false, "comment_empty_lines": true },
+      ],
+      "ctrl-k ctrl-c": [
+        "editor::ToggleComments",
+        { "advance_downwards": false, "comment_empty_lines": true },
+      ],
       "ctrl-k ctrl-/": "editor::ToggleBlockComments",
       "shift-alt-a": "editor::ToggleBlockComments",
-      "f8": ["editor::GoToDiagnostic", { "severity": { "min": "hint", "max": "error" } }],
-      "shift-f8": ["editor::GoToPreviousDiagnostic", { "severity": { "min": "hint", "max": "error" } }],
+      "f8": [
+        "editor::GoToDiagnostic",
+        { "severity": { "min": "hint", "max": "error" } },
+      ],
+      "shift-f8": [
+        "editor::GoToPreviousDiagnostic",
+        { "severity": { "min": "hint", "max": "error" } },
+      ],
       "f2": "editor::Rename",
       "f12": "editor::GoToDefinition",
       "alt-f12": "editor::GoToDefinitionSplit",
@@ -649,10 +685,16 @@
       // "alt-ctrl-o": ["projects::OpenRecent", { "create_new_window": true }],
       "alt-ctrl-o": "projects::OpenRecent",
       "ctrl-r": "projects::OpenRecent",
-      "alt-shift-open": ["projects::OpenRemote", { "from_existing_connection": false }],
+      "alt-shift-open": [
+        "projects::OpenRemote",
+        { "from_existing_connection": false },
+      ],
       // Change to open path modal for existing remote connection by setting the parameter
       // "alt-ctrl-shift-o": ["projects::OpenRemote", { "from_existing_connection": true }],
-      "alt-ctrl-shift-o": ["projects::OpenRemote", { "from_existing_connection": false }],
+      "alt-ctrl-shift-o": [
+        "projects::OpenRemote",
+        { "from_existing_connection": false },
+      ],
       "alt-ctrl-shift-b": "branches::OpenRecent",
       "alt-ctrl-shift-w": "git::Worktree",
       "alt-shift-enter": "toast::RunAction",
@@ -757,7 +799,10 @@
       "shift-backspace": "agent::ArchiveSelectedThread",
       "ctrl-backspace": "agent::RemoveSelectedThread",
       "ctrl-tab": "agents_sidebar::ToggleThreadSwitcher",
-      "ctrl-shift-tab": ["agents_sidebar::ToggleThreadSwitcher", { "select_last": true }],
+      "ctrl-shift-tab": [
+        "agents_sidebar::ToggleThreadSwitcher",
+        { "select_last": true },
+      ],
     },
   },
   {
@@ -772,7 +817,10 @@
     "context": "ThreadSwitcher",
     "bindings": {
       "ctrl-tab": "agents_sidebar::ToggleThreadSwitcher",
-      "ctrl-shift-tab": ["agents_sidebar::ToggleThreadSwitcher", { "select_last": true }],
+      "ctrl-shift-tab": [
+        "agents_sidebar::ToggleThreadSwitcher",
+        { "select_last": true },
+      ],
       "ctrl-up": "menu::SelectPrevious",
       "ctrl-down": "menu::SelectNext",
     },
@@ -1708,32 +1756,94 @@
       "down": ["tabular_data::MoveFocusedCell", { "direction": "down" }],
       "left": ["tabular_data::MoveFocusedCell", { "direction": "left" }],
       "right": ["tabular_data::MoveFocusedCell", { "direction": "right" }],
-      "pageup": ["tabular_data::MoveFocusedCell", { "direction": "up", "unit": "page" }],
-      "pagedown": ["tabular_data::MoveFocusedCell", { "direction": "down", "unit": "page" }],
-      "home": ["tabular_data::MoveFocusedCell", { "direction": "left", "unit": "edge" }],
-      "end": ["tabular_data::MoveFocusedCell", { "direction": "right", "unit": "edge" }],
-      "ctrl-up": ["tabular_data::MoveFocusedCell", { "direction": "up", "unit": "edge" }],
-      "ctrl-down": ["tabular_data::MoveFocusedCell", { "direction": "down", "unit": "edge" }],
-      "ctrl-left": ["tabular_data::MoveFocusedCell", { "direction": "left", "unit": "edge" }],
-      "ctrl-right": ["tabular_data::MoveFocusedCell", { "direction": "right", "unit": "edge" }],
-      "ctrl-home": ["tabular_data::MoveFocusedCell", { "direction": "up", "unit": "edge" }],
-      "ctrl-end": ["tabular_data::MoveFocusedCell", { "direction": "down", "unit": "edge" }],
+      "pageup": [
+        "tabular_data::MoveFocusedCell",
+        { "direction": "up", "unit": "page" },
+      ],
+      "pagedown": [
+        "tabular_data::MoveFocusedCell",
+        { "direction": "down", "unit": "page" },
+      ],
+      "home": [
+        "tabular_data::MoveFocusedCell",
+        { "direction": "left", "unit": "edge" },
+      ],
+      "end": [
+        "tabular_data::MoveFocusedCell",
+        { "direction": "right", "unit": "edge" },
+      ],
+      "ctrl-up": [
+        "tabular_data::MoveFocusedCell",
+        { "direction": "up", "unit": "edge" },
+      ],
+      "ctrl-down": [
+        "tabular_data::MoveFocusedCell",
+        { "direction": "down", "unit": "edge" },
+      ],
+      "ctrl-left": [
+        "tabular_data::MoveFocusedCell",
+        { "direction": "left", "unit": "edge" },
+      ],
+      "ctrl-right": [
+        "tabular_data::MoveFocusedCell",
+        { "direction": "right", "unit": "edge" },
+      ],
+      "ctrl-home": [
+        "tabular_data::MoveFocusedCell",
+        { "direction": "up", "unit": "edge" },
+      ],
+      "ctrl-end": [
+        "tabular_data::MoveFocusedCell",
+        { "direction": "down", "unit": "edge" },
+      ],
       "shift-up": ["tabular_data::ExtendSelection", { "direction": "up" }],
       "shift-down": ["tabular_data::ExtendSelection", { "direction": "down" }],
       "shift-left": ["tabular_data::ExtendSelection", { "direction": "left" }],
-      "shift-right": ["tabular_data::ExtendSelection", { "direction": "right" }],
-      "shift-pageup": ["tabular_data::ExtendSelection", { "direction": "up", "unit": "page" }],
-      "shift-pagedown": ["tabular_data::ExtendSelection", { "direction": "down", "unit": "page" }],
-      "shift-home": ["tabular_data::ExtendSelection", { "direction": "left", "unit": "edge" }],
-      "shift-end": ["tabular_data::ExtendSelection", { "direction": "right", "unit": "edge" }],
-      "ctrl-shift-up": ["tabular_data::ExtendSelection", { "direction": "up", "unit": "edge" }],
-      "ctrl-shift-down": ["tabular_data::ExtendSelection", { "direction": "down", "unit": "edge" }],
-      "ctrl-shift-left": ["tabular_data::ExtendSelection", { "direction": "left", "unit": "edge" }],
-      "ctrl-shift-right": ["tabular_data::ExtendSelection", { "direction": "right", "unit": "edge" }],
-      "ctrl-shift-home": ["tabular_data::ExtendSelection", { "direction": "up", "unit": "edge" }],
-      "ctrl-shift-end": ["tabular_data::ExtendSelection", { "direction": "down", "unit": "edge" }],
+      "shift-right": [
+        "tabular_data::ExtendSelection",
+        { "direction": "right" },
+      ],
+      "shift-pageup": [
+        "tabular_data::ExtendSelection",
+        { "direction": "up", "unit": "page" },
+      ],
+      "shift-pagedown": [
+        "tabular_data::ExtendSelection",
+        { "direction": "down", "unit": "page" },
+      ],
+      "shift-home": [
+        "tabular_data::ExtendSelection",
+        { "direction": "left", "unit": "edge" },
+      ],
+      "shift-end": [
+        "tabular_data::ExtendSelection",
+        { "direction": "right", "unit": "edge" },
+      ],
+      "ctrl-shift-up": [
+        "tabular_data::ExtendSelection",
+        { "direction": "up", "unit": "edge" },
+      ],
+      "ctrl-shift-down": [
+        "tabular_data::ExtendSelection",
+        { "direction": "down", "unit": "edge" },
+      ],
+      "ctrl-shift-left": [
+        "tabular_data::ExtendSelection",
+        { "direction": "left", "unit": "edge" },
+      ],
+      "ctrl-shift-right": [
+        "tabular_data::ExtendSelection",
+        { "direction": "right", "unit": "edge" },
+      ],
+      "ctrl-shift-home": [
+        "tabular_data::ExtendSelection",
+        { "direction": "up", "unit": "edge" },
+      ],
+      "ctrl-shift-end": [
+        "tabular_data::ExtendSelection",
+        { "direction": "down", "unit": "edge" },
+      ],
       "escape": "tabular_data::ClearSelection",
     },
   },
 ]
-

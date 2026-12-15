@@ -1,10 +1,12 @@
 { pkgs, ... }:
 
 {
+  home.backupFileExtension = "backup";
   home.homeDirectory = "/home/aidan";
 
   imports = [
     ../nix/common.nix
+    ../nix/desktop.nix
     ../nix/mango.nix
     ../nix/noctalia.nix
     ../nix/umbriel.nix
@@ -12,7 +14,6 @@
 
   nixpkgs.config.allowUnfree = true;
   home.packages = with pkgs; [
-    libyaml
     gimp3
     wl-clipboard
     sqlite

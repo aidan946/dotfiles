@@ -1,4 +1,3 @@
-
 {
   "$schema": "zed://schemas/settings",
 
@@ -139,7 +138,14 @@
   "redact_private_values": false,
   "expand_excerpt_lines": 5,
   "excerpt_context_lines": 2,
-  "private_files": ["**/.env*", "**/*.pem", "**/*.key", "**/*.cert", "**/*.crt", "**/secrets.yml"],
+  "private_files": [
+    "**/.env*",
+    "**/*.pem",
+    "**/*.key",
+    "**/*.cert",
+    "**/*.crt",
+    "**/secrets.yml",
+  ],
   "use_on_type_format": true,
   "use_autoclose": true,
   "use_auto_surround": true,
@@ -353,8 +359,7 @@
     "tree_view": false,
     "starts_open": false,
     "show_count_badge": false,
-    "scrollbar": {
-    },
+    "scrollbar": {},
     "diff_stats": true,
     "commit_title_max_length": 0,
     "entry_primary_click_action": "project_diff",
@@ -838,11 +843,26 @@
     },
     "EEx": {
       "format_on_save": "on",
-      "language_servers": ["elixir-ls", "!expert", "!dexter", "!next-ls", "!lexical", "..."],
+      "language_servers": [
+        "elixir-ls",
+        "!expert",
+        "!dexter",
+        "!next-ls",
+        "!lexical",
+        "...",
+      ],
     },
     "Elixir": {
       "format_on_save": "on",
-      "language_servers": ["expert", "!elixir-ls", "!dexter", "!next-ls", "!lexical", "!emmet-language-server", "..."],
+      "language_servers": [
+        "expert",
+        "!elixir-ls",
+        "!dexter",
+        "!next-ls",
+        "!lexical",
+        "!emmet-language-server",
+        "...",
+      ],
     },
     "Elm": {
       "format_on_save": "on",
@@ -873,7 +893,14 @@
     },
     "HEEx": {
       "format_on_save": "on",
-      "language_servers": ["expert", "!elixir-ls", "!dexter", "!next-ls", "!lexical", "..."],
+      "language_servers": [
+        "expert",
+        "!elixir-ls",
+        "!dexter",
+        "!next-ls",
+        "!lexical",
+        "...",
+      ],
     },
     "HTML": {
       "prettier": {
@@ -933,7 +960,13 @@
       },
     },
     "PHP": {
-      "language_servers": ["phpactor", "!intelephense", "!phptools", "!phpantom", "..."],
+      "language_servers": [
+        "phpactor",
+        "!intelephense",
+        "!phptools",
+        "!phpantom",
+        "...",
+      ],
       "prettier": {
         "allowed": true,
         "plugins": ["@prettier/plugin-php"],
@@ -948,7 +981,12 @@
       },
     },
     "Proto": {
-      "language_servers": ["buf", "!protols", "!protobuf-language-server", "..."],
+      "language_servers": [
+        "buf",
+        "!protols",
+        "!protobuf-language-server",
+        "...",
+      ],
     },
     "Python": {
       "code_actions_on_format": {
@@ -960,7 +998,15 @@
         },
       },
       "debuggers": ["Debugpy"],
-      "language_servers": ["basedpyright", "ruff", "!ty", "!pyrefly", "!pyright", "!pylsp", "..."],
+      "language_servers": [
+        "basedpyright",
+        "ruff",
+        "!ty",
+        "!pyrefly",
+        "!pyright",
+        "!pylsp",
+        "...",
+      ],
     },
     "Ruby": {
       "language_servers": [
@@ -1165,7 +1211,13 @@
   "windows": {
     "languages": {
       "PHP": {
-        "language_servers": ["intelephense", "!phpactor", "!phptools", "!phpantom", "..."],
+        "language_servers": [
+          "intelephense",
+          "!phpactor",
+          "!phptools",
+          "!phpantom",
+          "...",
+        ],
       },
     },
   },
@@ -1173,11 +1225,44 @@
   "line_indicator_format": "long",
   "proxy": "",
   "command_aliases": {},
-  "ssh_connections": [],
+  "ssh_connections": [
+    {
+      "host": "aidan-arch",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/aidan/Projects/grumble"
+          ]
+        }
+      ]
+    }
+  ],
   "read_ssh_config": true,
   "context_server_timeout": 60,
-  "context_servers": {},
-  "agent_servers": {},
+  "context_servers": {
+    "postgres-context-server": {
+      "enabled": true,
+      "remote": false,
+      "settings": {
+        "database_url": "postgresql://postgres:postgres@localhost:5432/mydatabase"
+      }
+    }
+  },
+  "agent_servers": {
+    "pi-acp": {
+      "type": "registry"
+    },
+    "codex-acp": {
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
+    },
+    "amp-acp": {
+      "type": "registry"
+    }
+  },
   "debugger": {
     "stepping_granularity": "line",
     "save_breakpoints": true,
@@ -1198,4 +1283,3 @@
     },
   },
 }
-

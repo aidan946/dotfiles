@@ -5,7 +5,7 @@
     enable = true;
     prefix = "C-s";
     mouse = true;
-    terminal = "xterm-ghostty";
+    terminal = "tmux-256color";
     focusEvents = true;
     baseIndex = 1;
     escapeTime = 0;

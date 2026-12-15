@@ -45,10 +45,6 @@
       "rev": "074335cd1d1877d67b4458c3b6a149bb606bfe75",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
-    "mini.snippets": {
-      "rev": "493cc4678488b6352b54fb722eda739014f65129",
-      "src": "https://github.com/nvim-mini/mini.snippets"
-    },
     "nui.nvim": {
       "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",
       "src": "https://github.com/MunifTanjim/nui.nvim"

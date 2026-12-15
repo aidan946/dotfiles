@@ -9,7 +9,6 @@
     };
     interactiveShellInit = ''
       set -g fish_greeting
-      fish_add_path --global --path $HOME/.config/emacs/bin
 
       ${
         if pkgs.stdenv.hostPlatform.isLinux then
@@ -53,9 +52,10 @@
           "fish_config theme choose catppuccin-mocha --color-theme=dark"
       }
 
-      zoxide init fish | source
       mise activate fish | source
-      opam env --shell fish | source
+      if test -f "$HOME/.opam/config"
+        opam env --shell fish | source
+      end
 
       # Our prompt handles both the leading newline and vi mode.
       functions -e _pure_prompt_new_line fish_mode_prompt
@@ -89,18 +89,4 @@
       end
     '';
   };
-
-  home.sessionVariables = {
-    EDITOR = "nvim";
-  };
-
-  home.sessionPath = [
-    "/opt/homebrew/opt/llvm/bin"
-    "$HOME/.nix-profile/bin"
-    "$HOME/.nix-profile/etc/bin"
-    "$HOME/.local/bin"
-    "$HOME/.config/emacs/bin"
-    "$HOME/.local/share/mise/shims"
-    "$HOME/.opam/default/bin"
-  ];
 }

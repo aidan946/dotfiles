@@ -9,7 +9,7 @@ require('obsidian').setup {
   workspaces = {
     {
       name = 'personal',
-      path = '~/obsidian/personal',
+      path = vim.env.OBSIDIAN_VAULT or '~/obsidian/personal',
     },
   },
 }

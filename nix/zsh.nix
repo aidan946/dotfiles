@@ -19,14 +19,12 @@
     };
 
     initContent = ''
-      export PATH="$HOME/.config/emacs/bin:$PATH"
 
-      eval "$(mise activate zsh --shims)"
       eval "$(mise activate zsh)"
-      eval "$(mise hook-env -s zsh)"
 
-      eval "$(zoxide init zsh)"
-      eval "$(opam env --shell zsh)"
+      if [[ -f "$HOME/.opam/config" ]]; then
+        eval "$(opam env --shell zsh)"
+      fi
 
       unsetopt PROMPT_SUBST
       autoload -Uz add-zsh-hook

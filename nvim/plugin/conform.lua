@@ -15,6 +15,7 @@ require('conform').setup {
   end,
   formatters_by_ft = {
     lua = { 'stylua' },
+    kdl = { 'kdlfmt' },
     ocaml = { 'ocamlformat' },
     ocamlinterface = { 'ocamlformat' },
     vue = { 'eslint_d' },
@@ -24,7 +25,3 @@ require('conform').setup {
 vim.keymap.set({ 'n', 'v' }, '<leader>f', function()
   require('conform').format { async = true, lsp_format = 'fallback' }
 end, { desc = '[F]ormat buffer' })
-
-vim.api.nvim_create_user_command('ConformInfo', function()
-  require('conform').format()
-end, {})

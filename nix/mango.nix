@@ -1,6 +1,9 @@
 { lib, ... }:
 
 let
+  inherit (import ./workspaces.nix) autostart directions numbers;
+  directional =
+    mods: action: lib.mapAttrsToList (key: dir: "${mods},${key},${action},${dir}") directions;
   c = import ./colors.nix;
   hex = name: alpha: "0x${c.${name}}${alpha}";
 
@@ -128,7 +131,6 @@ let
       float_full_to_top = 0;
       cursor_size = 24;
       drag_tile_to_tile = 1;
-      drag_tile_small = 1;
       # keyboard
       repeat_rate = 40;
       repeat_delay = 200;
@@ -161,13 +163,7 @@ let
       scratchpad_height_ratio = "0.9";
       border_px = 4;
     };
-    exec_once = [
-      # Autostart (same as umbriel [general].autostart)
-      "dbus-update-activation-environment --systemd --all"
-      "vicinae server"
-      "noctalia"
-      "wl-paste --type text --watch cliphist store"
-    ];
+    exec_once = autostart;
     env = [
       # Environment
       "QT_QPA_PLATFORMTHEME,kde"
@@ -177,19 +173,7 @@ let
       "name:DP-3,width:3440,height:1440,refresh:144.001,x:0,y:0"
       "name:eDP-1,scale:1.25"
     ];
-    tag_rule = [
-      # layout support:
-      # tile,scroller,grid,deck,monocle,center_tile,vertical_tile,vertical_scroller
-      "id:1,layout_name:dwindle"
-      "id:2,layout_name:dwindle"
-      "id:3,layout_name:dwindle"
-      "id:4,layout_name:dwindle"
-      "id:5,layout_name:dwindle"
-      "id:6,layout_name:dwindle"
-      "id:7,layout_name:dwindle"
-      "id:8,layout_name:dwindle"
-      "id:9,layout_name:dwindle"
-    ];
+    tag_rule = map (n: "id:${n},layout_name:dwindle") numbers;
     bind = [
       # ---------------------------------------------------------------- apps / session
       "SUPER,t,spawn,ghostty"
@@ -200,31 +184,25 @@ let
       "SUPER,Escape,quit"
       "SUPER+CTRL,r,reload_config"
       # ---------------------------------------------------------------- focus (vim keys + arrows)
-      "SUPER,h,focusdir,left"
-      "SUPER,j,focusdir,down"
-      "SUPER,k,focusdir,up"
-      "SUPER,l,focusdir,right"
+    ]
+    ++ directional "SUPER" "focusdir"
+    ++ [
       "SUPER,Up,focusdir,up"
       "SUPER,Down,focusdir,down"
       "SUPER,F1,focusstack,next"
       # ---------------------------------------------------------------- move window
-      "SUPER+SHIFT,h,move_client,left"
-      "SUPER+SHIFT,j,move_client,down"
-      "SUPER+SHIFT,k,move_client,up"
-      "SUPER+SHIFT,l,move_client,right"
+    ]
+    ++ directional "SUPER+SHIFT" "move_client"
+    ++ [
       "SUPER+SHIFT,Left,move_client,left"
       "SUPER+SHIFT,Down,move_client,down"
       "SUPER+SHIFT,Up,move_client,up"
       "SUPER+SHIFT,Right,move_client,right"
       # ---------------------------------------------------------------- monitors
-      "SUPER+CTRL,h,focusmon,left"
-      "SUPER+CTRL,j,focusmon,down"
-      "SUPER+CTRL,k,focusmon,up"
-      "SUPER+CTRL,l,focusmon,right"
-      "SUPER+CTRL+SHIFT,h,tagmon,left"
-      "SUPER+CTRL+SHIFT,j,tagmon,down"
-      "SUPER+CTRL+SHIFT,k,tagmon,up"
-      "SUPER+CTRL+SHIFT,l,tagmon,right"
+    ]
+    ++ directional "SUPER+CTRL" "focusmon"
+    ++ directional "SUPER+CTRL+SHIFT" "tagmon"
+    ++ [
       # turn external monitors off/on (umbriel: dpms-off)
       "SUPER+SHIFT,p,spawn_shell,~/.config/mango/toggle-monitors.sh"
       # ---------------------------------------------------------------- window state
@@ -256,26 +234,10 @@ let
       "SUPER+SHIFT,o,toggleoverview,"
       "ALT,Tab,overcircle,next"
       # ---------------------------------------------------------------- tags (workspaces)
-      "SUPER,1,view,1,0"
-      "SUPER,2,view,2,0"
-      "SUPER,3,view,3,0"
-      "SUPER,4,view,4,0"
-      "SUPER,5,view,5,0"
-      "SUPER,6,view,6,0"
-      "SUPER,7,view,7,0"
-      "SUPER,8,view,8,0"
-      "SUPER,9,view,9,0"
-      # tag: move client to the tag and focus it
-      # tagsilent: move client to the tag and not focus it
-      "SUPER+SHIFT,1,tag,1,0"
-      "SUPER+SHIFT,2,tag,2,0"
-      "SUPER+SHIFT,3,tag,3,0"
-      "SUPER+SHIFT,4,tag,4,0"
-      "SUPER+SHIFT,5,tag,5,0"
-      "SUPER+SHIFT,6,tag,6,0"
-      "SUPER+SHIFT,7,tag,7,0"
-      "SUPER+SHIFT,8,tag,8,0"
-      "SUPER+SHIFT,9,tag,9,0"
+    ]
+    ++ map (n: "SUPER,${n},view,${n},0") numbers
+    ++ map (n: "SUPER+SHIFT,${n},tag,${n},0") numbers
+    ++ [
       "SUPER,Left,viewtoleft,0"
       "SUPER,Right,viewtoright,0"
       "SUPER,Prior,viewtoleft_have_client,0"

@@ -1,5 +1,4 @@
 vim.pack.add {
-  'https://github.com/nvim-mini/mini.nvim',
   'https://github.com/JoosepAlviste/nvim-ts-context-commentstring',
 }
 require('mini.surround').setup()
@@ -37,18 +36,11 @@ local lazy_load_mini_comment = function()
       end,
     },
   }
-
-  vim.api.nvim_create_autocmd('BufReadPost', {
-    callback = function()
-      vim.api.nvim_del_augroup_by_name 'lazy_load_mini_comment'
-    end,
-    group = vim.api.nvim_create_augroup('lazy_load_mini_comment', { clear = false }),
-  })
 end
 
 vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile', 'BufWritePre' }, {
   callback = lazy_load_mini_comment,
-  group = vim.api.nvim_create_augroup('lazy_load_mini_comment', { clear = false }),
+  once = true,
 })
 
 require('mini.cursorword').setup {}

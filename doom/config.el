@@ -206,12 +206,23 @@
                     gpt-6-luna))))
 
 (load! "chat")
-(load! "notes")
+(defvar my/vault
+  (file-name-as-directory
+   (expand-file-name (or (getenv "OBSIDIAN_VAULT") "~/obsidian/personal"))))
+
+(when (eq system-type 'gnu/linux)
+  (load! "notes"))
+
+(defun my/open-daily-note ()
+  (interactive)
+  (let ((vault (file-name-nondirectory (directory-file-name my/vault))))
+    (browse-url-default-browser
+     (concat "obsidian://daily?vault=" (url-hexify-string vault)))))
 
 (map! :leader
       (:prefix ("n o" . "Obsidian")
        :desc "Inbox" "i" (cmd! (find-file (expand-file-name "Inbox.md" my/vault)))
-       :desc "Daily note" "d" (cmd! (browse-url-xdg-open "obsidian://daily?vault=personal"))
+       :desc "Daily note" "d" #'my/open-daily-note
        :desc "Search vault" "s" (cmd! (consult-ripgrep my/vault))))
 
 ;;; Dashboard

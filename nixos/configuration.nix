@@ -2,7 +2,13 @@
 
 {
   imports = [
-    /etc/nixos/hardware-configuration.nix
+    # A tracked hardware module also works in pure evaluations.
+    (
+      if builtins.pathExists ./hardware-configuration.nix then
+        ./hardware-configuration.nix
+      else
+        /etc/nixos/hardware-configuration.nix
+    )
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -46,8 +52,9 @@
 
   # Enable niri window manager
   programs.niri.enable = true;
+  services.displayManager.defaultSession = "niri";
 
-  # Use greetd with gtkgreet as display manager, running in niri for proper refresh rates
+  # Use greetd with tuigreet as display manager, running in niri for proper refresh rates
   services.greetd = {
     enable = true;
     settings = {

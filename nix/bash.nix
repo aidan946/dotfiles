@@ -10,14 +10,12 @@
     };
 
     initExtra = ''
-      export PATH="$HOME/.config/emacs/bin:$PATH"
 
-      eval "$(mise activate bash --shims)"
       eval "$(mise activate bash)"
-      eval "$(mise hook-env -s bash)"
 
-      eval "$(zoxide init bash)"
-      eval "$(opam env --shell bash)"
+      if [[ -f "$HOME/.opam/config" ]]; then
+        eval "$(opam env --shell bash)"
+      fi
 
       shopt -s promptvars
 

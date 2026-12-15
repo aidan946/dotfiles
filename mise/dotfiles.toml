@@ -11,6 +11,7 @@ rust = { version = "latest", components = "rust-analyzer" }
 expert = "latest"
 lua-language-server = "latest"
 ols = "latest"
+ruff = "latest"
 zls = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 "npm:@vtsls/language-server" = "latest"

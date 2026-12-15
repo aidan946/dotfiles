@@ -1,7 +1,5 @@
 ;;; notes.el -*- lexical-binding: t; -*-
 
-(defvar my/vault (expand-file-name "~/obsidian/personal/"))
-
 (defun my/capture-hide ()
   (interactive)
   (call-process "umbriel" nil nil nil "msg" "scratchpad-toggle" "notes"))

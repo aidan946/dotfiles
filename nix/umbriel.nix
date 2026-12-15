@@ -1,6 +1,31 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
+  inherit (import ./workspaces.nix) autostart directions numbers;
+  workspaceKeys = lib.mergeAttrsList (
+    map (n: {
+      "Mod+${n}" = "workspace-switch --index ${n}";
+      "Mod+Shift+${n}" = "window-move-to-workspace --index ${n}";
+    }) numbers
+  );
+  directionKeys = lib.concatMapAttrs (
+    key: dir:
+    let
+      k = lib.toUpper key;
+    in
+    {
+      "Mod+${k}" = "window-focus-${dir}";
+      "Mod+Shift+${k}" =
+        if dir == "left" || dir == "right" then "column-move-${dir}" else "window-move-${dir}";
+      "Mod+Ctrl+${k}" = "output-focus-${dir}";
+      "Mod+Ctrl+Shift+${k}" = "window-move-to-output-${dir}";
+    }
+  ) directions;
   once = action: {
     inherit action;
     repeat = false;
@@ -25,13 +50,7 @@ let
     include.optional.files = [ "noctalia.toml" ];
     colors.shadow = "#00000040";
     general = {
-      autostart = [
-        "vicinae server"
-        "noctalia"
-        "dbus-update-activation-environment --systemd --all"
-        "systemctl --user start emacs.service emacs-notes.service"
-        "wl-paste --type text --watch cliphist store"
-      ];
+      autostart = autostart ++ [ "systemctl --user start emacs.service emacs-notes.service" ];
       show_cheatsheet = false;
     };
     output = {
@@ -108,172 +127,142 @@ let
         follows_mouse = "sloppy";
       };
     };
-    keybinds = {
-      "Mod+T" = {
-        action = "spawn kitty";
-        repeat = false;
+    keybinds =
+      workspaceKeys
+      // directionKeys
+      // {
+        "Mod+T" = {
+          action = "spawn kitty";
+          repeat = false;
+        };
+        "Mod+Shift+B" = once "spawn noctalia msg bar-toggle default eDP-1";
+        "Mod+B" = {
+          action = "spawn zen-browser";
+          repeat = false;
+        };
+        "Mod+E" = {
+          action = "spawn luciole";
+          repeat = false;
+        };
+        "Mod+Space" = {
+          action = "spawn vicinae toggle";
+          repeat = false;
+        };
+        "Mod+Q" = {
+          action = "window-close";
+          repeat = false;
+        };
+        "Mod+Shift+Escape" = {
+          action = "shortcuts-inhibit-toggle";
+          allow_when_inhibited = true;
+          repeat = false;
+        };
+        XF86AudioRaiseVolume = {
+          action = "spawn noctalia msg volume-up";
+          allow_when_locked = true;
+        };
+        XF86AudioLowerVolume = {
+          action = "spawn noctalia msg volume-down";
+          allow_when_locked = true;
+        };
+        XF86AudioMute = {
+          action = "spawn noctalia msg volume-mute";
+          allow_when_locked = true;
+          repeat = false;
+        };
+        XF86AudioPlay = {
+          action = "spawn noctalia msg media toggle";
+          allow_when_locked = true;
+          repeat = false;
+        };
+        XF86AudioNext = {
+          action = "spawn noctalia msg media next";
+          allow_when_locked = true;
+        };
+        XF86AudioPrev = {
+          action = "spawn noctalia msg media previous";
+          allow_when_locked = true;
+        };
+        XF86MonBrightnessUp = {
+          action = "spawn noctalia msg brightness-up";
+          allow_when_locked = true;
+        };
+        XF86MonBrightnessDown = {
+          action = "spawn noctalia msg brightness-down";
+          allow_when_locked = true;
+        };
+        "Mod+F1" = "window-focus-next";
+        "Mod+V" = {
+          action = "window-toggle-floating";
+          repeat = false;
+        };
+        "Mod+P" = {
+          action = "window-toggle-pinned";
+          repeat = false;
+        };
+        "Mod+F" = {
+          action = "window-toggle-maximize";
+          repeat = false;
+        };
+        "Mod+Ctrl+F" = {
+          action = "window-toggle-maximize-to-edges";
+          repeat = false;
+        };
+        "Mod+Shift+F" = {
+          action = "window-toggle-fullscreen";
+          repeat = false;
+        };
+        "Mod+Alt+T" = once "layout-toggle-split";
+        "Mod+Minus" = "window-modify-primary-extent -0.02";
+        "Mod+Equal" = "window-modify-primary-extent +0.02";
+        "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02";
+        "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02";
+        Print = once "spawn noctalia msg screenshot-region";
+        "Shift+Print" = once "spawn noctalia msg screenshot-fullscreen";
+        "Ctrl+Print" = once "spawn noctalia msg screenshot-annotate";
+        "Mod+Escape" = once "spawn noctalia msg session lock";
+        "Mod+R" = "window-cycle-primary-extent";
+        "Mod+Shift+R" = "window-cycle-primary-extent-back";
+        "Mod+Comma" = "window-consume-left";
+        "Mod+Period" = "window-consume-right";
+        "Mod+Ctrl+Comma" = "window-consume-from-left";
+        "Mod+Ctrl+Period" = "window-consume-from-right";
+        "Mod+W" = {
+          action = "column-toggle-tabbed";
+          repeat = false;
+        };
+        "Mod+Alt+Right" = "column-focus-tab-next";
+        "Mod+Alt+Left" = "column-focus-tab-previous";
+        "Mod+WheelUp" = "window-focus-left";
+        "Mod+WheelDown" = "window-focus-right";
+        "Mod+O" = {
+          action = "overview-toggle";
+          repeat = false;
+        };
+        "Mod+Shift+P" = {
+          action = "dpms-off";
+          repeat = false;
+        };
+        "Mod+Shift+Return" = {
+          action = "window-move-to-scratchpad scratch";
+          repeat = false;
+        };
+        "Mod+Return" = "scratchpad-toggle scratch";
+        "Mod+Ctrl+Return" = {
+          action = "window-restore-from-scratchpad scratch";
+          repeat = false;
+        };
+        "Mod+Tab" = "scratchpad-focus-next scratch";
+        "Mod+BackSpace" = once "scratchpad-toggle terminal";
+        "Mod+Shift+N" =
+          once "spawn ${emacsClient} -cn ${config.home.sessionVariables.OBSIDIAN_VAULT}/Inbox.md";
+        "Mod+Alt+N" =
+          once "spawn xdg-open obsidian://daily?vault=${baseNameOf config.home.sessionVariables.OBSIDIAN_VAULT}";
+        "Mod+Ctrl+N" = once "spawn obsidian";
+        "Mod+D" = once "scratchpad-toggle discord";
+        "Mod+N" = once "scratchpad-toggle notes";
+        "Mod+M" = once "scratchpad-toggle music";
       };
-      "Mod+Shift+B" = once "spawn noctalia msg bar-toggle default eDP-1";
-      "Mod+B" = {
-        action = "spawn zen-browser";
-        repeat = false;
-      };
-      "Mod+E" = {
-        action = "spawn luciole";
-        repeat = false;
-      };
-      "Mod+Space" = {
-        action = "spawn vicinae toggle";
-        repeat = false;
-      };
-      "Mod+Q" = {
-        action = "window-close";
-        repeat = false;
-      };
-      "Mod+Shift+Escape" = {
-        action = "shortcuts-inhibit-toggle";
-        allow_when_inhibited = true;
-        repeat = false;
-      };
-      XF86AudioRaiseVolume = {
-        action = "spawn noctalia msg volume-up";
-        allow_when_locked = true;
-      };
-      XF86AudioLowerVolume = {
-        action = "spawn noctalia msg volume-down";
-        allow_when_locked = true;
-      };
-      XF86AudioMute = {
-        action = "spawn noctalia msg volume-mute";
-        allow_when_locked = true;
-        repeat = false;
-      };
-      XF86AudioPlay = {
-        action = "spawn noctalia msg media toggle";
-        allow_when_locked = true;
-        repeat = false;
-      };
-      XF86AudioNext = {
-        action = "spawn noctalia msg media next";
-        allow_when_locked = true;
-      };
-      XF86AudioPrev = {
-        action = "spawn noctalia msg media previous";
-        allow_when_locked = true;
-      };
-      XF86MonBrightnessUp = {
-        action = "spawn noctalia msg brightness-up";
-        allow_when_locked = true;
-      };
-      XF86MonBrightnessDown = {
-        action = "spawn noctalia msg brightness-down";
-        allow_when_locked = true;
-      };
-      "Mod+H" = "window-focus-left";
-      "Mod+J" = "window-focus-down";
-      "Mod+K" = "window-focus-up";
-      "Mod+L" = "window-focus-right";
-      "Mod+Shift+H" = "column-move-left";
-      "Mod+Shift+K" = "window-move-up";
-      "Mod+Shift+J" = "window-move-down";
-      "Mod+Shift+L" = "column-move-right";
-      "Mod+Ctrl+H" = "output-focus-left";
-      "Mod+Ctrl+K" = "output-focus-up";
-      "Mod+Ctrl+J" = "output-focus-down";
-      "Mod+Ctrl+L" = "output-focus-right";
-      "Mod+Ctrl+Shift+H" = "window-move-to-output-left";
-      "Mod+Ctrl+Shift+K" = "window-move-to-output-up";
-      "Mod+Ctrl+Shift+J" = "window-move-to-output-down";
-      "Mod+Ctrl+Shift+L" = "window-move-to-output-right";
-      "Mod+F1" = "window-focus-next";
-      "Mod+V" = {
-        action = "window-toggle-floating";
-        repeat = false;
-      };
-      "Mod+P" = {
-        action = "window-toggle-pinned";
-        repeat = false;
-      };
-      "Mod+F" = {
-        action = "window-toggle-maximize";
-        repeat = false;
-      };
-      "Mod+Ctrl+F" = {
-        action = "window-toggle-maximize-to-edges";
-        repeat = false;
-      };
-      "Mod+Shift+F" = {
-        action = "window-toggle-fullscreen";
-        repeat = false;
-      };
-      "Mod+Alt+T" = once "layout-toggle-split";
-      "Mod+Minus" = "window-modify-primary-extent -0.02";
-      "Mod+Equal" = "window-modify-primary-extent +0.02";
-      "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02";
-      "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02";
-      Print = once "spawn noctalia msg screenshot-region";
-      "Shift+Print" = once "spawn noctalia msg screenshot-fullscreen";
-      "Ctrl+Print" = once "spawn noctalia msg screenshot-annotate";
-      "Mod+Escape" = once "spawn noctalia msg session lock";
-      "Mod+R" = "window-cycle-primary-extent";
-      "Mod+Shift+R" = "window-cycle-primary-extent-back";
-      "Mod+Comma" = "window-consume-left";
-      "Mod+Period" = "window-consume-right";
-      "Mod+Ctrl+Comma" = "window-consume-from-left";
-      "Mod+Ctrl+Period" = "window-consume-from-right";
-      "Mod+W" = {
-        action = "column-toggle-tabbed";
-        repeat = false;
-      };
-      "Mod+Alt+Right" = "column-focus-tab-next";
-      "Mod+Alt+Left" = "column-focus-tab-previous";
-      "Mod+WheelUp" = "window-focus-left";
-      "Mod+WheelDown" = "window-focus-right";
-      "Mod+O" = {
-        action = "overview-toggle";
-        repeat = false;
-      };
-      "Mod+Shift+P" = {
-        action = "dpms-off";
-        repeat = false;
-      };
-      "Mod+1" = "workspace-switch --index 1";
-      "Mod+2" = "workspace-switch --index 2";
-      "Mod+3" = "workspace-switch --index 3";
-      "Mod+4" = "workspace-switch --index 4";
-      "Mod+5" = "workspace-switch --index 5";
-      "Mod+6" = "workspace-switch --index 6";
-      "Mod+7" = "workspace-switch --index 7";
-      "Mod+8" = "workspace-switch --index 8";
-      "Mod+9" = "workspace-switch --index 9";
-      "Mod+Shift+1" = "window-move-to-workspace --index 1";
-      "Mod+Shift+2" = "window-move-to-workspace --index 2";
-      "Mod+Shift+3" = "window-move-to-workspace --index 3";
-      "Mod+Shift+4" = "window-move-to-workspace --index 4";
-      "Mod+Shift+5" = "window-move-to-workspace --index 5";
-      "Mod+Shift+6" = "window-move-to-workspace --index 6";
-      "Mod+Shift+7" = "window-move-to-workspace --index 7";
-      "Mod+Shift+8" = "window-move-to-workspace --index 8";
-      "Mod+Shift+9" = "window-move-to-workspace --index 9";
-      "Mod+Shift+Return" = {
-        action = "window-move-to-scratchpad scratch";
-        repeat = false;
-      };
-      "Mod+Return" = "scratchpad-toggle scratch";
-      "Mod+Ctrl+Return" = {
-        action = "window-restore-from-scratchpad scratch";
-        repeat = false;
-      };
-      "Mod+Tab" = "scratchpad-focus-next scratch";
-      "Mod+BackSpace" = once "scratchpad-toggle terminal";
-      "Mod+Shift+N" =
-        once "spawn ${emacsClient} -cn ${config.home.homeDirectory}/obsidian/personal/Inbox.md";
-      "Mod+Alt+N" = once "spawn xdg-open obsidian://daily?vault=personal";
-      "Mod+Ctrl+N" = once "spawn obsidian";
-      "Mod+D" = once "scratchpad-toggle discord";
-      "Mod+N" = once "scratchpad-toggle notes";
-      "Mod+M" = once "scratchpad-toggle music";
-    };
     layout = {
       mode = "dwindle";
       gap = 6;

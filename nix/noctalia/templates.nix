@@ -86,7 +86,7 @@ in
     }
   '';
   obsidian_personal = {
-    output_path = "${config.home.homeDirectory}/obsidian/personal/.obsidian/snippets/noctalia.css";
+    output_path = "${config.home.sessionVariables.OBSIDIAN_VAULT}/.obsidian/snippets/noctalia.css";
     input_path = "${pkgs.writeText "noctalia-obsidian.css" ''
       /* Preserve the vault's layout, typography and semantic colours. */
       body.theme-{{mode}} {

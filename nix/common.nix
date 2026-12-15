@@ -5,7 +5,24 @@
   ...
 }:
 
+let
+  identity = {
+    name = "Aidan";
+    email = "aidanstevens90@gmail.com";
+  };
+in
 {
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    OBSIDIAN_VAULT = "${config.home.homeDirectory}/obsidian/personal";
+  };
+  home.sessionPath = lib.optional pkgs.stdenv.hostPlatform.isDarwin "/opt/homebrew/opt/llvm/bin" ++ [
+    "$HOME/.local/bin"
+    "$HOME/.config/emacs/bin"
+    "$HOME/.local/share/mise/shims"
+  ];
+  programs.zoxide.enable = true;
+
   home.username = "aidan";
   home.stateVersion = "26.11"; # Please read the comment before changing.
 
@@ -26,21 +43,12 @@
     libyaml
     openssl
 
-    fish
-    nushell
-
     eza
-    git
-    herdr
     jjui
-    jujutsu
     lazysql
     lazygit
-    # neovim
     superfile
-    tmux
     vim
-    zoxide
 
     opam
     pixi
@@ -85,9 +93,8 @@
 
   programs.git = {
     enable = true;
-    settings.user = {
-      name = "Aidan";
-      email = "aidanstevens90@gmail.com";
+    settings = {
+      user = identity;
       init.defaultBranch = "main";
     };
   };
@@ -95,10 +102,7 @@
   programs.jujutsu = {
     enable = true;
     settings = {
-      user = {
-        name = "Aidan";
-        email = "aidanstevens90@gmail.com";
-      };
+      user = identity;
       ui = {
         default-command = "log";
         diff-editor = "nvim";
