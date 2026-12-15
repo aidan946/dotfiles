@@ -122,7 +122,6 @@ in
             "gtk4"
             "hyprland"
             "kcolorscheme"
-            "kitty"
             "luciole"
             "mango"
             "niri"
@@ -130,15 +129,10 @@ in
             "umbriel"
           ];
           community_ids = [
-            "claude-code"
-            "codex"
             "discord"
             "heroiclauncher"
             "prismlauncher"
-            "fastfetch"
             "qbittorrent"
-            "fzf"
-            "herdr"
             "herdr-app"
             "vicinae"
           ];

@@ -1,5 +1,4 @@
 ;;; $DOOMDIR/config.el -*- lexical-binding: t; -*-
-
 ;;; Personal settings
 
 (setq user-full-name "Aidan Stevens"
@@ -9,84 +8,27 @@
 
 ;;; Appearance
 
-(setq doom-font (font-spec :family "Maple Mono" :size 22 :weight 'regular))
+(setq doom-font (font-spec :family "Maple Mono" :size 20 :weight 'regular)
+      display-line-numbers-type 'relative)
 
-(defvar my/editor-theme-file
-  (expand-file-name "editor-theme" (or (getenv "XDG_CONFIG_HOME") "~/.config"))
-  "Theme name picked by `my.editorTheme' in nix/common.nix.")
-
-(defvar my/noctalia-syntax-file
-  (expand-file-name "noctalia/generated/syntax.json"
-                    (or (getenv "XDG_CONFIG_HOME") "~/.config"))
-  "Wallpaper palette Noctalia writes in Catppuccin's colour names.")
-
-(defconst my/noctalia-required-colors
-  '(accent base blue crust flamingo green lavender mantle maroon mauve
-    overlay0 overlay1 overlay2 peach pink red rosewater sapphire sky
-    subtext0 subtext1 surface0 surface1 surface2 teal text yellow))
-
-(defun my/noctalia-palette ()
-  "Return a complete palette or nil if the file is absent or invalid."
-  (condition-case nil
-      (with-temp-buffer
-        (insert-file-contents my/noctalia-syntax-file)
-        (let ((palette (json-parse-buffer :object-type 'alist)))
-          (skip-chars-forward " \t\r\n")
-          (when (and (eobp)
-                     (listp palette)
-                     (seq-every-p
-                      (lambda (key)
-                        (let ((value (alist-get key palette)))
-                          (and (stringp value)
-                               (string-match-p "\\`#[[:xdigit:]]\\{6\\}\\'" value))))
-                      my/noctalia-required-colors))
-            palette)))
-    ((file-error json-error) nil)))
-
-;; The wallpaper gets its own Catppuccin flavour, so the stock flavours stay
-;; untouched and switching back to one needs no restart.
-(defvar catppuccin-wallpaper-colors nil
-  "Wallpaper palette, used as a Catppuccin flavour.")
-
-(defun my/editor-theme-flavor ()
-  "Return the Catppuccin flavour for the chosen theme, defaulting to Mocha."
-  (pcase (or (ignore-errors
-               (with-temp-buffer
-                 (insert-file-contents my/editor-theme-file)
-                 (string-trim (buffer-string))))
-             "catppuccin-mocha")
-    ("wallpaper" (if-let* ((palette (my/noctalia-palette)))
-                     (progn (setq catppuccin-wallpaper-colors palette)
-                            'wallpaper)
-                   'mocha))
-    ("catppuccin-macchiato" 'macchiato)
-    ("catppuccin-frappe" 'frappe)
-    ("catppuccin-latte" 'latte)
-    (_ 'mocha)))
+(add-to-list 'custom-theme-load-path
+             (expand-file-name "theme" (or (getenv "XDG_CONFIG_HOME") "~/.config")))
+(setq doom-theme (if (memq 'dotfiles (custom-available-themes)) 'dotfiles 'doom-one))
 
 (defun my/apply-editor-theme ()
-  "Reload Catppuccin if the chosen theme or wallpaper palette changed."
+  "Reload the active Home Manager palette."
   (interactive)
-  (let* ((old-flavor (bound-and-true-p catppuccin-flavor))
-         (old-colors catppuccin-wallpaper-colors)
-         (flavor (my/editor-theme-flavor)))
-    (unless (and (eq flavor old-flavor)
-                 (or (not (eq flavor 'wallpaper))
-                     (equal old-colors catppuccin-wallpaper-colors)))
-      (setq catppuccin-flavor flavor)
-      (when (memq 'catppuccin custom-enabled-themes)
-        (load-theme 'catppuccin t)))))
-
-(setq catppuccin-flavor (my/editor-theme-flavor)
-      doom-theme 'catppuccin)
-
-(setq display-line-numbers-type 'relative)
+  (setq doom-theme 'dotfiles)
+  (load-theme doom-theme t))
 
 ;;; Editing
 
 (setq scroll-margin 10
       evil-vsplit-window-right t
       evil-split-window-below t)
+
+(after! magit
+  (setq magit-diff-refine-hunk 'all))
 
 ;;; Keybindings
 
@@ -102,29 +44,24 @@
 
 ;;; TODO comments
 
-;; Follow the palette: these refresh whenever a theme loads.
 (defun my/hl-todo-colors-h ()
-  (when (fboundp 'catppuccin-color)
-    (let ((faces '(("TODO" . blue) ("FIXME" . red) ("FIX" . red) ("BUG" . red)
-                   ("HACK" . peach) ("WARN" . yellow) ("WARNING" . yellow)
-                   ("NOTE" . green) ("INFO" . green) ("PERF" . mauve)
-                   ("TEST" . pink) ("REVIEW" . teal) ("DEPRECATED" . peach))))
-      (setq hl-todo-keyword-faces
-            (mapcar (lambda (face) (cons (car face) (catppuccin-color (cdr face))))
-                    faces))
-      (custom-set-faces `(hl-todo ((t :foreground ,(catppuccin-color 'base) :weight bold))))
-      (dolist (buffer (buffer-list))
-        (with-current-buffer buffer
-          (when (bound-and-true-p hl-todo-mode)
-            (hl-todo-mode -1)
-            (hl-todo-mode 1)))))))
-(add-hook 'doom-load-theme-hook #'my/hl-todo-colors-h)
+  (setq hl-todo-keyword-faces
+        (mapcar (pcase-lambda (`(,keyword . ,face))
+                  (cons keyword (face-foreground face nil t)))
+                '(("TODO" . font-lock-function-name-face)
+                  ("FIXME" . error) ("FIX" . error) ("BUG" . error)
+                  ("HACK" . warning) ("WARN" . warning) ("WARNING" . warning)
+                  ("NOTE" . success) ("INFO" . success) ("PERF" . font-lock-keyword-face)
+                  ("TEST" . font-lock-type-face) ("REVIEW" . font-lock-builtin-face)
+                  ("DEPRECATED" . warning))))
+  (set-face-attribute 'hl-todo nil :foreground (face-background 'default) :weight 'bold))
 
+;; After Doom's own hl-todo setup, which sets its keyword list and punctuation.
 (after! hl-todo
   (setq hl-todo-color-background t
-        hl-todo-highlight-punctuation ":"
         hl-todo-wrap-movement t)
-  (my/hl-todo-colors-h))
+  (my/hl-todo-colors-h)
+  (add-hook 'doom-load-theme-hook #'my/hl-todo-colors-h))
 
 ;;; Shells
 
@@ -230,6 +167,9 @@
                     gpt-6-luna))))
 
 (load! "chat")
+
+;;; Notes
+
 (defvar my/vault
   (file-name-as-directory
    (expand-file-name (or (getenv "OBSIDIAN_VAULT") "~/obsidian/personal"))))

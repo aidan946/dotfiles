@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   programs.herdr = {
@@ -27,8 +27,6 @@
         sidebar_start_collapsed = true;
         toast.delivery = "system";
       };
-
-      theme.name = if pkgs.stdenv.hostPlatform.isLinux then "terminal" else "catppuccin";
     };
   };
 }

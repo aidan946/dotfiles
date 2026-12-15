@@ -30,7 +30,7 @@
     };
   };
 
-  programs.noctalia-shell = {
+  programs.noctalia = {
     enable = true;
   };
 

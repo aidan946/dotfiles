@@ -1,7 +1,5 @@
 ;;; $DOOMDIR/packages.el -*- lexical-binding: t; no-byte-compile: t -*-
 
-(package! catppuccin-theme)
-
 (package! ocaml-eglot)
 
 (package! gleam-ts-mode

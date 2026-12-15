@@ -24,12 +24,12 @@ On NixOS without Git, run `nix-shell -p git` first.
 
 | Machine | Command |
 | --- | --- |
-| Linux laptop | `nix --extra-experimental-features 'nix-command flakes' run home-manager -- switch --flake .#aidan@laptop` |
-| Linux desktop | `nix --extra-experimental-features 'nix-command flakes' run home-manager -- switch --flake .#aidan@desktop` |
-| macOS | `sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin -- switch --flake .#aidan` |
-| NixOS | `sudo nixos-rebuild switch --flake .#aidan-nixos --impure` |
+| Linux laptop | `nix --extra-experimental-features 'nix-command flakes' run home-manager -- switch --flake ~/dotfiles/#aidan@laptop` |
+| Linux desktop | `nix --extra-experimental-features 'nix-command flakes' run home-manager -- switch --flake ~/dotfiles/#aidan@desktop` |
+| macOS | `sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin -- switch --flake ~/dotfiles/#aidan` |
+| NixOS | `sudo nixos-rebuild switch --flake ~/dotfiles/#aidan-nixos --impure` |
 
-After the first run, use `home-manager switch --flake .` on Linux and `sudo darwin-rebuild switch --flake .#aidan` on macOS.
+After the first run, use `home-manager switch --flake` on Linux and `sudo darwin-rebuild switch --flake` on macOS.
 
 ## 3. Finish setup
 

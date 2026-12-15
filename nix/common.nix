@@ -79,13 +79,11 @@ in
     ".config/nvim/init.lua".source = ../nvim/init.lua;
   };
 
-  # Editor theme for Neovim, Doom Emacs and Zed. Change this one word, then
-  # rebuild. Choices: catppuccin-mocha, catppuccin-macchiato,
-  # catppuccin-frappe, catppuccin-latte, wallpaper.
-  my.editorTheme = "catppuccin-mocha";
+  # See themes/palettes.nix for the available terminal and editor themes.
+  my.theme = "catppuccin-mocha";
 
   imports = [
-    ./editor-theme.nix
+    ./themes
     ./bash.nix
     ./fish.nix
     ./ghostty.nix
