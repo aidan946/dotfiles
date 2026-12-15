@@ -11,15 +11,8 @@
 (setq doom-font (font-spec :family "Maple Mono" :size 20 :weight 'regular)
       display-line-numbers-type 'relative)
 
-(add-to-list 'custom-theme-load-path
-             (expand-file-name "theme" (or (getenv "XDG_CONFIG_HOME") "~/.config")))
-(setq doom-theme (if (memq 'dotfiles (custom-available-themes)) 'dotfiles 'doom-one))
-
-(defun my/apply-editor-theme ()
-  "Reload the active Home Manager palette."
-  (interactive)
-  (setq doom-theme 'dotfiles)
-  (load-theme doom-theme t))
+(setq catppuccin-flavor 'mocha
+      doom-theme 'catppuccin)
 
 ;;; Editing
 
@@ -89,7 +82,11 @@
 
 (use-package! ocaml-eglot
   :after tuareg
-  :hook (tuareg-mode . ocaml-eglot-mode))
+  :hook ((tuareg-mode . ocaml-eglot-mode)
+         (ocaml-eglot-mode . eglot-ensure))
+  :config
+  (setq ocaml-eglot-syntax-checker 'flycheck))
+
 
 (use-package! gleam-ts-mode)
 (add-hook 'gleam-ts-mode-hook #'eglot-ensure)
@@ -98,8 +95,8 @@
 
 (use-package! agent-shell
   :commands (agent-shell-pi-start-agent agent-shell-anthropic-start-claude-code
-             agent-shell-openai-start-codex agent-shell-switch-buffer
-             agent-shell-send-region-to agent-shell-send-file-to)
+                                        agent-shell-openai-start-codex agent-shell-switch-buffer
+                                        agent-shell-send-region-to agent-shell-send-file-to)
   :init
   (setq agent-shell-preferred-agent-config 'pi
         agent-shell-session-strategy 'new

@@ -6,9 +6,6 @@
   ...
 }:
 
-let
-  userTemplates = import ./noctalia/templates.nix { inherit lib pkgs config; };
-in
 {
   home.activation.vesktopNoctaliaTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     settings="${config.xdg.configHome}/vesktop/settings/settings.json"
@@ -92,7 +89,6 @@ in
       plugins = {
         enabled = [
           "noctalia/bongocat"
-          "ezequiel/mango_layouts"
         ];
       };
       shell = {
@@ -116,7 +112,32 @@ in
         source = "wallpaper";
         terminal_colors = "standard";
         templates = {
-          user = userTemplates;
+          user.obsidian_personal = {
+            output_path = "${config.home.sessionVariables.OBSIDIAN_VAULT}/.obsidian/snippets/noctalia.css";
+            input_path = "${pkgs.writeText "noctalia-obsidian.css" ''
+              /* Preserve the vault's layout, typography and semantic colours. */
+              body.theme-{{mode}} {
+                --background-primary: {{colors.terminal_background.default.hex}};
+                --background-primary-alt: {{colors.surface_container_low.default.hex}};
+                --background-secondary: {{colors.surface_container.default.hex}};
+                --background-secondary-alt: {{colors.surface_container_high.default.hex}};
+                --background-modifier-border: {{colors.surface_container_highest.default.hex}};
+                --text-normal: {{colors.terminal_foreground.default.hex}};
+                --text-muted: {{colors.on_surface_variant.default.hex}};
+                --text-faint: {{colors.outline.default.hex}};
+                --text-accent: {{colors.primary.default.hex}};
+                --link-color: {{colors.primary.default.hex}};
+                --link-external-color: {{colors.tertiary.default.hex}};
+                --interactive-accent: {{colors.primary.default.hex}};
+                --text-on-accent: {{colors.on_primary.default.hex}};
+                --text-selection: {{colors.terminal_selection_bg.default.hex}};
+                --code-background: {{colors.surface_container.default.hex}};
+                --h1-color: {{colors.primary.default.hex}};
+                --h2-color: {{colors.secondary.default.hex}};
+                --h3-color: {{colors.tertiary.default.hex}};
+              }
+            ''}";
+          };
           builtin_ids = [
             "gtk3"
             "gtk4"

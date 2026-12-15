@@ -7,7 +7,7 @@
 let
   themes = import ./palettes.nix;
   theme = themes.${config.my.theme};
-  inherit (theme) colors mode;
+  inherit (theme) colors;
   inherit (colors)
     bg
     fg
@@ -30,16 +30,22 @@ let
     magenta
     cyan
   ];
-  ansi = [
-    selection
-  ]
-  ++ hues
-  ++ [
-    fg
-    muted
-  ]
-  ++ hues
-  ++ [ fg ];
+  ansi =
+    theme.ansi or (
+      [
+        selection
+      ]
+      ++ hues
+      ++ [
+        fg
+        muted
+      ]
+      ++ hues
+      ++ [ fg ]
+    );
+  cursor = colors.rosewater or fg;
+  terminalSelection = colors.rosewater or selection;
+  terminalSelectionText = if colors ? rosewater then bg else fg;
   indexed = lib.imap0 (i: color: "${toString i}=${color}") ansi;
   superfileDir =
     if pkgs.stdenv.hostPlatform.isDarwin then
@@ -50,20 +56,20 @@ in
 {
   options.my.theme = lib.mkOption {
     type = lib.types.enum (lib.attrNames themes);
-    description = "Terminal and editor colour scheme.";
+    description = "Terminal colour scheme.";
   };
 
   config = {
     programs.kitty.settings = {
       foreground = fg;
       background = bg;
-      cursor = fg;
+      inherit cursor;
       cursor_text_color = bg;
-      selection_foreground = fg;
-      selection_background = selection;
-      url_color = cyan;
-      active_border_color = blue;
-      inactive_border_color = muted;
+      selection_foreground = terminalSelectionText;
+      selection_background = terminalSelection;
+      url_color = colors.rosewater or cyan;
+      active_border_color = colors.lavender or blue;
+      inactive_border_color = colors.overlay0 or muted;
       bell_border_color = yellow;
       active_tab_foreground = bg;
       active_tab_background = magenta;
@@ -75,10 +81,10 @@ in
     programs.ghostty.settings = {
       foreground = fg;
       background = bg;
-      cursor-color = fg;
+      cursor-color = cursor;
       cursor-text = bg;
-      selection-foreground = fg;
-      selection-background = selection;
+      selection-foreground = terminalSelectionText;
+      selection-background = terminalSelection;
       palette = indexed;
     };
 
@@ -104,8 +110,8 @@ in
           cyan
           orange
           ;
-        black = surface;
-        white = fg;
+        black = builtins.elemAt ansi 0;
+        white = builtins.elemAt ansi 7;
       };
     };
 
@@ -127,10 +133,10 @@ in
         surface0 = surface;
         surface1 = selection;
         surface_dim = bg;
-        overlay0 = muted;
-        overlay1 = fg;
+        overlay0 = colors.overlay0 or muted;
+        overlay1 = colors.overlay1 or fg;
         text = fg;
-        subtext0 = fg;
+        subtext0 = colors.subtext0 or fg;
         mauve = magenta;
         teal = cyan;
         peach = orange;
@@ -162,7 +168,7 @@ in
     home.shellAliases = {
       fastfetch = "fastfetch --color-keys blue --color-title magenta --color-separator cyan";
       claude = "claude --settings ${
-        pkgs.writeText "claude-theme.json" (builtins.toJSON { theme = "${mode}-ansi"; })
+        pkgs.writeText "claude-theme.json" (builtins.toJSON { theme = "dark-ansi"; })
       }";
       codex = "codex -c tui.theme=dotfiles";
     };
@@ -194,26 +200,8 @@ in
             invalid = red;
           };
     };
-    xdg.configFile = {
-      "theme/nvim.lua".text = ''
-        return { name = "${theme.scheme}", mode = "${mode}", path = "${
-          pkgs.vimPlugins.${theme.plugin}.src
-        }" }
-      '';
-      "theme/dotfiles-theme.el".text = import ./doom.nix colors;
-      "zed/themes/dotfiles.json".text = builtins.toJSON (
-        import ./zed.nix {
-          inherit
-            lib
-            colors
-            mode
-            ansi
-            ;
-        }
-      );
-    };
     home.file.".vim/after/plugin/theme.vim".text = ''
-      set background=${mode}
+      set background=dark
       set notermguicolors
     '';
 
@@ -259,15 +247,6 @@ in
       if [ -f "$file" ] && [ ! -L "$file" ]; then
         run ${pkgs.gnused}/bin/sed -i -E 's/^(theme[[:space:]]*=[[:space:]]*)"[^"]*"/\1"${theme.superfile}"/' "$file"
       fi
-      for client in /usr/bin/emacsclient "$HOME/.nix-profile/bin/emacsclient" /opt/homebrew/bin/emacsclient; do
-        [ -x "$client" ] || continue
-        for server in server notes; do
-          [ -S "''${XDG_RUNTIME_DIR:-/tmp}/emacs/$server" ] || continue
-          run "$client" -s "$server" \
-            -e '(when (fboundp (quote my/apply-editor-theme)) (my/apply-editor-theme))' >/dev/null || true
-        done
-        break
-      done
     '';
   };
 }

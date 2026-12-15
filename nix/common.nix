@@ -79,7 +79,7 @@ in
     ".config/nvim/init.lua".source = ../nvim/init.lua;
   };
 
-  # See themes/palettes.nix for the available terminal and editor themes.
+  # See themes/palettes.nix for the available terminal themes.
   my.theme = "catppuccin-mocha";
 
   imports = [

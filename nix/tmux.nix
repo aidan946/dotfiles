@@ -19,6 +19,7 @@
     ];
 
     extraConfig = ''
+      set -as terminal-features ',xterm-kitty:RGB,xterm-ghostty:RGB'
       set -g status-position top
       set -g set-clipboard on
       set -g detach-on-destroy off

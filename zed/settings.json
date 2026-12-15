@@ -1,7 +1,7 @@
 {
   "$schema": "zed://schemas/settings",
 
-  "theme": "Dotfiles",
+  "theme": "Catppuccin Mocha",
 
   "base_keymap": "VSCode",
   "buffer_font_family": "MonoLisa",
@@ -775,6 +775,7 @@
   },
 
   "auto_install_extensions": {
+    "catppuccin": true,
     "html": true,
   },
 
