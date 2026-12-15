@@ -1,3 +1,5 @@
+{ pkgs, ... }:
+
 {
   programs.fish = {
     enable = true;
@@ -9,7 +11,27 @@
       set -g fish_greeting
       fish_add_path --global --path $HOME/.config/emacs/bin
 
-      fish_config theme choose catppuccin-mocha --color-theme=dark
+      ${
+        if pkgs.stdenv.hostPlatform.isLinux then
+          ''
+            if test -r ~/.config/noctalia/generated/terminal.json
+              set -g fish_color_command blue
+              set -g fish_color_param normal
+              set -g fish_color_quote green
+              set -g fish_color_error red
+              set -g fish_color_operator cyan
+              set -g fish_color_autosuggestion brblack
+              set -g fish_pager_color_completion normal
+              set -g fish_pager_color_description cyan
+              set -g fish_pager_color_selected_background --reverse
+            else
+              fish_config theme choose catppuccin-mocha --color-theme=dark
+            end
+            test -r ~/.config/fzf/themes/noctalia.fish; and source ~/.config/fzf/themes/noctalia.fish
+          ''
+        else
+          "fish_config theme choose catppuccin-mocha --color-theme=dark"
+      }
 
       zoxide init fish | source
       mise activate fish | source

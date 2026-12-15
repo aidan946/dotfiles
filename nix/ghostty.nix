@@ -1,3 +1,5 @@
+{ lib, pkgs, ... }:
+
 {
   programs.ghostty = {
     enable = true;
@@ -13,6 +15,7 @@
       # background-blur-radius = 32;
 
       theme = "Catppuccin Mocha";
+      config-file = lib.mkIf pkgs.stdenv.hostPlatform.isLinux "?themes/noctalia";
       window-padding-x = 8;
       window-padding-y = 8;
 

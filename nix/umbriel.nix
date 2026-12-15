@@ -1,15 +1,31 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
-  c = import ./colors.nix;
-  hex = name: alpha: "#${c.${name}}${alpha}";
+  once = action: {
+    inherit action;
+    repeat = false;
+  };
+  scratchpadRule = name: appId: {
+    match.app_id = appId;
+    default_scratchpad = name;
+    default_floating_size = {
+      width = 0.82;
+      height = 0.82;
+    };
+  };
+
+  emacsClient = "emacsclient --alternate-editor=";
 
   settings = {
+    # Noctalia rewrites this sibling file when the wallpaper changes.
+    include.optional.files = [ "noctalia.toml" ];
+    colors.shadow = "#00000040";
     general = {
       autostart = [
         "vicinae server"
         "noctalia"
         "dbus-update-activation-environment --systemd --all"
+        "systemctl --user start emacs.service"
         "wl-paste --type text --watch cliphist store"
       ];
       show_cheatsheet = false;
@@ -37,6 +53,7 @@ let
         vrr = "disabled";
         tearing = true;
         focus_at_startup = true;
+        layout.mode = "scrolling";
         workspaces = 9;
         workspace_axis = "horizontal";
       };
@@ -47,11 +64,17 @@ let
       };
     };
     appearance = {
+      border_width = 2;
+      corner_radius = 8;
       blur = {
-        enabled = false;
+        enabled = true;
+        client_requests = false;
+        radius = 3;
       };
       shadow = {
-        enabled = false;
+        enabled = true;
+        softness = 16;
+        offset_y = 4;
       };
     };
     animation = {
@@ -86,6 +109,7 @@ let
         action = "spawn kitty";
         repeat = false;
       };
+      "Mod+Shift+B" = once "spawn noctalia msg bar-toggle default eDP-1";
       "Mod+B" = {
         action = "spawn zen-browser";
         repeat = false;
@@ -146,16 +170,16 @@ let
       "Mod+K" = "window-focus-up";
       "Mod+L" = "window-focus-right";
       "Mod+Shift+H" = "column-move-left";
-      "Mod+Shift+K" = "window-move-down";
-      "Mod+Shift+J" = "window-move-up";
+      "Mod+Shift+K" = "window-move-up";
+      "Mod+Shift+J" = "window-move-down";
       "Mod+Shift+L" = "column-move-right";
       "Mod+Ctrl+H" = "output-focus-left";
       "Mod+Ctrl+K" = "output-focus-up";
       "Mod+Ctrl+J" = "output-focus-down";
       "Mod+Ctrl+L" = "output-focus-right";
       "Mod+Ctrl+Shift+H" = "window-move-to-output-left";
-      "Mod+Ctrl+Shift+K" = "window-move-to-output-down";
-      "Mod+Ctrl+Shift+J" = "window-move-to-output-up";
+      "Mod+Ctrl+Shift+K" = "window-move-to-output-up";
+      "Mod+Ctrl+Shift+J" = "window-move-to-output-down";
       "Mod+Ctrl+Shift+L" = "window-move-to-output-right";
       "Mod+F1" = "window-focus-next";
       "Mod+V" = {
@@ -178,6 +202,15 @@ let
         action = "window-toggle-fullscreen";
         repeat = false;
       };
+      "Mod+Alt+T" = once "layout-toggle-split";
+      "Mod+Minus" = "window-modify-primary-extent -0.02";
+      "Mod+Equal" = "window-modify-primary-extent +0.02";
+      "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02";
+      "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02";
+      Print = once "spawn noctalia msg screenshot-region";
+      "Shift+Print" = once "spawn noctalia msg screenshot-fullscreen";
+      "Ctrl+Print" = once "spawn noctalia msg screenshot-annotate";
+      "Mod+Escape" = once "spawn noctalia msg session lock";
       "Mod+R" = "window-cycle-primary-extent";
       "Mod+Shift+R" = "window-cycle-primary-extent-back";
       "Mod+Comma" = "window-consume-left";
@@ -228,23 +261,50 @@ let
         repeat = false;
       };
       "Mod+Tab" = "scratchpad-focus-next scratch";
-      "Mod+M" = {
-        action = "scratchpad-toggle music";
-        repeat = false;
-      };
+      "Mod+BackSpace" = once "scratchpad-toggle terminal";
+      "Mod+Shift+N" =
+        once "spawn ${emacsClient} -cn ${config.home.homeDirectory}/obsidian/personal/Inbox.md";
+      "Mod+Alt+N" = once "spawn xdg-open obsidian://daily?vault=personal";
+      "Mod+Ctrl+N" = once "spawn obsidian";
+      "Mod+D" = once "scratchpad-toggle discord";
+      "Mod+N" = once "scratchpad-toggle notes";
+      "Mod+M" = once "scratchpad-toggle music";
     };
     layout = {
       mode = "dwindle";
+      gap = 6;
+      # Add 4px at the screen edges for a 10px outer gap.
+      struts = {
+        top = 4;
+        bottom = 4;
+        left = 4;
+        right = 4;
+      };
       extent_presets = [
         0.333
+        0.4
         0.5
+        0.6
         0.667
+        1.0
       ];
       scrolling = {
         default_extent_fraction = 0.5;
       };
     };
     window_rule = [
+      {
+        match.is_floating = false;
+        shadow = false;
+      }
+      {
+        match.is_dialog = true;
+        default_floating = true;
+      }
+      {
+        match.title = "^(Open File|Open Files|Save As|Select Folder|Choose File|Authentication Required|Authenticate)$";
+        default_floating = true;
+      }
       {
         match = {
           app_id = "^dev.noctalia.Noctalia$";
@@ -272,6 +332,10 @@ let
         default_floating = true;
         default_focused = false;
         default_maximize = false;
+        default_floating_size_px = {
+          width = 480;
+          height = 270;
+        };
         default_pinned = true;
         default_position = {
           x = 20;
@@ -283,6 +347,8 @@ let
         match = {
           title = "^notificationtoasts_.+_desktop";
         };
+        block_capture = true;
+        default_floating = true;
         default_position = {
           x = 0;
           y = 0;
@@ -291,18 +357,32 @@ let
         default_focused = false;
         default_pinned = true;
       }
+      (scratchpadRule "music" "^[Ss]potify$")
+      (scratchpadRule "discord" "^[Dd]iscord$")
       {
-        match = {
-          app_id = "^[Ss]potify$";
-        };
-        default_scratchpad = "music";
-        default_floating_size = {
-          width = 0.9;
-          height = 0.9;
+        match.title = "^Obsidian Capture$";
+        default_scratchpad = "notes";
+        default_floating_size_px = {
+          width = 680;
+          height = 280;
         };
       }
+      (
+        (scratchpadRule "terminal" "^kitty-dropdown$")
+        // {
+          default_position = {
+            anchor = "top";
+            x = 0;
+            y = 10;
+          };
+        }
+      )
     ];
     layer_rule = [
+      {
+        match.namespace = "^noctalia-notification$";
+        block_capture = true;
+      }
       {
         match = {
           namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$";
@@ -333,77 +413,38 @@ let
         name = "scratch";
       }
       {
+        name = "terminal";
+        spawn_when_empty = "kitty --class kitty-dropdown";
+      }
+      {
+        name = "notes";
+        hide_when_empty = true;
+        spawn_when_empty = "${emacsClient} -e \"(my/capture)\"";
+      }
+      {
+        name = "discord";
+        spawn_when_empty = "discord";
+      }
+      {
         name = "music";
         spawn_when_empty = "spotify --enable-features=UseOzonePlatform --ozone-platform=wayland";
       }
     ];
   };
 
-  colors = {
-    background = hex "surface_container" "FF";
-    text_primary = hex "on_surface" "FF";
-    text_muted = hex "on_surface_variant" "FF";
-    accent_primary = hex "primary" "FF";
-    accent_secondary = hex "secondary" "FF";
-    warning = hex "tertiary" "FF";
-    error = hex "error" "FF";
-    insert_hint = hex "tertiary" "80";
-    backdrop = hex "surface_variant" "FF";
-
-    border = {
-      focused = hex "primary" "FF";
-      unfocused = hex "surface_variant" "FF";
-      outer = hex "surface" "FF";
-    };
-
-    overview = {
-      background_tint = hex "surface" "88";
-      badge = hex "primary" "FF";
-      workspace_background = hex "surface" "FF";
-    };
-
-    tab_bar = {
-      background = hex "surface_container" "FF";
-      text = hex "on_surface_variant" "FF";
-      active = hex "primary" "FF";
-      active_text = hex "on_primary" "FF";
-      active_unfocused = hex "surface_variant" "FF";
-      active_unfocused_text = hex "on_surface" "FF";
-      urgent = hex "error" "FF";
-      urgent_text = hex "on_error" "FF";
-    };
-
-    title_bar = {
-      background = hex "surface_container" "FF";
-      background_unfocused = hex "surface" "FF";
-      text = hex "on_surface" "FF";
-      text_unfocused = hex "on_surface_variant" "FF";
-      close = hex "error" "FF";
-      close_glyph = hex "on_error" "FF";
-      close_glyph_hover = hex "on_error" "FF";
-      maximize = hex "primary" "FF";
-      maximize_glyph = hex "on_primary" "FF";
-      maximize_glyph_hover = hex "on_primary" "FF";
-      minimize = hex "secondary" "FF";
-      minimize_glyph = hex "on_secondary" "FF";
-      minimize_glyph_hover = hex "on_secondary" "FF";
-    };
-  };
-
-  scratchpadBorders = {
-    match.is_scratchpad = true;
-    border_color_focused = hex "tertiary" "FF";
-    border_color_unfocused = hex "tertiary_container" "FF";
-  };
-
   toml = pkgs.formats.toml { };
 in
 {
-  xdg.configFile."umbriel/config.toml".source = toml.generate "umbriel-config.toml" (
-    settings
-    // {
-      inherit colors;
-      window_rule = settings.window_rule ++ [ scratchpadBorders ];
-    }
-  );
+  # User entries take priority over the distribution's standalone Emacs launcher.
+  xdg.dataFile."applications/emacs.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Emacs
+    Icon=emacs
+    Exec=${emacsClient} --create-frame --no-wait %F
+    Categories=Development;TextEditor;
+    StartupWMClass=Emacs
+  '';
+
+  xdg.configFile."umbriel/config.toml".source = toml.generate "umbriel-config.toml" settings;
 }

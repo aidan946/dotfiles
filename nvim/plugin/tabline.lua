@@ -36,20 +36,24 @@ vim.cmd [[
 ]]
 
 local function set_highlights()
-  local c = require('catppuccin.palettes').get_palette()
+  local function face(name)
+    return vim.api.nvim_get_hl(0, { name = name, link = false })
+  end
+  local normal, muted, panel = face('Normal'), face('Comment'), face('NormalFloat')
+  local accent = face('Function').fg or normal.fg
   local hl = function(name, opts)
     vim.api.nvim_set_hl(0, name, opts)
   end
 
-  hl('MiniTablineCurrent', { fg = c.text, bg = c.base, bold = true, italic = true })
-  hl('MiniTablineVisible', { fg = c.overlay2, bg = c.mantle })
-  hl('MiniTablineHidden', { fg = c.overlay0, bg = c.mantle })
+  hl('MiniTablineCurrent', { fg = normal.fg, bg = normal.bg, bold = true, italic = true })
+  hl('MiniTablineVisible', { fg = normal.fg, bg = panel.bg })
+  hl('MiniTablineHidden', { fg = muted.fg, bg = panel.bg })
   hl('MiniTablineModifiedCurrent', { link = 'MiniTablineCurrent' })
   hl('MiniTablineModifiedVisible', { link = 'MiniTablineVisible' })
   hl('MiniTablineModifiedHidden', { link = 'MiniTablineHidden' })
-  hl('MiniTablineFill', { bg = c.crust })
-  hl('MiniTablineTrunc', { fg = c.overlay1, bg = c.crust })
-  hl('MiniTablineTabpagesection', { fg = c.crust, bg = c.blue, bold = true })
+  hl('MiniTablineFill', { bg = normal.bg })
+  hl('MiniTablineTrunc', { fg = muted.fg, bg = normal.bg })
+  hl('MiniTablineTabpagesection', { fg = accent, bg = panel.bg, bold = true })
 end
 
 set_highlights()

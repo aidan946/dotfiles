@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   programs.tmux = {
@@ -16,6 +16,7 @@
       {
         plugin = catppuccin;
         extraConfig = ''
+          ${lib.optionalString pkgs.stdenv.hostPlatform.isLinux "source-file -q ~/.config/tmux/themes/noctalia.conf"}
           set -g @catppuccin_flavor "mocha"
           set -g @catppuccin_window_status_style "rounded"
           set -g status-right-length 100

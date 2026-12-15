@@ -387,6 +387,7 @@ in
       [
         (section cfg.settings)
         (section colors)
+        "source-optional=~/.config/mango/noctalia.conf"
       ]
       ++ map repeated [
         "env"

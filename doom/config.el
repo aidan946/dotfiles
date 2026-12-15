@@ -12,7 +12,9 @@
 (setq doom-font (font-spec :family "Maple Mono" :size 22 :weight 'regular))
 
 (setq catppuccin-flavor 'mocha)
-(setq doom-theme 'catppuccin)
+(setq doom-theme (if (file-readable-p (expand-file-name "noctalia-theme.el" custom-theme-directory))
+                     'noctalia
+                   'catppuccin))
 
 (setq display-line-numbers-type 'relative)
 
@@ -162,6 +164,13 @@
                     gpt-6-luna))))
 
 (load! "chat")
+(load! "notes")
+
+(map! :leader
+      (:prefix ("n o" . "Obsidian")
+       :desc "Inbox" "i" (cmd! (find-file (expand-file-name "Inbox.md" my/vault)))
+       :desc "Daily note" "d" (cmd! (browse-url-xdg-open "obsidian://daily?vault=personal"))
+       :desc "Search vault" "s" (cmd! (consult-ripgrep my/vault))))
 
 ;;; Dashboard
 

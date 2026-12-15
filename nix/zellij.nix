@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 let
   bind = keys: actions: {
@@ -43,7 +43,7 @@ in
     enable = true;
 
     settings = {
-      theme = "catppuccin-mocha";
+      theme = if pkgs.stdenv.hostPlatform.isLinux then "noctalia" else "catppuccin-mocha";
       show_startup_tips = false;
       mouse_mode = true;
       scroll_buffer_size = 100000;

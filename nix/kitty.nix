@@ -1,3 +1,5 @@
+{ lib, pkgs, ... }:
+
 {
   xdg.configFile."kitty/tab_bar.py".source = ../kitty/kitty-tab-bar.py;
 
@@ -28,8 +30,7 @@
       tab_bar_style = "custom";
       tab_bar_min_tabs = 1;
       tab_separator = ''""'';
-      tab_title_template = "{fmt.bg._1e1e2e}{fmt.fg._9399b2}{fmt.fg._11111b}{fmt.bg._9399b2}{index} {fmt.fg._cdd6f4}{fmt.bg._313244} {title if len(title) <= 24 else title[:23] + chr(8230)}{fmt.fg._313244}{fmt.bg._1e1e2e} {fmt.fg.default}";
-      active_tab_title_template = "{fmt.bg._1e1e2e}{fmt.fg._cba6f7}{fmt.fg._11111b}{fmt.bg._cba6f7}{index} {fmt.fg._cdd6f4}{fmt.bg._45475a} {title if len(title) <= 24 else title[:23] + chr(8230)}{fmt.fg._45475a}{fmt.bg._1e1e2e} {fmt.fg.default}";
+      tab_title_template = "{title if len(title) <= 24 else title[:23] + chr(8230)}";
 
       foreground = "#CDD6F4";
       background = "#1E1E2E";
@@ -47,7 +48,6 @@
       active_tab_background = "#CBA6F7";
       inactive_tab_foreground = "#CDD6F4";
       inactive_tab_background = "#1E1E2E";
-      tab_bar_background = "#1E1E2E";
       mark1_foreground = "#1E1E2E";
       mark1_background = "#B4BEFE";
       mark2_foreground = "#1E1E2E";
@@ -71,6 +71,9 @@
       color14 = "#94E2D5";
       color15 = "#A6ADC8";
     };
+    extraConfig = lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+      include themes/noctalia.conf
+    '';
     keybindings = {
       "shift+enter" = "send_text all \\n";
       "ctrl+shift+t" = "new_tab_with_cwd";
