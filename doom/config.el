@@ -16,13 +16,28 @@
                     (or (getenv "XDG_CONFIG_HOME") "~/.config"))
   "Wallpaper palette Noctalia writes in Catppuccin's colour names.")
 
+(defconst my/noctalia-required-colors
+  '(accent base blue crust flamingo green lavender mantle maroon mauve
+    overlay0 overlay1 overlay2 peach pink red rosewater sapphire sky
+    subtext0 subtext1 surface0 surface1 surface2 teal text yellow))
+
 (defun my/noctalia-palette ()
-  "Return the generated palette as an alist, or nil when there is none."
-  (when (file-readable-p my/noctalia-syntax-file)
-    (ignore-errors
+  "Return a complete palette or nil if the file is absent or invalid."
+  (condition-case nil
       (with-temp-buffer
         (insert-file-contents my/noctalia-syntax-file)
-        (json-parse-buffer :object-type 'alist)))))
+        (let ((palette (json-parse-buffer :object-type 'alist)))
+          (skip-chars-forward " \t\r\n")
+          (when (and (eobp)
+                     (listp palette)
+                     (seq-every-p
+                      (lambda (key)
+                        (let ((value (alist-get key palette)))
+                          (and (stringp value)
+                               (string-match-p "\\`#[[:xdigit:]]\\{6\\}\\'" value))))
+                      my/noctalia-required-colors))
+            palette)))
+    ((file-error json-error) nil)))
 
 ;; Catppuccin keeps a defined value for its palette, so setting it before the
 ;; theme loads recolours every face. Without a palette it stays stock Mocha.
@@ -32,7 +47,8 @@
 (defun my/apply-noctalia-palette ()
   "Reload Catppuccin with the current wallpaper palette."
   (interactive)
-  (when-let* ((palette (my/noctalia-palette)))
+  (when-let* ((palette (my/noctalia-palette))
+              ((not (equal palette (bound-and-true-p catppuccin-mocha-colors)))))
     (setq catppuccin-mocha-colors palette)
     (when (memq 'catppuccin custom-enabled-themes)
       (load-theme 'catppuccin t))))
