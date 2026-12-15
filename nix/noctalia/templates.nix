@@ -23,7 +23,7 @@ let
     status=0
     for server in server notes; do
       [ -S "''${XDG_RUNTIME_DIR:-/tmp}/emacs/$server" ] || continue
-      if ! emacsclient -s "$server" -e '(my/apply-noctalia-palette)' >/dev/null; then
+      if ! emacsclient -s "$server" -e '(my/apply-editor-theme)' >/dev/null; then
         echo "Noctalia could not refresh Emacs ($server)" >&2
         status=1
       fi

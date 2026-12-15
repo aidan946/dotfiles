@@ -11,6 +11,10 @@
 
 (setq doom-font (font-spec :family "Maple Mono" :size 22 :weight 'regular))
 
+(defvar my/editor-theme-file
+  (expand-file-name "editor-theme" (or (getenv "XDG_CONFIG_HOME") "~/.config"))
+  "Theme name picked by `my.editorTheme' in nix/common.nix.")
+
 (defvar my/noctalia-syntax-file
   (expand-file-name "noctalia/generated/syntax.json"
                     (or (getenv "XDG_CONFIG_HOME") "~/.config"))
@@ -39,21 +43,41 @@
             palette)))
     ((file-error json-error) nil)))
 
-;; Catppuccin keeps a defined value for its palette, so setting it before the
-;; theme loads recolours every face. Without a palette it stays stock Mocha.
-(when-let* ((palette (my/noctalia-palette)))
-  (setq catppuccin-mocha-colors palette))
+;; The wallpaper gets its own Catppuccin flavour, so the stock flavours stay
+;; untouched and switching back to one needs no restart.
+(defvar catppuccin-wallpaper-colors nil
+  "Wallpaper palette, used as a Catppuccin flavour.")
 
-(defun my/apply-noctalia-palette ()
-  "Reload Catppuccin with the current wallpaper palette."
+(defun my/editor-theme-flavor ()
+  "Return the Catppuccin flavour for the chosen theme, defaulting to Mocha."
+  (pcase (or (ignore-errors
+               (with-temp-buffer
+                 (insert-file-contents my/editor-theme-file)
+                 (string-trim (buffer-string))))
+             "catppuccin-mocha")
+    ("wallpaper" (if-let* ((palette (my/noctalia-palette)))
+                     (progn (setq catppuccin-wallpaper-colors palette)
+                            'wallpaper)
+                   'mocha))
+    ("catppuccin-macchiato" 'macchiato)
+    ("catppuccin-frappe" 'frappe)
+    ("catppuccin-latte" 'latte)
+    (_ 'mocha)))
+
+(defun my/apply-editor-theme ()
+  "Reload Catppuccin if the chosen theme or wallpaper palette changed."
   (interactive)
-  (when-let* ((palette (my/noctalia-palette))
-              ((not (equal palette (bound-and-true-p catppuccin-mocha-colors)))))
-    (setq catppuccin-mocha-colors palette)
-    (when (memq 'catppuccin custom-enabled-themes)
-      (load-theme 'catppuccin t))))
+  (let* ((old-flavor (bound-and-true-p catppuccin-flavor))
+         (old-colors catppuccin-wallpaper-colors)
+         (flavor (my/editor-theme-flavor)))
+    (unless (and (eq flavor old-flavor)
+                 (or (not (eq flavor 'wallpaper))
+                     (equal old-colors catppuccin-wallpaper-colors)))
+      (setq catppuccin-flavor flavor)
+      (when (memq 'catppuccin custom-enabled-themes)
+        (load-theme 'catppuccin t)))))
 
-(setq catppuccin-flavor 'mocha
+(setq catppuccin-flavor (my/editor-theme-flavor)
       doom-theme 'catppuccin)
 
 (setq display-line-numbers-type 'relative)
