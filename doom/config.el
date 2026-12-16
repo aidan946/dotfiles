@@ -73,6 +73,21 @@
 (add-hook! 'eglot-managed-mode-hook
   (eglot-inlay-hints-mode -1))
 
+;;; Diagnostics
+
+(after! flymake
+  ;; Messages under the cursor line; swap `fancy' for `eol' to keep them on the line
+  (setq flymake-inline-diagnostics '((current-line . eol))
+        flymake-indicator-type 'margins
+        flymake-margin-indicator-position 'left-margin
+        flymake-margin-indicators-string
+        '((error "󰅚" compilation-error)
+          (warning "󰀪" compilation-warning)
+          (note "󰋽" compilation-info)))
+  ;; Only errors get an underline
+  (set-face-attribute 'flymake-warning nil :underline nil)
+  (set-face-attribute 'flymake-note nil :underline nil))
+
 ;;; Debugger
 
 (after! dape
@@ -85,7 +100,7 @@
   :hook ((tuareg-mode . ocaml-eglot-mode)
          (ocaml-eglot-mode . eglot-ensure))
   :config
-  (setq ocaml-eglot-syntax-checker 'flycheck))
+  (setq ocaml-eglot-syntax-checker 'flymake))
 
 
 (use-package! gleam-ts-mode)
