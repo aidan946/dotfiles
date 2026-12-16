@@ -22,6 +22,7 @@ in
     "$HOME/.local/share/mise/shims"
   ];
   programs.zoxide.enable = true;
+  home.shellAliases.cd = "z";
 
   home.username = "aidan";
   home.stateVersion = "26.11"; # Please read the comment before changing.
@@ -68,15 +69,13 @@ in
     bootdev-cli
   ];
 
+  # Live links, so edits apply without a rebuild and vim.pack updates its lockfile in place.
   home.file = {
     ".config/doom".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/doom";
+    ".config/nvim".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/nvim";
     ".config/mise/conf.d/dotfiles.toml".source = ../mise/dotfiles.toml;
-    ".config/nvim/after".source = ../nvim/after;
-    ".config/nvim/lua".source = ../nvim/lua;
-    ".config/nvim/plugin".source = ../nvim/plugin;
-    ".config/nvim/snippets".source = ../nvim/snippets;
-    ".config/nvim/init.lua".source = ../nvim/init.lua;
   };
 
   # See themes/palettes.nix for the available terminal themes.

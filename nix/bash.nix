@@ -5,7 +5,6 @@
     enable = true;
 
     shellAliases = {
-      cd = "z";
       ls = "eza";
     };
 

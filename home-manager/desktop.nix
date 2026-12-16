@@ -16,7 +16,7 @@
         workspace_axis = "horizontal";
       };
       DP-3 = {
-        mode = "3440x1440@144";
+        mode = "3440x1440@144.001";
         position = [
           0
           0

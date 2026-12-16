@@ -76,7 +76,7 @@
 ;;; Diagnostics
 
 (after! flymake
-  ;; Messages under the cursor line; swap `fancy' for `eol' to keep them on the line
+  ;; Show messages for the cursor line only, at the end of the line.
   (setq flymake-inline-diagnostics '((current-line . eol))
         flymake-indicator-type 'margins
         flymake-margin-indicator-position 'left-margin
@@ -103,7 +103,7 @@
   (setq ocaml-eglot-syntax-checker 'flymake))
 
 
-(use-package! gleam-ts-mode)
+;; gleam-ts-mode autoloads itself for .gleam files.
 (add-hook 'gleam-ts-mode-hook #'eglot-ensure)
 
 ;;; Agent tasks

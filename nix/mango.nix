@@ -174,7 +174,7 @@ let
     tag_rule = map (n: "id:${n},layout_name:dwindle") numbers;
     bind = [
       # ---------------------------------------------------------------- apps / session
-      "SUPER,t,spawn,ghostty"
+      "SUPER,t,spawn,kitty"
       "SUPER,b,spawn,zen-browser"
       "SUPER,e,spawn,luciole"
       "SUPER,space,spawn,vicinae toggle"
@@ -205,7 +205,6 @@ let
       # ---------------------------------------------------------------- window state
       "SUPER,v,togglefloating,"
       "SUPER,p,toggleglobal,"
-      "SUPER,g,toggleglobal,"
       "SUPER,f,togglemaximizescreen,"
       "SUPER+CTRL,f,togglefakefullscreen,"
       "SUPER+SHIFT,f,togglefullscreen,"
@@ -245,7 +244,6 @@ let
       "SUPER+SHIFT,Return,minimized,"
       "SUPER,Return,toggle_scratchpad"
       "SUPER+CTRL,Return,restore_minimized"
-      "SUPER,Tab,toggle_scratchpad"
       "SUPER,i,minimized,"
       "SUPER+SHIFT,i,restore_minimized"
       # ---------------------------------------------------------------- gaps

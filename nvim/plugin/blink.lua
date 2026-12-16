@@ -1,6 +1,5 @@
 vim.pack.add {
   { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range '1.x' },
-  'https://github.com/saghen/blink.compat',
 }
 local make_stop = function()
   local au_opts = { pattern = '*:n', once = true }
@@ -13,8 +12,6 @@ local make_stop = function()
 end
 local opts = { pattern = 'MiniSnippetsSessionStart', callback = make_stop }
 vim.api.nvim_create_autocmd('User', opts)
-
-require 'blink.compat'
 
 local snippets = require 'mini.snippets'
 snippets.setup { snippets = { snippets.gen_loader.from_lang() } }

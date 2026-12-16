@@ -20,8 +20,6 @@ vim.g.fff = {
   },
 }
 
-vim.keymap.set('n', 'sf', function() end, { desc = 'FFFind files' })
-
 vim.keymap.set('n', '<leader>sf', function()
   require('fff').find_files()
 end, { desc = 'Search Files' })

@@ -10,6 +10,4 @@
            :branch "main"
            :files ("gleam-ts-*.el")))
 
-(package! shell-maker)
-(package! acp)
 (package! agent-shell)

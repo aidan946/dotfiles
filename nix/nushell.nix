@@ -8,10 +8,6 @@
       buffer_editor = "nvim";
     };
 
-    shellAliases = {
-      cd = "z";
-    };
-
     extraConfig = ''
       use ($nu.cache-dir | path join mise.nu)
       mkdir ($nu.data-dir | path join "vendor/autoload")

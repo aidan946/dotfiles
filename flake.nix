@@ -39,8 +39,6 @@
             profile
           ];
         };
-      laptop = mkHome ./home-manager/laptop.nix;
-      desktop = mkHome ./home-manager/desktop.nix;
       integrated = home: {
         home-manager = {
           useGlobalPkgs = true;
@@ -51,12 +49,10 @@
       };
     in
     {
+      # Named user@hostname so a bare `home-manager switch --flake ~/dotfiles` picks the right one.
       homeConfigurations = {
-        "aidan@aidan-linux-laptop" = laptop;
-        "aidan@aidan-linux-desktop" = desktop;
-        "aidan@laptop" = laptop;
-        "aidan@desktop" = desktop;
-        aidan = laptop; # Preserve the existing standalone laptop command.
+        "aidan@aidan-linux-laptop" = mkHome ./home-manager/laptop.nix;
+        "aidan@aidan-linux-desktop" = mkHome ./home-manager/desktop.nix;
       };
 
       darwinConfigurations.aidan = nix-darwin.lib.darwinSystem {

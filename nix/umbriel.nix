@@ -102,27 +102,12 @@ let
       workspaceKeys
       // directionKeys
       // {
-        "Mod+T" = {
-          action = "spawn kitty";
-          repeat = false;
-        };
+        "Mod+T" = once "spawn kitty";
         "Mod+Shift+B" = once "spawn noctalia msg bar-toggle default ${machine.primary}";
-        "Mod+B" = {
-          action = "spawn zen-browser";
-          repeat = false;
-        };
-        "Mod+E" = {
-          action = "spawn luciole";
-          repeat = false;
-        };
-        "Mod+Space" = {
-          action = "spawn vicinae toggle";
-          repeat = false;
-        };
-        "Mod+Q" = {
-          action = "window-close";
-          repeat = false;
-        };
+        "Mod+B" = once "spawn zen-browser";
+        "Mod+E" = once "spawn luciole";
+        "Mod+Space" = once "spawn vicinae toggle";
+        "Mod+Q" = once "window-close";
         "Mod+Shift+Escape" = {
           action = "shortcuts-inhibit-toggle";
           allow_when_inhibited = true;
@@ -163,26 +148,11 @@ let
           allow_when_locked = true;
         };
         "Mod+F1" = "window-focus-next";
-        "Mod+V" = {
-          action = "window-toggle-floating";
-          repeat = false;
-        };
-        "Mod+P" = {
-          action = "window-toggle-pinned";
-          repeat = false;
-        };
-        "Mod+F" = {
-          action = "window-toggle-maximize";
-          repeat = false;
-        };
-        "Mod+Ctrl+F" = {
-          action = "window-toggle-maximize-to-edges";
-          repeat = false;
-        };
-        "Mod+Shift+F" = {
-          action = "window-toggle-fullscreen";
-          repeat = false;
-        };
+        "Mod+V" = once "window-toggle-floating";
+        "Mod+P" = once "window-toggle-pinned";
+        "Mod+F" = once "window-toggle-maximize";
+        "Mod+Ctrl+F" = once "window-toggle-maximize-to-edges";
+        "Mod+Shift+F" = once "window-toggle-fullscreen";
         "Mod+Alt+T" = once "layout-toggle-split";
         "Mod+Minus" = "window-modify-primary-extent -0.02";
         "Mod+Equal" = "window-modify-primary-extent +0.02";
@@ -198,31 +168,16 @@ let
         "Mod+Period" = "window-consume-right";
         "Mod+Ctrl+Comma" = "window-consume-from-left";
         "Mod+Ctrl+Period" = "window-consume-from-right";
-        "Mod+W" = {
-          action = "column-toggle-tabbed";
-          repeat = false;
-        };
+        "Mod+W" = once "column-toggle-tabbed";
         "Mod+Alt+Right" = "column-focus-tab-next";
         "Mod+Alt+Left" = "column-focus-tab-previous";
         "Mod+WheelUp" = "window-focus-left";
         "Mod+WheelDown" = "window-focus-right";
-        "Mod+O" = {
-          action = "overview-toggle";
-          repeat = false;
-        };
-        "Mod+Shift+P" = {
-          action = "dpms-off";
-          repeat = false;
-        };
-        "Mod+Shift+Return" = {
-          action = "window-move-to-scratchpad scratch";
-          repeat = false;
-        };
+        "Mod+O" = once "overview-toggle";
+        "Mod+Shift+P" = once "dpms-off";
+        "Mod+Shift+Return" = once "window-move-to-scratchpad scratch";
         "Mod+Return" = "scratchpad-toggle scratch";
-        "Mod+Ctrl+Return" = {
-          action = "window-restore-from-scratchpad scratch";
-          repeat = false;
-        };
+        "Mod+Ctrl+Return" = once "window-restore-from-scratchpad scratch";
         "Mod+Tab" = "scratchpad-focus-next scratch";
         "Mod+BackSpace" = once "scratchpad-toggle terminal";
         "Mod+Shift+N" =
@@ -362,13 +317,7 @@ let
         blur_optimized = false;
       }
     ];
-    hot_corners = {
-      top_left = {
-        enabled = false;
-        delay_ms = 500;
-        action = "overview-open";
-      };
-    };
+    hot_corners.top_left.enabled = false;
     environment = {
       QT_QPA_PLATFORMTHEME = "kde";
     };

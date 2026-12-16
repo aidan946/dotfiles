@@ -4,7 +4,6 @@
   programs.fish = {
     enable = true;
     shellAliases = {
-      cd = "z";
       ls = "eza";
     };
     interactiveShellInit = ''
@@ -15,8 +14,8 @@
         opam env --shell fish | source
       end
 
-      # Our prompt handles both the leading newline and vi mode.
-      functions -e _pure_prompt_new_line fish_mode_prompt
+      # Our prompt shows the vi mode itself.
+      functions -e fish_mode_prompt
 
       function fish_prompt
         set -l last_status $status

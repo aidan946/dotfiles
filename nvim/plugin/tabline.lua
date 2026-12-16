@@ -39,7 +39,7 @@ local function set_highlights()
   local function face(name)
     return vim.api.nvim_get_hl(0, { name = name, link = false })
   end
-  local normal, muted, panel = face('Normal'), face('Comment'), face('NormalFloat')
+  local normal, muted, panel = face 'Normal', face 'Comment', face 'NormalFloat'
   local accent = face('Function').fg or normal.fg
   local hl = function(name, opts)
     vim.api.nvim_set_hl(0, name, opts)
