@@ -8,8 +8,6 @@
   };
   autostart = [
     "dbus-update-activation-environment --systemd --all"
-    "vicinae server"
     "noctalia"
-    "wl-paste --type text --watch cliphist store"
   ];
 }

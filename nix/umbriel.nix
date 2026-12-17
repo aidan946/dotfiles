@@ -56,12 +56,12 @@ let
     };
     output = machine.umbrielOutputs;
     appearance = {
-      border_width = 2;
+      border_width = 1;
       corner_radius = 8;
       blur = {
         enabled = true;
         client_requests = false;
-        radius = 3;
+        radius = 6;
       };
       shadow = {
         enabled = true;
@@ -106,7 +106,8 @@ let
         "Mod+Shift+B" = once "spawn noctalia msg bar-toggle default ${machine.primary}";
         "Mod+B" = once "spawn zen-browser";
         "Mod+E" = once "spawn luciole";
-        "Mod+Space" = once "spawn vicinae toggle";
+        "Mod+Space" = once "spawn noctalia msg panel-toggle launcher";
+        "Mod+X" = once "spawn ${emacsClient} --create-frame --no-wait";
         "Mod+Q" = once "window-close";
         "Mod+Shift+Escape" = {
           action = "shortcuts-inhibit-toggle";
@@ -191,8 +192,8 @@ let
       };
     layout = {
       mode = "dwindle";
-      gap = 6;
-      # Add 4px at the screen edges for a 10px outer gap.
+      gap = 8;
+      # Add 4px at the screen edges for a 12px outer gap.
       struts = {
         top = 4;
         bottom = 4;
@@ -356,8 +357,23 @@ in
     Icon=emacs
     Exec=${emacsClient} --create-frame --no-wait %F
     Categories=Development;TextEditor;
+    MimeType=text/english;text/plain;text/x-makefile;text/x-c++hdr;text/x-c++src;text/x-chdr;text/x-csrc;text/x-java;text/x-moc;text/x-pascal;text/x-tcl;text/x-tex;application/x-shellscript;text/x-c;text/x-c++;
     StartupWMClass=Emacs
   '';
+
+  # Hide the distribution's "Emacs (Client)" entry; its "New Instance" action starts a standalone Emacs.
+  xdg.dataFile."applications/emacsclient.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Emacs (Client)
+    Hidden=true
+  '';
+
+  # Typing `emacs` opens a frame on the daemon; use `command emacs` for the real binary.
+  home.shellAliases = {
+    emacs = "${emacsClient} --create-frame --no-wait";
+    et = "${emacsClient} --tty";
+  };
 
   systemd.user.services.emacs-notes = {
     Unit.Description = "Emacs daemon for quick notes capture";

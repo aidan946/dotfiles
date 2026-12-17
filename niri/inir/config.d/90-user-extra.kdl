@@ -35,3 +35,7 @@
 //       position x=0 y=0
 //   }
 // ─────────────────────────────────────────────────────────────────────────────
+
+binds {
+    Mod+X hotkey-overlay-title="Emacs (client)" { spawn "emacsclient" "--alternate-editor=" "--create-frame" "--no-wait"; }
+}

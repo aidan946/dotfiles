@@ -177,7 +177,8 @@ let
       "SUPER,t,spawn,kitty"
       "SUPER,b,spawn,zen-browser"
       "SUPER,e,spawn,luciole"
-      "SUPER,space,spawn,vicinae toggle"
+      "SUPER,space,spawn,noctalia msg panel-toggle launcher"
+      "SUPER,x,spawn,emacsclient --alternate-editor= --create-frame --no-wait"
       "SUPER,q,killclient,"
       "SUPER,Escape,quit"
       "SUPER+CTRL,r,reload_config"
@@ -298,11 +299,6 @@ let
       # Window rule
       "is_floating:1,width:1020,height:900,app_id:^dev.noctalia.Noctalia$"
       "is_floating:1,title:^(Picture-in-Picture|Picture in picture)$"
-      "no_fade_in:1,no_fade_out:1,app_id:^vicinae"
-    ];
-    layer_rule = [
-      # layer rule
-      "no_animation:1,layer_name:vicinae"
     ];
   };
 

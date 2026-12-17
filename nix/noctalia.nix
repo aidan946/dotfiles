@@ -45,17 +45,20 @@
             "control-center"
             "session"
           ];
-          background_opacity = 0.9;
+          background_opacity = 0.7;
           concave_edge_corners = false;
           margin_edge = 8;
           margin_ends = 8;
+          # Default 1px leaves a visible seam under attached panels at 1.25x output scale.
+          panel_overlap = 2;
           radius = 8;
           scale = 1.25;
           shadow = false;
           start = [
             "workspaces"
+            "media"
           ];
-          thickness = 40;
+          thickness = 34;
           widget_spacing = 8;
         };
       };
@@ -92,10 +95,11 @@
         ];
       };
       shell = {
-        clipboard_enabled = false;
+        clipboard_enabled = true;
         polkit_agent = true;
         popup_shadows = false;
         telemetry_enabled = false;
+        animation.speed = 2.0;
         greeter_sync = {
           auto_sync = true;
         };
@@ -165,7 +169,7 @@
       };
       widget = {
         clock = {
-          format = "{:%l:%M %p}";
+          format = "{:%-I:%M %p}";
         };
         network = {
           show_label = false;
