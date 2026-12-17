@@ -2,7 +2,19 @@
   "$schema": "zed://schemas/settings",
   "theme": "Catppuccin Mocha",
   "base_keymap": "VSCode",
-  "buffer_font_family": "Maple Mono",
+  "ui_font_family": "Geist",
+  "buffer_font_family": "Monaspace Neon Frozen",
+  "buffer_font_size": 21,
+  "buffer_line_height": { "custom": 1.4 },
+  "buffer_font_features": { "calt": true, "liga": true },
+  "theme_overrides": {
+    "Catppuccin Mocha": {
+      "syntax": {
+        "comment": { "font_style": "italic" },
+        "comment.doc": { "font_style": "italic" }
+      }
+    }
+  },
   "vim_mode": true,
   "colorize_brackets": true,
   "completion_menu_item_kind": "symbol",

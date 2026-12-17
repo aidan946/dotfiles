@@ -7,12 +7,11 @@
     enable = true;
     package = null;
     settings = {
-      font_family = "Maple Mono";
+      font_family = "Monaspace Neon Frozen";
       bold_font = "auto";
-      italic_font = "auto";
-      bold_italic_font = "auto";
-      font_size = 16.0;
-      # font_features = "Maple Mono +cv31 +cv32 +cv33 +cv34 +cv35 +cv36 +cv37 +cv38 +cv66 +ss03 +ss10 +ss11";
+      italic_font = "MonaspaceRadonFrozen-Italic";
+      bold_italic_font = "MonaspaceRadonFrozen-BoldItalic";
+      font_size = 15.0;
 
       touch_scroll_multiplier = 3.0;
       sync_to_monitor = false;

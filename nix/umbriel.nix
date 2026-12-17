@@ -35,8 +35,8 @@ let
     match.app_id = appId;
     default_scratchpad = name;
     default_floating_size = {
-      width = 0.82;
-      height = 0.82;
+      width = 0.9;
+      height = 0.9;
     };
   };
 
@@ -44,6 +44,13 @@ let
   openCapture = pkgs.writeShellScript "open-capture" ''
     systemctl --user start emacs-notes.service
     exec emacsclient -s notes -e "(my/capture)"
+  '';
+
+  toggleWallpaper = pkgs.writeShellScript "toggle-wallpaper" ''
+    case "$(noctalia msg config-get wallpaper.automation.enabled)" in
+      true) exec noctalia msg config-set wallpaper.automation.enabled false ;;
+      false) exec noctalia msg config-set wallpaper.automation.enabled true ;;
+    esac
   '';
 
   settings = {
@@ -56,12 +63,12 @@ let
     };
     output = machine.umbrielOutputs;
     appearance = {
-      border_width = 1;
-      corner_radius = 8;
+      border_width = if machine.laptop then 2 else 1;
+      corner_radius = if machine.laptop then 10 else 8;
       blur = {
         enabled = true;
         client_requests = false;
-        radius = 6;
+        radius = if machine.laptop then 8 else 6;
       };
       shadow = {
         enabled = true;
@@ -101,6 +108,10 @@ let
     keybinds =
       workspaceKeys
       // directionKeys
+      // lib.optionalAttrs machine.laptop {
+        "Mod+Shift+W" = once "spawn noctalia msg wallpaper-next";
+        "Mod+Ctrl+W" = once "spawn ${toggleWallpaper}";
+      }
       // {
         "Mod+T" = once "spawn kitty";
         "Mod+Shift+B" = once "spawn noctalia msg bar-toggle default ${machine.primary}";
@@ -192,14 +203,19 @@ let
       };
     layout = {
       mode = "dwindle";
-      gap = 8;
-      # Add 4px at the screen edges for a 12px outer gap.
-      struts = {
-        top = 4;
-        bottom = 4;
-        left = 4;
-        right = 4;
-      };
+      # Tighter on the laptop screen. Struts add to the gap at the screen edges,
+      # giving a 12px outer gap on the desktop and 8px on the laptop.
+      gap = if machine.laptop then 6 else 8;
+      struts =
+        let
+          s = if machine.laptop then 2 else 4;
+        in
+        {
+          top = s;
+          bottom = s;
+          left = s;
+          right = s;
+        };
       extent_presets = [
         0.333
         0.4
@@ -341,7 +357,7 @@ let
       }
       {
         name = "music";
-        spawn_when_empty = "spotify --enable-features=UseOzonePlatform --ozone-platform=wayland";
+        spawn_when_empty = "spotify";
       }
     ];
   };
@@ -385,6 +401,11 @@ in
       Restart = "on-failure";
     };
   };
+
+  # Read by /usr/bin/spotify, so the launcher and the scratchpad both get native Wayland.
+  xdg.configFile."spotify-flags.conf".text = ''
+    --ozone-platform=wayland
+  '';
 
   xdg.configFile."umbriel/config.toml".source = toml.generate "umbriel-config.toml" settings;
 }

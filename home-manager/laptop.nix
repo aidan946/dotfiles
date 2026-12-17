@@ -1,3 +1,5 @@
+{ lib, config, ... }:
+
 {
   _module.args.machine = {
     laptop = true;
@@ -19,7 +21,44 @@
     }
   '';
 
+  dconf.settings."org/gnome/desktop/interface".font-name = "Geist 11";
+  fonts.fontconfig.defaultFonts.sansSerif = [ "Geist" ];
+
+  # KDE and GTK also write these files. Preserve their other settings.
+  home.activation.laptopFonts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ -x /usr/bin/kwriteconfig6 ]; then
+      for key in font menuFont toolBarFont; do
+        run /usr/bin/kwriteconfig6 --file kdeglobals --group General --key "$key" "Geist,11,-1,5,50,0,0,0,0,0"
+      done
+      for version in 3 4; do
+        run /usr/bin/kwriteconfig6 --file "${config.xdg.configHome}/gtk-$version.0/settings.ini" --group Settings --key gtk-font-name "Geist 11"
+      done
+    fi
+  '';
+
   programs.noctalia.settings = {
+    bar.default = {
+      end = lib.mkForce [
+        "tray"
+        "notifications"
+        "network"
+        "battery"
+        "control-center"
+      ];
+      scale = lib.mkForce 1.0;
+      thickness = lib.mkForce 32;
+      background_opacity = lib.mkForce 0.85;
+      radius = lib.mkForce 10;
+    };
+    wallpaper = {
+      automation = {
+        enabled = true;
+        interval_seconds = 1800;
+        order = "random";
+      };
+      transition = [ "fade" ];
+      transition_duration = 750.0;
+    };
     widget = {
       battery = {
         display_mode = "graphic";

@@ -33,6 +33,8 @@ in
 
   home.packages = with pkgs; [
     maple-mono.truetype
+    monaspace.frozen
+    geist-font
     nerd-fonts.fira-code
     nerd-fonts.symbols-only
     symbola

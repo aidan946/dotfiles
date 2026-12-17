@@ -8,11 +8,16 @@
 
 ;;; Appearance
 
-(setq doom-font (font-spec :family "Maple Mono" :size 20 :weight 'regular)
+(setq doom-font (font-spec :family "Monaspace Neon Frozen" :size 21 :weight 'regular)
       display-line-numbers-type 'relative)
 
 (setq catppuccin-flavor 'mocha
       doom-theme 'catppuccin)
+
+;; Keep the theme's comment colours and the buffer's text scale.
+(custom-set-faces!
+  '(font-lock-comment-face :family "Monaspace Radon Frozen" :slant italic)
+  '(font-lock-comment-delimiter-face :family "Monaspace Radon Frozen" :slant italic))
 
 ;;; Editing
 
@@ -93,6 +98,8 @@
 (after! dape
   (setq dape-inlay-hints nil))
 
+
+
 ;;; Languages
 
 (use-package! ocaml-eglot
@@ -105,6 +112,22 @@
 
 ;; gleam-ts-mode autoloads itself for .gleam files.
 (add-hook 'gleam-ts-mode-hook #'eglot-ensure)
+
+(use-package! typst-ts-mode
+  :mode "\\.typ\\'"
+  :hook (typst-ts-mode . eglot-ensure)
+  :config
+  ;; Register tinymist with Eglot
+  (with-eval-after-load 'eglot
+    (add-to-list 'eglot-server-programs
+                 '(typst-ts-mode . ("tinymist")))))
+
+(use-package! typst-preview
+  :after typst-ts-mode
+  :config
+  ;; Optional: use "default" for system browser or "xwidget" for inside Emacs
+  (setq typst-preview-browser "xwidget"))
+
 
 ;;; Agent tasks
 
