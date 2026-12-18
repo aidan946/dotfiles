@@ -1,5 +1,23 @@
 # Focus mode ideas for Umbriel
 
+## Current laptop setup
+
+Press `Super+Alt+F` to hide the bar, pause wallpaper rotation, enable Do Not Disturb and reduce window gaps to 4px. Press it again to restore the previous settings. To bring back the clock while staying in focus mode, use `Super+Shift+B`. Quick capture stays on `Super+N`.
+
+| Wallpaper action | Shortcut |
+| --- | --- |
+| Browse the active collection | `Super+Alt+W` |
+| Next image | `Super+Shift+W` |
+| Previous image | `Super+Ctrl+Shift+W` |
+| Pause or resume | `Super+Ctrl+W` |
+| Link the current image into `~/Pictures/Wallpapers/Favourites` | `Super+Alt+Shift+W` |
+
+Noctalia shuffles every 30 minutes and pauses during fullscreen use. The [laptop configuration](../home-manager/laptop.nix) selects Morning at 06:00, Daydream at 10:00, Retro at 14:00, Dusk at 17:00, Abstract at 20:00 and Midnight at 22:00 local time. Changing the collection updates the pool for the next shuffle. Originals stay in `~/Pictures/Wallpapers`.
+
+Run `umbfetch` in a new shell for the compact planet-themed system summary.
+
+## Other ideas
+
 These are proposals to try one at a time. The goal is to keep the current task and the time visible while reducing interruptions. Keep the wallpaper colours and the existing quick capture workflow.
 
 ## 1. Toggle focus mode with Super+Shift+Space

@@ -31,13 +31,21 @@ let
     inherit action;
     repeat = false;
   };
-  scratchpadRule = name: appId: {
+  ease = duration_ms: {
+    inherit duration_ms;
+    curve = "ease-out-cubic";
+  };
+  scratchpadRule = name: appId: width: height: {
     match.app_id = appId;
     default_scratchpad = name;
-    default_floating_size = {
-      width = 0.9;
-      height = 0.9;
-    };
+    default_floating_size =
+      if machine.laptop then
+        { inherit width height; }
+      else
+        {
+          width = 0.9;
+          height = 0.9;
+        };
   };
 
   emacsClient = "emacsclient --alternate-editor=";
@@ -51,6 +59,49 @@ let
       true) exec noctalia msg config-set wallpaper.automation.enabled false ;;
       false) exec noctalia msg config-set wallpaper.automation.enabled true ;;
     esac
+  '';
+
+  saveWallpaper = pkgs.writeShellScript "save-wallpaper" ''
+    set -eu
+    file=$(noctalia msg wallpaper-get ${machine.primary})
+    [ -f "$file" ] || exit 1
+    dir="$HOME/Pictures/Wallpapers/Favourites"
+    mkdir -p "$dir"
+    target="$dir/$(basename "$file")"
+    if [ ! -e "$target" ]; then ln -s "$(realpath "$file")" "$target"; fi
+    noctalia msg notification-show "Wallpaper saved" "$target"
+  '';
+
+  focusMode = pkgs.writeShellScript "toggle-focus-mode" ''
+    set -eu
+    state="$XDG_RUNTIME_DIR/umbriel-focus"
+    exec 9>"$state.lock"
+    ${pkgs.util-linux}/bin/flock -n 9 || exit 0
+    restore() {
+      read -r rotation dnd gap bar < "$state"
+      noctalia msg config-set wallpaper.automation.enabled "$rotation" &&
+      noctalia msg notification-dnd-set "$dnd" &&
+      umbriel config unset layout.gap &&
+      { [ "$(umbriel config get layout.gap)" = "$gap" ] || umbriel config set layout.gap "$gap"; } &&
+      noctalia msg "bar-$bar" default ${machine.primary} &&
+      rm -f "$state"
+    }
+    if [ -s "$state" ]; then
+      restore
+    else
+      rotation=$(noctalia msg config-get wallpaper.automation.enabled)
+      dnd=$(noctalia msg notification-dnd-status)
+      gap=$(umbriel config get layout.gap)
+      bar=$(umbriel layers --json | ${pkgs.jq}/bin/jq -er '
+        if any(.[]; .namespace == "noctalia-bar-default" and .output == "${machine.primary}" and .exclusive_zone > 0)
+        then "show" else "hide" end')
+      echo "$rotation $dnd $gap $bar" > "$state"
+      trap 'restore' ERR
+      noctalia msg config-set wallpaper.automation.enabled false
+      noctalia msg notification-dnd-set on
+      umbriel config set layout.gap 4
+      noctalia msg bar-hide default ${machine.primary}
+    fi
   '';
 
   settings = {
@@ -72,16 +123,21 @@ let
       };
       shadow = {
         enabled = true;
-        softness = 16;
-        offset_y = 4;
+        softness = if machine.laptop then 22 else 16;
+        offset_y = if machine.laptop then 6 else 4;
       };
     };
     animation = {
       workspaces = {
         style = "slide";
-        # spring:<damping>,<stiffness> — higher stiffness settles faster (docs example uses 800)
-        curve = "spring:1,1200";
-      };
+      }
+      // (if machine.laptop then ease 220 else { curve = "spring:1,1200"; });
+    }
+    // lib.optionalAttrs machine.laptop {
+      windows_in = ease 160;
+      windows_out = ease 120;
+      scratchpad = ease 180;
+      overview = ease 240;
     };
     input = {
       keyboard = {
@@ -98,6 +154,10 @@ let
       };
     }
     // lib.optionalAttrs machine.laptop {
+      cursor = {
+        theme = "Bibata-Modern-Ice";
+        size = 28;
+      };
       touchpad = {
         tap = true;
         natural_scroll = true;
@@ -109,6 +169,10 @@ let
       workspaceKeys
       // directionKeys
       // lib.optionalAttrs machine.laptop {
+        "Mod+Alt+F" = once "spawn ${focusMode}";
+        "Mod+Alt+Shift+W" = once "spawn ${saveWallpaper}";
+        "Mod+Alt+W" = once "spawn noctalia msg panel-toggle wallpaper";
+        "Mod+Ctrl+Shift+W" = once "spawn noctalia msg wallpaper-previous";
         "Mod+Shift+W" = once "spawn noctalia msg wallpaper-next";
         "Mod+Ctrl+W" = once "spawn ${toggleWallpaper}";
       }
@@ -228,92 +292,103 @@ let
         default_extent_fraction = 0.5;
       };
     };
-    window_rule = [
-      {
-        match.is_floating = false;
-        shadow = false;
+    window_rule =
+      lib.optional machine.laptop {
+        match.is_floating = true;
+        corner_radius = 14;
       }
-      {
-        match.is_dialog = true;
-        default_floating = true;
-      }
-      {
-        match.title = "^(Open File|Open Files|Save As|Select Folder|Choose File|Authentication Required|Authenticate)$";
-        default_floating = true;
-      }
-      {
-        match = {
-          app_id = "^dev.noctalia.Noctalia$";
-        };
-        default_floating = true;
-        default_floating_size_px = {
-          width = 1020;
-          height = 900;
-        };
-      }
-      {
-        match = {
-          app_id = "^dev.noctalia.UmbrielSharePicker$";
-        };
-        default_floating = true;
-        default_floating_size_px = {
-          width = 800;
-          height = 600;
-        };
-      }
-      {
-        match = {
-          title = "^Picture[ -]in[ -][Pp]icture$";
-        };
-        default_floating = true;
-        default_focused = false;
-        default_maximize = false;
-        default_floating_size_px = {
-          width = 480;
-          height = 270;
-        };
-        default_pinned = true;
-        default_position = {
-          x = 20;
-          y = 20;
-          anchor = "bottom_right";
-        };
-      }
-      {
-        match = {
-          title = "^notificationtoasts_.+_desktop";
-        };
-        block_capture = true;
-        default_floating = true;
-        default_position = {
-          x = 0;
-          y = 0;
-          anchor = "bottom_right";
-        };
-        default_focused = false;
-        default_pinned = true;
-      }
-      (scratchpadRule "music" "^[Ss]potify$")
-      (scratchpadRule "discord" "^([Dd]iscord|vesktop)$")
-      {
-        match.app_id = "^emacs-notes$";
-        default_scratchpad = "notes";
-        default_floating_size_px = {
-          width = 680;
-          height = 280;
-        };
-      }
-      (
-        (scratchpadRule "terminal" "^kitty-dropdown$")
-        // {
-          default_position = {
-            anchor = "top";
-            x = 0;
-            y = 10;
+      ++ [
+        {
+          match.is_floating = false;
+          shadow = false;
+        }
+        {
+          match.is_dialog = true;
+          default_floating = true;
+        }
+        {
+          match.title = "^(Open File|Open Files|Save As|Select Folder|Choose File|Authentication Required|Authenticate)$";
+          default_floating = true;
+        }
+        {
+          match = {
+            app_id = "^dev.noctalia.Noctalia$";
+          };
+          default_floating = true;
+          default_floating_size_px = {
+            width = 1020;
+            height = 900;
           };
         }
-      )
-    ];
+        {
+          match = {
+            app_id = "^dev.noctalia.UmbrielSharePicker$";
+          };
+          default_floating = true;
+          default_floating_size_px = {
+            width = 800;
+            height = 600;
+          };
+        }
+        {
+          match = {
+            title = "^Picture[ -]in[ -][Pp]icture$";
+          };
+          default_floating = true;
+          default_focused = false;
+          default_maximize = false;
+          default_floating_size_px = {
+            width = 480;
+            height = 270;
+          };
+          default_pinned = true;
+          default_position = {
+            x = 20;
+            y = 20;
+            anchor = "bottom_right";
+          };
+        }
+        {
+          match = {
+            title = "^notificationtoasts_.+_desktop";
+          };
+          block_capture = true;
+          default_floating = true;
+          default_position = {
+            x = 0;
+            y = 0;
+            anchor = "bottom_right";
+          };
+          default_focused = false;
+          default_pinned = true;
+        }
+        (scratchpadRule "music" "^[Ss]potify$" 0.75 0.70)
+        (scratchpadRule "discord" "^([Dd]iscord|vesktop)$" 0.8 0.8)
+        (
+          if machine.laptop then
+            scratchpadRule "notes" "^emacs-notes$" 0.55 0.35
+          else
+            {
+              match.app_id = "^emacs-notes$";
+              default_scratchpad = "notes";
+              default_floating_size_px = {
+                width = 680;
+                height = 280;
+              };
+            }
+        )
+        (
+          (scratchpadRule "terminal" "^kitty-dropdown$" 0.85 0.55)
+          // lib.optionalAttrs machine.laptop { blur = true; }
+          // {
+            default_position = {
+              anchor = "top";
+              x = 0;
+              y = 10;
+            };
+          }
+        )
+      ];
     layer_rule = [
       {
         match.namespace = "^noctalia-notification$";
@@ -344,7 +419,8 @@ let
       }
       {
         name = "terminal";
-        spawn_when_empty = "kitty --class kitty-dropdown";
+        spawn_when_empty =
+          "kitty --class kitty-dropdown" + lib.optionalString machine.laptop " -o background_opacity=0.90";
       }
       {
         name = "notes";
