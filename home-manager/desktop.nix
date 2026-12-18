@@ -30,13 +30,22 @@
         workspace_axis = "horizontal";
       };
     };
+    umbrielStyle = {
+      border_width = 2;
+      corner_radius = 8;
+      blur_radius = 6;
+      shadow_softness = 16;
+      shadow_offset_y = 4;
+      gap = 8;
+      strut = 4;
+    };
     mangoMonitors = [
       "name:DP-2,width:1920,height:1080,refresh:239.761,x:3440,y:360"
       "name:DP-3,width:3440,height:1440,refresh:144.001,x:0,y:0"
     ];
   };
 
-  xdg.configFile."niri/outputs.kdl".source = ../niri/cfg/display.kdl;
+  xdg.configFile."niri/outputs.kdl".source = ../niri/outputs-desktop.kdl;
 
   xdg.configFile."mango/toggle-monitors.sh" = {
     executable = true;

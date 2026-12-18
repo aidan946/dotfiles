@@ -1,8 +1,9 @@
-{ ... }:
+{ config, lib, ... }:
 
 {
   programs.nushell = {
     enable = true;
+    shellAliases = lib.mkForce (removeAttrs config.home.shellAliases [ "ls" ]);
     settings = {
       show_banner = false;
       buffer_editor = "nvim";

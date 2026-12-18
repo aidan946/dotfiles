@@ -11,7 +11,6 @@ let
   action = name: { ${name} = { }; };
   actionWith = name: arg: { ${name}._args = [ arg ]; };
   mode = actionWith "SwitchToMode";
-  # run the actions, then drop back to normal mode
   once = keys: actions: bind keys (actions ++ [ (mode "Normal") ]);
 
   directions = {

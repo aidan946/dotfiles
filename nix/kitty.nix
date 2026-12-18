@@ -1,13 +1,12 @@
-{ ... }:
+{ lib, ... }:
 
 {
   xdg.configFile."kitty/tab_bar.py".source = ../kitty/kitty-tab-bar.py;
 
   programs.kitty = {
     enable = true;
-    package = null;
     settings = {
-      font_family = "Monaspace Neon Frozen";
+      font_family = "Monaspace Argon Frozen";
       bold_font = "auto";
       italic_font = "MonaspaceRadonFrozen-Italic";
       bold_italic_font = "MonaspaceRadonFrozen-BoldItalic";
@@ -19,7 +18,7 @@
       focus_follows_mouse = true;
       repaint_delay = 8;
       input_delay = 2;
-      window_padding_width = 8;
+      window_padding_width = 12;
       hide_window_decorations = true;
       enabled_layouts = "splits,stack";
 
@@ -27,7 +26,7 @@
       tab_bar_margin_width = 8;
       tab_bar_margin_height = "8 0";
       tab_bar_style = "custom";
-      tab_bar_min_tabs = 1;
+      tab_bar_min_tabs = 2;
       tab_separator = ''""'';
       tab_title_template = "{title if len(title) <= 24 else title[:23] + chr(8230)}";
 
@@ -45,15 +44,9 @@
       "ctrl+alt+right" = "neighboring_window right";
       "ctrl+alt+up" = "neighboring_window up";
       "ctrl+alt+down" = "neighboring_window down";
-      "ctrl+enter" = "toggle_fullscreen";
-      "alt+1" = "goto_tab 1";
-      "alt+2" = "goto_tab 2";
-      "alt+3" = "goto_tab 3";
-      "alt+4" = "goto_tab 4";
-      "alt+5" = "goto_tab 5";
-      "alt+6" = "goto_tab 6";
-      "alt+7" = "goto_tab 7";
-      "alt+8" = "goto_tab 8";
-    };
+    }
+    // lib.genAttrs' (lib.range 1 8) (
+      n: lib.nameValuePair "alt+${toString n}" "goto_tab ${toString n}"
+    );
   };
 }

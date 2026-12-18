@@ -1,11 +1,6 @@
-{ ... }:
-
 {
   programs.fish = {
     enable = true;
-    shellAliases = {
-      ls = "eza";
-    };
     interactiveShellInit = ''
       set -g fish_greeting
 
@@ -14,7 +9,6 @@
         opam env --shell fish | source
       end
 
-      # Our prompt shows the vi mode itself.
       functions -e fish_mode_prompt
 
       function fish_prompt

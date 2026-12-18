@@ -62,7 +62,7 @@ Move Bluetooth, tray apps, screenshots and session controls into the control cen
 
 ## 5. Show one current task
 
-Add a small Noctalia widget with a short action such as **Finish authentication refactor**. Let Vicinae set, replace or clear it. Hide it when empty and truncate long text before it crowds the clock. Start with manual entry. Consider an optional Todoist connection only if keeping the label current becomes a chore.
+Add a small Noctalia widget with a short action such as **Finish authentication refactor**. Set, replace or clear it from the Noctalia launcher. Hide it when empty and truncate long text before it crowds the clock. Start with manual entry. Consider an optional Todoist connection only if keeping the label current becomes a chore.
 
 ## Suggested trial
 

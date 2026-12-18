@@ -6,7 +6,6 @@
     dotDir = "${config.xdg.configHome}/zsh";
     enableCompletion = true;
     setOptions = [ "CORRECT" ];
-    shellAliases.ls = "eza";
 
     autosuggestion.enable = true;
 

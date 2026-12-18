@@ -21,8 +21,7 @@
 
 ;;; Editing
 
-(setq scroll-margin 10
-      evil-vsplit-window-right t
+(setq evil-vsplit-window-right t
       evil-split-window-below t)
 
 (after! magit

@@ -1,5 +1,3 @@
-{ ... }:
-
 {
   programs.ghostty = {
     enable = true;
@@ -11,9 +9,6 @@
       font-family-bold-italic = "Monaspace Radon Frozen";
       font-style = "Regular";
       font-size = 15;
-
-      # background-opacity = 0.9;
-      # background-blur-radius = 32;
 
       window-padding-x = 8;
       window-padding-y = 8;

@@ -1,12 +1,6 @@
-{ ... }:
-
 {
   programs.bash = {
     enable = true;
-
-    shellAliases = {
-      ls = "eza";
-    };
 
     initExtra = ''
 

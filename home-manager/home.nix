@@ -6,7 +6,6 @@
 
   imports = [
     ../nix/common.nix
-    ../nix/desktop.nix
     ../nix/mango.nix
     ../nix/noctalia.nix
     ../nix/umbriel.nix
@@ -19,12 +18,6 @@
     sqlite
     swaylock
   ];
-
-  dconf.settings = {
-    "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark";
-    };
-  };
 
   programs.home-manager.enable = true;
 }

@@ -145,10 +145,8 @@
           builtin_ids = [
             "gtk3"
             "gtk4"
-            "hyprland"
             "kcolorscheme"
             "luciole"
-            "mango"
             "niri"
             "qt"
             "umbriel"
@@ -159,7 +157,7 @@
             "prismlauncher"
             "qbittorrent"
             "herdr-app"
-            "vicinae"
+            "spicetify-noctalia"
           ];
         };
       };

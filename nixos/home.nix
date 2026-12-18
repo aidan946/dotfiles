@@ -24,12 +24,6 @@
     kdePackages.isoimagewriter
   ];
 
-  dconf.settings = {
-    "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark";
-    };
-  };
-
   programs.noctalia = {
     enable = true;
   };

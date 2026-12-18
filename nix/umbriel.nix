@@ -7,26 +7,7 @@
 }:
 
 let
-  inherit (import ./workspaces.nix) autostart directions numbers;
-  workspaceKeys = lib.mergeAttrsList (
-    map (n: {
-      "Mod+${n}" = "workspace-switch --index ${n}";
-      "Mod+Shift+${n}" = "window-move-to-workspace --index ${n}";
-    }) numbers
-  );
-  directionKeys = lib.concatMapAttrs (
-    key: dir:
-    let
-      k = lib.toUpper key;
-    in
-    {
-      "Mod+${k}" = "window-focus-${dir}";
-      "Mod+Shift+${k}" =
-        if dir == "left" || dir == "right" then "column-move-${dir}" else "window-move-${dir}";
-      "Mod+Ctrl+${k}" = "output-focus-${dir}";
-      "Mod+Ctrl+Shift+${k}" = "window-move-to-output-${dir}";
-    }
-  ) directions;
+  style = machine.umbrielStyle;
   once = action: {
     inherit action;
     repeat = false;
@@ -109,31 +90,32 @@ let
     include.optional.files = [ "noctalia.toml" ];
     colors.shadow = "#00000040";
     general = {
-      autostart = autostart ++ [ "systemctl --user start emacs.service emacs-notes.service" ];
+      autostart = [
+        "dbus-update-activation-environment --systemd --all"
+        "noctalia"
+        "systemctl --user start emacs.service emacs-notes.service"
+      ];
       show_cheatsheet = false;
     };
     output = machine.umbrielOutputs;
     appearance = {
-      border_width = if machine.laptop then 2 else 1;
-      corner_radius = if machine.laptop then 10 else 8;
+      inherit (style) border_width corner_radius;
       blur = {
         enabled = true;
         client_requests = false;
-        radius = if machine.laptop then 8 else 6;
+        radius = style.blur_radius;
       };
       shadow = {
         enabled = true;
-        softness = if machine.laptop then 22 else 16;
-        offset_y = if machine.laptop then 6 else 4;
+        softness = style.shadow_softness;
+        offset_y = style.shadow_offset_y;
       };
     };
     animation = {
       workspaces = {
         style = "slide";
       }
-      // (if machine.laptop then ease 220 else { curve = "spring:1,1200"; });
-    }
-    // lib.optionalAttrs machine.laptop {
+      // ease 220;
       windows_in = ease 160;
       windows_out = ease 120;
       scratchpad = ease 180;
@@ -150,25 +132,24 @@ let
         accel_profile = "flat";
       };
       focus = {
-        follows_mouse = "sloppy";
+        follows_mouse = "always";
       };
     }
     // lib.optionalAttrs machine.laptop {
       cursor = {
         theme = "Bibata-Modern-Ice";
-        size = 28;
+        size = 20;
       };
       touchpad = {
         tap = true;
         natural_scroll = true;
+        disable_while_typing = true;
         left_handed = false;
         scroll_factor = 0.5;
       };
     };
     keybinds =
-      workspaceKeys
-      // directionKeys
-      // lib.optionalAttrs machine.laptop {
+      lib.optionalAttrs machine.laptop {
         "Mod+Alt+F" = once "spawn ${focusMode}";
         "Mod+Alt+Shift+W" = once "spawn ${saveWallpaper}";
         "Mod+Alt+W" = once "spawn noctalia msg panel-toggle wallpaper";
@@ -177,6 +158,42 @@ let
         "Mod+Ctrl+W" = once "spawn ${toggleWallpaper}";
       }
       // {
+        "Mod+1" = "workspace-switch --index 1";
+        "Mod+Shift+1" = "window-move-to-workspace --index 1";
+        "Mod+2" = "workspace-switch --index 2";
+        "Mod+Shift+2" = "window-move-to-workspace --index 2";
+        "Mod+3" = "workspace-switch --index 3";
+        "Mod+Shift+3" = "window-move-to-workspace --index 3";
+        "Mod+4" = "workspace-switch --index 4";
+        "Mod+Shift+4" = "window-move-to-workspace --index 4";
+        "Mod+5" = "workspace-switch --index 5";
+        "Mod+Shift+5" = "window-move-to-workspace --index 5";
+        "Mod+6" = "workspace-switch --index 6";
+        "Mod+Shift+6" = "window-move-to-workspace --index 6";
+        "Mod+7" = "workspace-switch --index 7";
+        "Mod+Shift+7" = "window-move-to-workspace --index 7";
+        "Mod+8" = "workspace-switch --index 8";
+        "Mod+Shift+8" = "window-move-to-workspace --index 8";
+        "Mod+9" = "workspace-switch --index 9";
+        "Mod+Shift+9" = "window-move-to-workspace --index 9";
+
+        "Mod+H" = "window-focus-left";
+        "Mod+Shift+H" = "column-move-left";
+        "Mod+Ctrl+H" = "output-focus-left";
+        "Mod+Ctrl+Shift+H" = "window-move-to-output-left";
+        "Mod+J" = "window-focus-down";
+        "Mod+Shift+J" = "window-move-down";
+        "Mod+Ctrl+J" = "output-focus-down";
+        "Mod+Ctrl+Shift+J" = "window-move-to-output-down";
+        "Mod+K" = "window-focus-up";
+        "Mod+Shift+K" = "window-move-up";
+        "Mod+Ctrl+K" = "output-focus-up";
+        "Mod+Ctrl+Shift+K" = "window-move-to-output-up";
+        "Mod+L" = "window-focus-right";
+        "Mod+Shift+L" = "column-move-right";
+        "Mod+Ctrl+L" = "output-focus-right";
+        "Mod+Ctrl+Shift+L" = "window-move-to-output-right";
+
         "Mod+T" = once "spawn kitty";
         "Mod+Shift+B" = once "spawn noctalia msg bar-toggle default ${machine.primary}";
         "Mod+B" = once "spawn zen-browser";
@@ -238,8 +255,10 @@ let
         "Shift+Print" = once "spawn noctalia msg screenshot-fullscreen";
         "Ctrl+Print" = once "spawn noctalia msg screenshot-annotate";
         "Mod+Escape" = once "spawn noctalia msg session lock";
+
         "Mod+R" = "window-cycle-primary-extent";
         "Mod+Shift+R" = "window-cycle-primary-extent-back";
+
         "Mod+Comma" = "window-consume-left";
         "Mod+Period" = "window-consume-right";
         "Mod+Ctrl+Comma" = "window-consume-from-left";
@@ -249,8 +268,10 @@ let
         "Mod+Alt+Left" = "column-focus-tab-previous";
         "Mod+WheelUp" = "window-focus-left";
         "Mod+WheelDown" = "window-focus-right";
+
         "Mod+O" = once "overview-toggle";
         "Mod+Shift+P" = once "dpms-off";
+
         "Mod+Shift+Return" = once "window-move-to-scratchpad scratch";
         "Mod+Return" = "scratchpad-toggle scratch";
         "Mod+Ctrl+Return" = once "window-restore-from-scratchpad scratch";
@@ -267,19 +288,13 @@ let
       };
     layout = {
       mode = "dwindle";
-      # Tighter on the laptop screen. Struts add to the gap at the screen edges,
-      # giving a 12px outer gap on the desktop and 8px on the laptop.
-      gap = if machine.laptop then 6 else 8;
-      struts =
-        let
-          s = if machine.laptop then 2 else 4;
-        in
-        {
-          top = s;
-          bottom = s;
-          left = s;
-          right = s;
-        };
+      inherit (style) gap;
+      struts = {
+        top = style.strut;
+        bottom = style.strut;
+        left = style.strut;
+        right = style.strut;
+      };
       extent_presets = [
         0.333
         0.4
@@ -410,9 +425,6 @@ let
       }
     ];
     hot_corners.top_left.enabled = false;
-    environment = {
-      QT_QPA_PLATFORMTHEME = "kde";
-    };
     scratchpad = [
       {
         name = "scratch";
@@ -461,7 +473,6 @@ in
     Hidden=true
   '';
 
-  # Typing `emacs` opens a frame on the daemon; use `command emacs` for the real binary.
   home.shellAliases = {
     emacs = "${emacsClient} --create-frame --no-wait";
     et = "${emacsClient} --tty";
@@ -471,14 +482,12 @@ in
     Unit.Description = "Emacs daemon for quick notes capture";
     Service = {
       Type = "notify";
-      # x-resource-name becomes the Wayland app id of frames this daemon makes.
       ExecStart = "/usr/bin/emacs --fg-daemon=notes --eval \"(setq x-resource-name \\\"emacs-notes\\\")\"";
       SuccessExitStatus = 15;
       Restart = "on-failure";
     };
   };
 
-  # Read by /usr/bin/spotify, so the launcher and the scratchpad both get native Wayland.
   xdg.configFile."spotify-flags.conf".text = ''
     --ozone-platform=wayland
   '';
