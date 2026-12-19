@@ -4,8 +4,6 @@ To install on a fresh machine.
 
 ## 1. Install Nix and clone
 
-Skip the Nix install on NixOS.
-
 ```sh
 sh <(curl -L https://nixos.org/nix/install) --daemon
 ```
@@ -18,8 +16,6 @@ git clone https://github.com/aidan946/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
-On NixOS without Git, run `nix-shell -p git` first.
-
 ## 2. Apply the config
 
 | Machine | Command |
@@ -27,7 +23,6 @@ On NixOS without Git, run `nix-shell -p git` first.
 | Linux laptop | `nix --extra-experimental-features 'nix-command flakes' run home-manager -- switch --flake ~/dotfiles/#aidan@aidan-linux-laptop` |
 | Linux desktop | `nix --extra-experimental-features 'nix-command flakes' run home-manager -- switch --flake ~/dotfiles/#aidan@aidan-linux-desktop` |
 | macOS | `sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin -- switch --flake ~/dotfiles/#aidan` |
-| NixOS | `sudo nixos-rebuild switch --flake ~/dotfiles/#aidan-nixos --impure` |
 
 After the first run, use `home-manager switch --flake ~/dotfiles` on Linux (it picks the configuration from your hostname) and `sudo darwin-rebuild switch --flake` on macOS.
 

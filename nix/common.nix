@@ -22,7 +22,7 @@ in
 {
   home.sessionVariables = {
     EDITOR = "nvim";
-    QT_QPA_PLATFORMTHEME = " kde";
+    QT_QPA_PLATFORMTHEME = "kde";
     QT_STYLE_OVERRIDE = "Darkly";
     OBSIDIAN_VAULT = "${config.home.homeDirectory}/obsidian/personal";
   };

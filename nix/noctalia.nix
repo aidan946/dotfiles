@@ -3,26 +3,54 @@
   pkgs,
   config,
   machine,
+  wallpapers,
   ...
 }:
 
-{
-  home.activation.vesktopNoctaliaTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    settings="${config.xdg.configHome}/vesktop/settings/settings.json"
-    if [ ! -s "$settings" ]; then
-      run mkdir -p "$(dirname "$settings")"
-      run sh -c 'echo "{}" > "$1"' _ "$settings"
+let
+  noctalia = lib.getExe config.programs.noctalia.package;
+  chooseCollection = pkgs.writeShellScript "noctalia-wallpaper-collection" ''
+    set -eu
+    dir=$(${wallpapers.directory})
+    current=$(${noctalia} msg config-get wallpaper.directory)
+    value=$(${pkgs.jq}/bin/jq -n --arg path "$dir" '$path')
+    # config-get can print a basic or literal TOML string.
+    if [[ "$current" != "$value" && "$current" != "'$dir'" ]]; then
+      ${noctalia} msg config-set wallpaper.directory "$value"
     fi
-    if ! ${pkgs.jq}/bin/jq -e '(.enabledThemes // []) | index("noctalia.theme.css")' "$settings" >/dev/null; then
-      tmp="$(mktemp)"
-      ${pkgs.jq}/bin/jq '.enabledThemes = ((.enabledThemes // []) + ["noctalia.theme.css"])' "$settings" > "$tmp"
-      run mv "$tmp" "$settings"
+    current=$(${noctalia} msg wallpaper-get)
+    if [ ! -r "$current" ]; then
+      ${noctalia} msg wallpaper-set ${../wallpaper}/space.png
     fi
   '';
 
+  rotation = wallpapers.schedule {
+    name = "wallpaper-collection";
+    shellService = "noctalia.service";
+    startDelay = "1s";
+    command = chooseCollection;
+  };
+in
+{
+  home.packages = [ pkgs.adw-gtk3 ];
+
+  systemd.user.services = rotation.services // {
+    noctalia = {
+      Unit = {
+        PartOf = [ "umbriel-session.target" ];
+        Conflicts = [ "dms-mango.service" ];
+        After = [ "dms-mango.service" ];
+      };
+      Service.Type = "notify";
+      # The compositor starts the service after publishing its session environment.
+      Install.WantedBy = lib.mkForce [ ];
+    };
+  };
+  systemd.user.timers = rotation.timers;
+
   programs.noctalia = {
     enable = true;
-    package = null;
+    systemd.enable = true;
     settings = {
       config_version = 20;
       audio = {
@@ -96,6 +124,7 @@
       };
       shell = {
         clipboard_enabled = true;
+        launch_apps_as_systemd_services = true;
         polkit_agent = true;
         popup_shadows = false;
         telemetry_enabled = false;
@@ -162,8 +191,16 @@
         };
       };
       wallpaper = {
-        directory = "${config.home.homeDirectory}/Pictures/Wallpapers";
-        default.path = "${config.home.homeDirectory}/dotfiles/wallpaper/space.png";
+        directory = config.my.wallpaperDirectory;
+        default.path = "${../wallpaper}/space.png";
+        automation = {
+          enabled = true;
+          interval_seconds = 1800;
+          order = "random";
+          pause_on_fullscreen = true;
+        };
+        transition = [ "fade" ];
+        transition_duration = 750.0;
       };
       widget = {
         clock = {

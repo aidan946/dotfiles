@@ -1,17 +1,13 @@
 {
-  description = "Aidan’s Linux, NixOS and macOS configurations";
+  description = "Aidan’s Linux and macOS configurations";
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    zen-browser = {
-      url = "github:youwen5/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
+    umbriel = {
+      url = "github:noctalia-dev/umbriel";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-darwin = {
@@ -21,12 +17,12 @@
   };
 
   outputs =
-    inputs@{
+    {
       self,
       nixpkgs,
       home-manager,
       nix-darwin,
-      noctalia,
+      umbriel,
       ...
     }:
     let
@@ -35,18 +31,11 @@
         home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
           modules = [
+            umbriel.homeModules.default
             ./home-manager/home.nix
             profile
           ];
         };
-      integrated = home: {
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          backupFileExtension = "backup";
-          users.aidan = import home;
-        };
-      };
     in
     {
       # Named user@hostname so a bare `home-manager switch --flake ~/dotfiles` picks the right one.
@@ -60,21 +49,13 @@
         modules = [
           ./nix-darwin/configuration.nix
           home-manager.darwinModules.home-manager
-          (integrated ./nix-darwin/home.nix)
-        ];
-      };
-
-      nixosConfigurations.aidan-nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ./nixos/configuration.nix
-          home-manager.nixosModules.home-manager
-          (integrated ./nixos/home.nix)
           {
-            home-manager.extraSpecialArgs = { inherit inputs; };
-            home-manager.sharedModules = [
-              noctalia.homeModules.default
-            ];
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "backup";
+              users.aidan = import ./nix-darwin/home.nix;
+            };
           }
         ];
       };

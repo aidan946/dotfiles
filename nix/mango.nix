@@ -2,12 +2,49 @@
   config,
   lib,
   machine,
+  wallpapers,
   pkgs,
   ...
 }:
 
 let
   vault = config.home.sessionVariables.OBSIDIAN_VAULT;
+
+  radius = 12;
+  innerGap = 8;
+  outerGap = 12;
+  border = 2;
+
+  mmsg = pkgs.writeShellScript "mango-ipc" ''
+    exec "$(command -v mmsg || printf '%s\n' ${pkgs.mango}/bin/mmsg)" "$@"
+  '';
+
+  startSession = pkgs.writeShellScript "start-mango-session" ''
+    set -eu
+    ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd --all
+    systemctl --user start --no-block mango-session.target emacs.service emacs-notes.service
+    trap 'systemctl --user stop --no-block mango-session.target' EXIT
+    trap 'exit 0' HUP INT TERM
+    # The compositor closes its IPC stream when the session ends.
+    ${mmsg} watch all-monitors >/dev/null
+  '';
+
+  duxShell = import ./dux-shell.nix {
+    inherit
+      config
+      lib
+      machine
+      wallpapers
+      pkgs
+      mmsg
+      radius
+      innerGap
+      outerGap
+      border
+      ;
+  };
+  inherit (duxShell) dms wallpaper;
+
   openCapture = pkgs.writeShellScript "open-capture" ''
     systemctl --user start emacs-notes.service
     exec emacsclient -s notes -e "(my/capture)"
@@ -17,7 +54,8 @@ let
     {
       key = "BackSpace";
       appId = "kitty-dropdown";
-      cmd = "kitty --class kitty-dropdown" + lib.optionalString machine.laptop " -o background_opacity=0.90";
+      cmd =
+        "kitty --class kitty-dropdown" + lib.optionalString machine.laptop " -o background_opacity=0.90";
     }
     {
       key = "n";
@@ -52,12 +90,12 @@ let
       shadows = 1;
       layer_shadows = 0;
       shadow_only_floating = 1;
-      shadows_size = 10;
-      shadows_blur = 15;
+      shadows_size = 8;
+      shadows_blur = 18;
       shadows_position_x = 0;
-      shadows_position_y = 0;
-      shadows_color = "0x000000ff";
-      border_radius = 6;
+      shadows_position_y = 4;
+      shadows_color = "0x00000040";
+      border_radius = radius;
       no_radius_when_single = 0;
       focused_opacity = "1.0";
       unfocused_opacity = "1.0";
@@ -72,14 +110,14 @@ let
       animation_fade_in = 1;
       animation_fade_out = 1;
       tag_animation_direction = 1;
-      zoom_initial_ratio = "0.96";
-      zoom_end_ratio = "0.97";
-      fade_in_begin_opacity = "0.5";
+      zoom_initial_ratio = "0.98";
+      zoom_end_ratio = "0.99";
+      fade_in_begin_opacity = "0.75";
       fade_out_begin_opacity = "0.8";
-      animation_duration_move = 220;
-      animation_duration_open = 180;
-      animation_duration_tag = 220;
-      animation_duration_close = 140;
+      animation_duration_move = 150;
+      animation_duration_open = 145;
+      animation_duration_tag = 180;
+      animation_duration_close = 110;
       animation_duration_focus = 0;
       animation_curve_open = "0.46,1.0,0.29,1";
       animation_curve_move = "0.46,1.0,0.29,1";
@@ -122,13 +160,13 @@ let
       hotarea_size = 10;
       enable_hotarea = 0;
       hotarea_disable_on_fullscreen = 1;
-      overview_gap_inner = 5;
-      overview_gap_outer = 30;
+      overview_gap_inner = innerGap;
+      overview_gap_outer = 2 * outerGap;
       overcircle_center_ratio = "0.5";
       title_message_bar_height = 52;
       title_message_bar_gap = 20;
       workspace_overview_border_width = 2;
-      workspace_overview_gap = 5;
+      workspace_overview_gap = innerGap;
       workspace_overview_drag_threshold = 5;
       workspace_overview_occupied_keep_seen_tags = 1;
       workspace_overview_scroll_direction = "vertical";
@@ -138,9 +176,9 @@ let
       workspace_overview_scroll_decel_gain = "0.5";
       workspace_overview_focused_dim_opacity = "0.0";
       workspace_overview_unfocused_dim_opacity = "0.2";
-      animation_duration_workspace_overview_open = 260;
-      animation_duration_workspace_overview_close = 260;
-      animation_duration_workspace_overview_move = 382;
+      animation_duration_workspace_overview_open = 190;
+      animation_duration_workspace_overview_close = 150;
+      animation_duration_workspace_overview_move = 160;
       animation_curve_workspace_overview_open = "0.333333,1.0,0.666667,1.0";
       animation_curve_workspace_overview_close = "0.333333,1.0,0.666667,1.0";
       animation_curve_workspace_overview_move = "0.26,0.99,0.26,1.0";
@@ -174,13 +212,13 @@ let
       # 1 = flat (no acceleration)
       mouse_accel_profile = 1;
       # Appearance
-      gap_inner_horizontal = 8;
-      gap_inner_vertical = 8;
-      gap_outer_horizontal = 12;
-      gap_outer_vertical = 12;
-      scratchpad_width_ratio = "0.8";
-      scratchpad_height_ratio = "0.9";
-      border_px = 1;
+      gap_inner_horizontal = innerGap;
+      gap_inner_vertical = innerGap;
+      gap_outer_horizontal = outerGap;
+      gap_outer_vertical = outerGap;
+      scratchpad_width_ratio = "0.84";
+      scratchpad_height_ratio = "0.8";
+      border_px = border;
     }
     // lib.optionalAttrs machine.laptop {
       disable_trackpad = 0;
@@ -194,11 +232,11 @@ let
       trackpad_middle_button_emulation = 0;
       swipe_min_threshold = 1;
     };
-    exec_once = [
-      "dbus-update-activation-environment --systemd --all"
-      "systemctl --user start mango-session.target"
-      "systemctl --user start emacs.service emacs-notes.service"
+    env = [
+      "QT_QPA_PLATFORMTHEME,gtk3"
+      "QT_STYLE_OVERRIDE,Fusion"
     ];
+    exec_once = [ "${startSession}" ];
     monitor_rule = machine.mangoMonitors;
     tag_rule = [
       "id:1,layout_name:dwindle"
@@ -213,17 +251,23 @@ let
     ];
     bind = [
       # ---------------------------------------------------------------- apps / session
+      "SUPER,a,spawn,${dms} ipc call dash toggle overview"
+      "SUPER,c,spawn,${dms} ipc call clipboard toggle"
+      "SUPER+ALT,w,spawn,${dms} ipc call dash toggle wallpaper"
+      "SUPER+CTRL,w,spawn,${wallpaper} toggle"
+      "SUPER,bracketright,spawn,${wallpaper} next"
+      "SUPER,bracketleft,spawn,${wallpaper} prev"
       "SUPER,t,spawn,kitty"
-      "NONE,Print,spawn,dms screenshot"
-      "SHIFT,Print,spawn,dms screenshot full"
-      "CTRL,Print,spawn,dms screenshot window"
-      "SUPER+SHIFT,Escape,spawn,dms ipc call powermenu toggle"
+      "NONE,Print,spawn,${dms} screenshot"
+      "SHIFT,Print,spawn,${dms} screenshot full"
+      "CTRL,Print,spawn,${dms} screenshot window"
+      "SUPER+SHIFT,Escape,spawn,${dms} ipc call powermenu toggle"
       "SUPER,b,spawn,zen-browser"
       "SUPER,e,spawn,dfiles"
-      "SUPER,space,spawn,dms ipc call spotlight toggle"
+      "SUPER,space,spawn,${dms} ipc call spotlight toggle"
       "SUPER,x,spawn,emacsclient --alternate-editor= --create-frame --no-wait"
       "SUPER,q,killclient,"
-      "SUPER,Escape,spawn,dms ipc call lock lock"
+      "SUPER,Escape,spawn,${dms} ipc call lock lock"
       "SUPER+CTRL,r,reload_config"
       # ---------------------------------------------------------------- focus (vim keys + arrows)
       "SUPER,h,focusdir,left"
@@ -349,14 +393,14 @@ let
     ];
     bindl = [
       # ---------------------------------------------------------------- media keys (via Dux OSD, work while locked)
-      "NONE,XF86AudioRaiseVolume,spawn,dms ipc call audio increment 4"
-      "NONE,XF86AudioLowerVolume,spawn,dms ipc call audio decrement 4"
-      "NONE,XF86AudioMute,spawn,dms ipc call audio mute"
-      "NONE,XF86AudioPlay,spawn,dms ipc call mpris playPause"
-      "NONE,XF86AudioNext,spawn,dms ipc call mpris next"
-      "NONE,XF86AudioPrev,spawn,dms ipc call mpris previous"
-      "NONE,XF86MonBrightnessUp,spawn,dms ipc call brightness increment 5 \"\""
-      "NONE,XF86MonBrightnessDown,spawn,dms ipc call brightness decrement 5 \"\""
+      "NONE,XF86AudioRaiseVolume,spawn,${dms} ipc call audio increment 4"
+      "NONE,XF86AudioLowerVolume,spawn,${dms} ipc call audio decrement 4"
+      "NONE,XF86AudioMute,spawn,${dms} ipc call audio mute"
+      "NONE,XF86AudioPlay,spawn,${dms} ipc call mpris playPause"
+      "NONE,XF86AudioNext,spawn,${dms} ipc call mpris next"
+      "NONE,XF86AudioPrev,spawn,${dms} ipc call mpris previous"
+      "NONE,XF86MonBrightnessUp,spawn,${dms} ipc call brightness increment 5 \"\""
+      "NONE,XF86MonBrightnessDown,spawn,${dms} ipc call brightness decrement 5 \"\""
     ];
     mousebind = [
       # Mouse Button Bindings
@@ -381,7 +425,7 @@ let
       "none,up,4,enteroverview"
       "none,down,4,leaveoverview"
     ];
-    layer_rule = [ "no_animation:1,layer_name:^(quickshell|dms:.*)$" ];
+    layer_rule = [ "no_animation:1,no_blur:1,layer_name:^(quickshell|dms:.*)$" ];
     window_rule = [
       # Window rule
       "is_floating:1,app_id:^[Ss]potify$,width:1080,height:760"
@@ -397,45 +441,24 @@ let
   repeated = k: lib.concatMapStringsSep "\n" (kv k) (cfg.${k} or [ ]);
 in
 {
+  imports = [ duxShell.homeModule ];
+
   # Started by mango's exec_once after it imports WAYLAND_DISPLAY into systemd.
   systemd.user.targets.mango-session.Unit = {
     Description = "Mango session";
-    Requires = [ "graphical-session.target" ];
+    BindsTo = [ "graphical-session.target" ];
     After = [ "graphical-session.target" ];
   };
 
-  # The packaged dms.service is wanted by every graphical session, including umbriel's
-  # Noctalia one, so run DMS from a mango-only unit instead.
-  systemd.user.services.dms-mango = {
-    Unit = {
-      Description = "Dux Modular Shell for mango";
-      PartOf = [ "mango-session.target" ];
-      After = [ "mango-session.target" ];
-      Before = [ "tray.target" ];
-      StartLimitIntervalSec = 60;
-      StartLimitBurst = 5;
-    };
-    Service = {
-      Type = "notify";
-      NotifyAccess = "main";
-      BusName = "org.freedesktop.Notifications";
-      ExecStart = "/usr/bin/dms run --session";
-      ExecReload = "/bin/kill -USR1 $MAINPID";
-      Environment = [ "QS_DISABLE_CRASH_HANDLER=1" ];
-      Restart = "on-failure";
-      RestartSec = 3;
-      TimeoutStartSec = 90;
-      TimeoutStopSec = 10;
-    };
-    Install.WantedBy = [ "mango-session.target" ];
-  };
   xdg.configFile."mango/config.conf".text =
     lib.concatStringsSep "\n\n" (
       [
         (section cfg.settings)
         "source-optional=~/.config/mango/dms/colors.conf"
+        "source-optional=~/.config/mango/dms/windowrules.conf"
       ]
       ++ map repeated [
+        "env"
         "exec_once"
         "monitor_rule"
         "tag_rule"

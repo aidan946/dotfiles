@@ -7,6 +7,11 @@
 }:
 
 let
+  startShell = pkgs.writeShellScript "start-umbriel-shell" ''
+    set -eu
+    ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd --all
+    exec systemctl --user start --no-block noctalia.service emacs.service emacs-notes.service
+  '';
   style = machine.umbrielStyle;
   once = action: {
     inherit action;
@@ -46,7 +51,7 @@ let
     set -eu
     file=$(noctalia msg wallpaper-get ${machine.primary})
     [ -f "$file" ] || exit 1
-    dir="$HOME/Pictures/Wallpapers/Favourites"
+    dir=${lib.escapeShellArg "${config.my.wallpaperDirectory}/Favourites"}
     mkdir -p "$dir"
     target="$dir/$(basename "$file")"
     if [ ! -e "$target" ]; then ln -s "$(realpath "$file")" "$target"; fi
@@ -90,11 +95,7 @@ let
     include.optional.files = [ "noctalia.toml" ];
     colors.shadow = "#00000040";
     general = {
-      autostart = [
-        "dbus-update-activation-environment --systemd --all"
-        "noctalia"
-        "systemctl --user start emacs.service emacs-notes.service"
-      ];
+      autostart = [ "${startShell}" ];
       show_cheatsheet = false;
     };
     output = machine.umbrielOutputs;
@@ -151,13 +152,13 @@ let
     keybinds =
       lib.optionalAttrs machine.laptop {
         "Mod+Alt+F" = once "spawn ${focusMode}";
+      }
+      // {
         "Mod+Alt+Shift+W" = once "spawn ${saveWallpaper}";
         "Mod+Alt+W" = once "spawn noctalia msg panel-toggle wallpaper";
         "Mod+Ctrl+Shift+W" = once "spawn noctalia msg wallpaper-previous";
         "Mod+Shift+W" = once "spawn noctalia msg wallpaper-next";
         "Mod+Ctrl+W" = once "spawn ${toggleWallpaper}";
-      }
-      // {
         "Mod+1" = "workspace-switch --index 1";
         "Mod+Shift+1" = "window-move-to-workspace --index 1";
         "Mod+2" = "workspace-switch --index 2";
@@ -449,8 +450,6 @@ let
       }
     ];
   };
-
-  toml = pkgs.formats.toml { };
 in
 {
   # User entries take priority over the distribution's standalone Emacs launcher.
@@ -500,5 +499,10 @@ in
     fi
   '';
 
-  xdg.configFile."umbriel/config.toml".source = toml.generate "umbriel-config.toml" settings;
+  programs.umbriel = {
+    enable = true;
+    # Umbriel comes from the system package manager.
+    package = null;
+    inherit settings;
+  };
 }

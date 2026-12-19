@@ -130,11 +130,21 @@ let
       "wallhaven-zp523j.jpg"
     ];
   };
-  wallpaperDir = "${config.home.homeDirectory}/Pictures/Wallpapers";
+  wallpaperDir = config.my.wallpaperDirectory;
   collectionDir = "${config.xdg.dataHome}/umbriel/wallpapers";
-  chooseCollection = pkgs.writeShellScript "wallpaper-collection" ''
+  # Prints the collection for the current hour, or the whole library when none
+  # of its images are here. With --pick, prints a random image from it instead,
+  # skipping the image given as the next argument.
+  wallpaper = pkgs.writeShellScript "wallpaper-collection" ''
     set -eu
-    case "$(${pkgs.coreutils}/bin/date +%H)" in
+    shopt -s nullglob nocaseglob
+    export PATH=${lib.makeBinPath [ pkgs.coreutils pkgs.gnugrep ]}
+    images() {
+      for f in "$1"/*.{jpg,jpeg,png,webp}; do
+        if [ -r "$f" ]; then realpath -- "$f"; fi
+      done
+    }
+    case "$(date +%H)" in
       06|07|08|09) name=morning ;;
       10|11|12|13) name=daydream ;;
       14|15|16) name=retro ;;
@@ -142,50 +152,67 @@ let
       20|21) name=abstract ;;
       *) name=midnight ;;
     esac
-    dir="${collectionDir}/$name"
-    # An empty collection on another machine should still allow rotation.
-    ${pkgs.findutils}/bin/find -L "$dir" -type f -print -quit | grep -q . || dir="${wallpaperDir}"
-    current=$(noctalia msg config-get wallpaper.directory) || exit 0
-    if [ "$current" != "'$dir'" ]; then
-      noctalia msg config-set wallpaper.directory "'$dir'"
+    dir=${lib.escapeShellArg collectionDir}/$name
+    [ -n "$(images "$dir")" ] || dir=${lib.escapeShellArg wallpaperDir}
+    if [ "''${1:-}" = --pick ]; then
+      images "$dir" | grep -vxF -- "''${2:-}" | shuf -n 1
+    else
+      printf '%s\n' "$dir"
     fi
   '';
+  # Start with the shell, then check on the half hour. Every collection
+  # boundary falls on this schedule.
+  schedule =
+    {
+      name,
+      shellService,
+      startDelay,
+      command,
+    }:
+    {
+      services.${name} = {
+        Unit = {
+          Requisite = [ shellService ];
+          After = [ shellService ];
+        };
+        Service = {
+          Type = "oneshot";
+          ExecStart = command;
+        };
+      };
+      timers.${name} = {
+        Unit = {
+          PartOf = [ shellService ];
+          After = [ shellService ];
+        };
+        Timer = {
+          AccuracySec = "1s";
+          OnActiveSec = startDelay;
+          OnCalendar = "*-*-* *:00,30:00";
+        };
+        Install.WantedBy = [ shellService ];
+      };
+    };
 in
 {
-  xdg.dataFile = lib.concatMapAttrs (
-    name: files:
-    lib.genAttrs (map (file: "umbriel/wallpapers/${name}/${file}") files) (path: {
-      source = config.lib.file.mkOutOfStoreSymlink "${wallpaperDir}/${baseNameOf path}";
-    })
-  ) collections;
-
-  # Noctalia handles shuffling, pause and fullscreen. Only change the source here.
-  systemd.user.services.wallpaper-collection = {
-    Unit.Description = "Select the Noctalia wallpaper collection for local time";
-    Service = {
-      Type = "oneshot";
-      ExecStart = chooseCollection;
-    };
-  };
-  systemd.user.timers.wallpaper-collection = {
-    Unit.Description = "Update wallpaper collection at time boundaries";
-    Timer = {
-      OnCalendar = "*-*-* 00,06,10,14,17,20,22:00:00";
-      OnStartupSec = "30s";
-      OnUnitActiveSec = "30min"; # Catch a late shell start or resume.
-      Persistent = true;
-    };
-    Install.WantedBy = [ "timers.target" ];
+  options.my.wallpaperDirectory = lib.mkOption {
+    type = lib.types.addCheck lib.types.str (lib.hasPrefix "/");
+    default = "${config.home.homeDirectory}/Pictures/Wallpapers";
+    description = "Local directory containing the wallpaper library.";
   };
 
-  programs.noctalia.settings.wallpaper = {
-    automation = {
-      enabled = true;
-      interval_seconds = 1800;
-      order = "random";
-      pause_on_fullscreen = true;
+  config = {
+    _module.args.wallpapers = {
+      inherit schedule;
+      directory = wallpaper;
+      pick = "${wallpaper} --pick";
     };
-    transition = [ "fade" ];
-    transition_duration = 750.0;
+
+    xdg.dataFile = lib.concatMapAttrs (
+      name: files:
+      lib.genAttrs (map (file: "umbriel/wallpapers/${name}/${file}") files) (path: {
+        source = config.lib.file.mkOutOfStoreSymlink "${wallpaperDir}/${baseNameOf path}";
+      })
+    ) collections;
   };
 }
