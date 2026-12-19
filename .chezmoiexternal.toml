@@ -1,0 +1,9 @@
+# tmux plugins, refreshed weekly by `chezmoi apply`.
+{{- range $name, $repo := dict "sensible" "tmux-plugins/tmux-sensible" "pain-control" "tmux-plugins/tmux-pain-control" "vim-tmux-navigator" "christoomey/vim-tmux-navigator" }}
+[".config/tmux/plugins/{{ $name }}"]
+type = "archive"
+url = "https://github.com/{{ $repo }}/archive/master.tar.gz"
+exact = true
+stripComponents = 1
+refreshPeriod = "168h"
+{{- end }}

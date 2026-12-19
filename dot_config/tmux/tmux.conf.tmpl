@@ -1,0 +1,51 @@
+{{- $c := index .themes .theme -}}
+set  -g default-terminal "tmux-256color"
+# The shell from .chezmoidata/settings.toml (`dots shell`).
+set  -g default-shell "{{ lookPath .shell | default .shell }}"
+set  -g base-index      1
+setw -g pane-base-index 1
+
+set -g status-keys vi
+set -g mode-keys   vi
+
+# rebind main key: C-s
+unbind C-b
+set -g prefix C-s
+bind -N "Send the prefix key through to the application" C-s send-prefix
+
+set  -g mouse             on
+set  -g focus-events      on
+setw -g aggressive-resize off
+setw -g clock-mode-style  12
+set  -s escape-time       0
+set  -g history-limit     1000000
+
+# Plugins are fetched by chezmoi (.chezmoiexternal.toml).
+run-shell ~/.config/tmux/plugins/sensible/sensible.tmux
+run-shell ~/.config/tmux/plugins/pain-control/pain_control.tmux
+run-shell ~/.config/tmux/plugins/vim-tmux-navigator/vim-tmux-navigator.tmux
+
+set -as terminal-features ',xterm-kitty:RGB,xterm-ghostty:RGB'
+set -g status-position top
+set -g set-clipboard on
+set -g detach-on-destroy off
+set -g renumber-windows on
+set -g status-left ""
+set -g status-right-length 100
+set -g status-right " #{pane_current_command} | #S "
+
+bind -n S-left prev
+bind -n S-right next
+bind -n S-down new-window
+
+bind '"' split-window -v -c "#{pane_current_path}"
+bind '-' split-window -v -c "#{pane_current_path}"
+bind % split-window -h -c "#{pane_current_path}"
+bind '|' split-window -h -c "#{pane_current_path}"
+
+set -g status-style "bg={{ $c.surface }},fg={{ $c.fg }}"
+set -g window-status-current-style "bg={{ $c.magenta }},fg={{ $c.bg }},bold"
+set -g pane-border-style "fg={{ $c.selection }}"
+set -g pane-active-border-style "fg={{ $c.blue }}"
+set -g message-style "bg={{ $c.selection }},fg={{ $c.fg }}"
+set -g mode-style "bg={{ $c.selection }},fg={{ $c.fg }}"

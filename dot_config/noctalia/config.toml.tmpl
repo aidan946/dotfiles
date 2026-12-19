@@ -1,0 +1,265 @@
+{{- $bin := joinPath .chezmoi.homeDir ".local/libexec/dotfiles" -}}
+# Noctalia shell. The laptop gets the capsule bar and lock screen redesign.
+config_version = 20
+
+[audio]
+enable_sounds = false
+
+[bar.default]
+{{- if .laptop }}
+background_opacity = 0.0
+capsule_thickness = 1.0
+center = ["group:time"]
+{{- else }}
+background_opacity = 0.7
+center = ["date", "clock"]
+{{- end }}
+concave_edge_corners = false
+{{- if .laptop }}
+end = ["group:status"]
+{{- else }}
+end = ["tray", "notifications", "network", "bluetooth", "control-center", "session"]
+{{- end }}
+margin_edge = 8
+margin_ends = 8
+{{- if .laptop }}
+padding = 0
+{{- end }}
+panel_overlap = 2
+{{- if .laptop }}
+radius = 10
+scale = 1.0
+{{- else }}
+radius = 8
+scale = 1.25
+{{- end }}
+shadow = false
+{{- if .laptop }}
+start = ["group:activity"]
+thickness = 32
+{{- else }}
+start = ["workspaces", "media"]
+thickness = 34
+{{- end }}
+widget_spacing = 8
+{{- if .laptop }}
+
+[[bar.default.capsule_group]]
+fill = "surface"
+id = "activity"
+members = ["workspaces", "cat", "media"]
+opacity = 0.92
+padding = 12.0
+widget_spacing = 8
+
+[[bar.default.capsule_group]]
+fill = "surface"
+id = "time"
+members = ["date", "clock"]
+opacity = 0.92
+padding = 12.0
+widget_spacing = 8
+
+[[bar.default.capsule_group]]
+fill = "surface"
+id = "status"
+members = ["tray", "notifications", "network", "battery", "control-center"]
+opacity = 0.92
+padding = 12.0
+widget_spacing = 8
+
+[bar.default.dead_zone]
+click_through = true
+{{- end }}
+
+[brightness]
+enable_ddcutil = true
+
+[calendar]
+enabled = true
+
+[calendar.account.aidanstevens90]
+type = "google"
+
+[desktop_widgets]
+enabled = false
+
+[dock]
+shadow = false
+
+[location]
+address = "Melbourne, Australia"
+{{- if .laptop }}
+
+[lockscreen]
+tint_intensity = 0.42
+transition = ["fade"]
+transition_duration = 350.0
+{{- end }}
+
+[lockscreen_widgets]
+{{- if .laptop }}
+enabled = true
+{{- else }}
+enabled = false
+{{- end }}
+schema_version = 2
+{{- if .laptop }}
+widget_order = ["time", "date", "lockscreen-login-box@eDP-1"]
+
+[lockscreen_widgets.grid]
+visible = false
+
+[lockscreen_widgets.widget.date]
+box_height = 42.0
+box_width = 390.0
+cx = 902.0
+cy = 408.0
+output = "eDP-1"
+placement_height = 1203.0
+placement_width = 1804.0
+type = "clock"
+
+[lockscreen_widgets.widget.date.settings]
+background = false
+font_family = "Inter"
+format = "{:%A, %-d %B}"
+shadow = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+box_height = 230.0
+box_width = 720.0
+cx = 902.0
+cy = 820.0
+output = "eDP-1"
+placement_height = 1203.0
+placement_width = 1804.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+background_color = "surface_container"
+background_opacity = 0.86
+background_radius = 18.0
+center_password_text = true
+input_radius = 10.0
+layout = "regular"
+show_media = true
+show_media_controls = true
+show_session_buttons = true
+show_weather = true
+
+[lockscreen_widgets.widget.time]
+box_height = 152.0
+box_width = 520.0
+cx = 902.0
+cy = 306.0
+output = "eDP-1"
+placement_height = 1203.0
+placement_width = 1804.0
+type = "clock"
+
+[lockscreen_widgets.widget.time.settings]
+background = false
+font_family = "Inter"
+format = "{:%-I:%M}"
+shadow = true
+{{- end }}
+
+[nightlight]
+enabled = true
+
+[plugins]
+enabled = ["noctalia/bongocat"]
+
+[shell]
+clipboard_enabled = true
+launch_apps_as_systemd_services = true
+polkit_agent = true
+popup_shadows = false
+telemetry_enabled = false
+
+[shell.animation]
+speed = 2.0
+
+[shell.greeter_sync]
+auto_sync = true
+
+[shell.panel]
+{{- if .laptop }}
+control_center_placement = "floating"
+open_near_click_control_center = true
+{{- end }}
+shadow = false
+
+[system.monitor]
+enabled = false
+
+[theme]
+source = "wallpaper"
+terminal_colors = "standard"
+
+[theme.templates]
+builtin_ids = ["gtk3", "gtk4", "kcolorscheme", "luciole", "niri", "qt", "umbriel"]
+community_ids = ["discord", "heroiclauncher", "prismlauncher", "qbittorrent", "herdr-app", "spicetify-noctalia"]
+
+[theme.templates.user.obsidian_personal]
+input_path = "{{ .chezmoi.homeDir }}/.config/noctalia/templates/obsidian.css"
+output_path = "{{ .chezmoi.homeDir }}/obsidian/personal/.obsidian/snippets/noctalia.css"
+
+[wallpaper]
+directory = {{ .wallpaperDirectory | quote }}
+transition = ["fade"]
+transition_duration = 750.0
+
+[wallpaper.automation]
+enabled = true
+interval_seconds = 1800
+order = "random"
+pause_on_fullscreen = true
+
+[wallpaper.default]
+path = "{{ .chezmoi.workingTree }}/wallpaper/space.png"
+{{- if .laptop }}
+
+[widget.battery]
+display_mode = "graphic"
+font_scale = 0.75
+
+[widget.cat]
+type = "noctalia/bongocat:cat"
+{{- end }}
+
+[widget.clock]
+format = "{:%-I:%M %p}"
+{{- if .laptop }}
+
+[widget.media]
+peek = true
+{{- end }}
+
+[widget.network]
+show_label = false
+
+[widget.tray]
+{{- if .laptop }}
+detached_panel = true
+{{- end }}
+drawer = true
+{{- if .laptop }}
+drawer_background_opacity = 0.92
+{{- end }}
+
+[widget.weather]
+show_condition = false
+
+[widget.workspaces]
+{{- if .laptop }}
+active_pill_size = 2.5
+{{- end }}
+hide_when_empty = true
+{{- if .laptop }}
+inactive_pill_size = 1.0
+pill_scale = 0.6
+show_labels = false
+style = "regular"
+{{- end }}

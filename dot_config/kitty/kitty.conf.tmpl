@@ -1,0 +1,67 @@
+{{- $c := index .themes .theme -}}
+# See https://sw.kovidgoyal.net/kitty/conf.html
+# Shell integration is sourced by the shell configs.
+shell_integration no-rc
+# The shell from .chezmoidata/settings.toml (`dots shell`).
+shell {{ lookPath .shell | default .shell }}
+
+font_family CommitMono
+bold_font auto
+italic_font auto
+bold_italic_font auto
+font_size 16.0
+
+touch_scroll_multiplier 3.0
+sync_to_monitor no
+scrollback_lines 10000
+focus_follows_mouse yes
+repaint_delay 8
+input_delay 2
+window_padding_width 12
+hide_window_decorations yes
+enabled_layouts splits,stack
+
+tab_bar_edge top
+tab_bar_margin_width 8
+tab_bar_margin_height 8 0
+tab_bar_style custom
+tab_bar_min_tabs 2
+# Radon's italics overhang their cell and get clipped.
+active_tab_font_style bold
+tab_separator ""
+tab_title_template {title if len(title) <= 24 else title[:23] + chr(8230)}
+
+wayland_titlebar_color system
+macos_titlebar_color system
+
+foreground {{ $c.fg }}
+background {{ $c.bg }}
+cursor {{ $c.cursor }}
+cursor_text_color {{ $c.bg }}
+selection_foreground {{ $c.selection_fg }}
+selection_background {{ $c.selection_bg }}
+url_color {{ $c.url }}
+active_border_color {{ $c.active_border }}
+inactive_border_color {{ $c.overlay0 }}
+bell_border_color {{ $c.yellow }}
+active_tab_foreground {{ $c.bg }}
+active_tab_background {{ $c.magenta }}
+inactive_tab_foreground {{ $c.fg }}
+inactive_tab_background {{ $c.surface }}
+{{- range $i, $color := $c.ansi }}
+color{{ $i }} {{ $color }}
+{{- end }}
+
+map shift+enter send_text all \n
+map ctrl+shift+t new_tab_with_cwd
+map ctrl+shift+n new_os_window_with_cwd
+map ctrl+shift+o launch --location=vsplit --cwd=current
+map ctrl+shift+e launch --location=hsplit --cwd=current
+map ctrl+shift+enter toggle_layout stack
+map ctrl+alt+left neighboring_window left
+map ctrl+alt+right neighboring_window right
+map ctrl+alt+up neighboring_window up
+map ctrl+alt+down neighboring_window down
+{{- range $n := until 8 }}
+map alt+{{ add1 $n }} goto_tab {{ add1 $n }}
+{{- end }}

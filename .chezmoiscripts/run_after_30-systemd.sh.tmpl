@@ -1,0 +1,6 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# Reload user units on every apply: it is cheap, and it also catches new
+# .wants links and template data changes that a content hash would miss.
+systemctl --user daemon-reload
+{{ end -}}

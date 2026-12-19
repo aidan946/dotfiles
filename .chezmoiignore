@@ -1,0 +1,33 @@
+# Repository files, not targets. nvim, doom, zed and niri are symlinked into ~/.config.
+README.md
+doom
+niri
+nvim
+wallpaper
+zed
+
+{{ if ne .chezmoi.os "linux" }}
+.config/dotfiles/dux
+.config/fontconfig
+.config/mango
+.config/niri
+.config/noctalia
+.config/spotify-flags.conf
+.config/systemd
+.config/umbriel
+.local/libexec
+.local/share/applications
+.local/share/icons
+{{ end }}
+
+{{ if ne .chezmoi.os "darwin" }}
+.config/aerospace
+{{ end }}
+
+{{ if not .laptop }}
+.local/libexec/dotfiles/toggle-focus-mode
+{{ end }}
+
+{{ if ne .machine "desktop" }}
+.config/mango/toggle-monitors.sh
+{{ end }}

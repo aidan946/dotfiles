@@ -11,8 +11,11 @@
 (setq doom-font (font-spec :family "CommitMono" :size 22 :weight 'medium)
       display-line-numbers-type 'relative)
 
-(setq catppuccin-flavor 'mocha
-      doom-theme 'catppuccin)
+;; chezmoi writes the theme from .chezmoidata/themes.json; switch with `dots theme`.
+(setq doom-theme 'catppuccin)
+(load (expand-file-name "dotfiles/theme/doom.el"
+                        (or (getenv "XDG_CONFIG_HOME") "~/.config"))
+      t t)
 
 (defconst my/pipe-symbol '("|>" . (?\s (Br . Bl) ?\s (Bc . Bc) ?▷)))
 

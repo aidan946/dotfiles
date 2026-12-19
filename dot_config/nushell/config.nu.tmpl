@@ -1,0 +1,17 @@
+{{- $c := index .themes .theme -}}
+$env.config.buffer_editor = $env.EDITOR
+$env.config.show_banner = false
+$env.config.color_config.header = "{{ $c.green }}"
+$env.config.color_config.hints = "{{ $c.muted }}"
+$env.config.color_config.separator = "{{ $c.muted }}"
+$env.config.color_config.shape_external = "{{ $c.blue }}"
+$env.config.color_config.shape_flag = "{{ $c.cyan }}"
+$env.config.color_config.shape_int = "{{ $c.orange }}"
+$env.config.color_config.shape_internalcall = "{{ $c.blue }}"
+$env.config.color_config.shape_operator = "{{ $c.magenta }}"
+$env.config.color_config.shape_string = "{{ $c.green }}"
+
+use ($nu.cache-dir | path join mise.nu)
+source ($nu.cache-dir | path join zoxide.nu)
+mkdir ($nu.data-dir | path join "vendor/autoload")
+{{ template "aliases" (dict "fmt" "nu") }}

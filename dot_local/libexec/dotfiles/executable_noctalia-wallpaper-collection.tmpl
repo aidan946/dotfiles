@@ -1,0 +1,14 @@
+#!/bin/bash
+# Point Noctalia's rotation at the collection for the current hour.
+set -eu
+dir=$({{ .chezmoi.homeDir }}/.local/libexec/dotfiles/wallpaper-collection)
+current=$(noctalia msg config-get wallpaper.directory)
+value=$(jq -n --arg path "$dir" '$path')
+# config-get can print a basic or literal TOML string.
+if [[ "$current" != "$value" && "$current" != "'$dir'" ]]; then
+  noctalia msg config-set wallpaper.directory "$value"
+fi
+current=$(noctalia msg wallpaper-get)
+if [ ! -r "$current" ]; then
+  noctalia msg wallpaper-set {{ joinPath .chezmoi.workingTree "wallpaper/space.png" | squote }}
+fi

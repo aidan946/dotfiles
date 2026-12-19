@@ -1,0 +1,13 @@
+# Start with the shell, then check on the half hour. Every collection boundary falls on this schedule.
+# No After= on the shell: a timer comes before timers.target, so that would be an ordering cycle.
+# The service it starts already waits for the shell.
+[Unit]
+PartOf=noctalia.service
+
+[Timer]
+AccuracySec=1s
+OnActiveSec=1s
+OnCalendar=*-*-* *:00,30:00
+
+[Install]
+WantedBy=noctalia.service

@@ -1,0 +1,572 @@
+{{- $bin := joinPath .chezmoi.homeDir ".local/libexec/dotfiles" -}}
+# Umbriel compositor. Noctalia rewrites the included noctalia.toml when the wallpaper changes.
+[animation.overview]
+curve = "ease-out-cubic"
+duration_ms = 240
+
+[animation.scratchpad]
+curve = "ease-out-cubic"
+duration_ms = 180
+
+[animation.windows_in]
+curve = "ease-out-cubic"
+duration_ms = 160
+
+[animation.windows_out]
+curve = "ease-out-cubic"
+duration_ms = 120
+
+[animation.workspaces]
+curve = "ease-out-cubic"
+duration_ms = 220
+style = "slide"
+
+[appearance]
+border_width = 2
+{{- if .laptop }}
+corner_radius = 10
+{{- else }}
+corner_radius = 8
+{{- end }}
+
+[appearance.blur]
+client_requests = false
+enabled = true
+{{- if .laptop }}
+radius = 8
+{{- else }}
+radius = 6
+{{- end }}
+
+[appearance.shadow]
+enabled = true
+{{- if .laptop }}
+offset_y = 6
+softness = 22
+{{- else }}
+offset_y = 4
+softness = 16
+{{- end }}
+
+[colors]
+shadow = "#00000040"
+
+[general]
+autostart = ["{{ $bin }}/start-umbriel-shell"]
+show_cheatsheet = false
+
+[hot_corners.top_left]
+enabled = false
+
+[include.optional]
+files = ["noctalia.toml"]
+{{- if .laptop }}
+
+[input.cursor]
+size = 24
+theme = "phinger-cursors-light"
+{{- end }}
+
+[input.focus]
+follows_mouse = "always"
+
+[input.keyboard]
+numlock_toggle = true
+options = "caps:escape"
+repeat_delay = 200
+repeat_rate = 40
+
+[input.mouse]
+accel_profile = "flat"
+{{- if .laptop }}
+
+[input.touchpad]
+disable_while_typing = true
+left_handed = false
+natural_scroll = true
+scroll_factor = 0.5
+tap = true
+{{- end }}
+
+[keybinds]
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Comma" = "window-consume-left"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+J" = "output-focus-down"
+"Mod+Ctrl+K" = "output-focus-up"
+"Mod+Ctrl+L" = "output-focus-right"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+"Mod+Ctrl+Shift+H" = "window-move-to-output-left"
+"Mod+Ctrl+Shift+J" = "window-move-to-output-down"
+"Mod+Ctrl+Shift+K" = "window-move-to-output-up"
+"Mod+Ctrl+Shift+L" = "window-move-to-output-right"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+F1" = "window-focus-next"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Period" = "window-consume-right"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Return" = "scratchpad-toggle scratch"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Tab" = "scratchpad-focus-next scratch"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+WheelUp" = "window-focus-left"
+
+[keybinds."Ctrl+Print"]
+action = "spawn noctalia msg screenshot-annotate"
+{{- if .laptop }}
+repeat = false
+
+[keybinds."Mod+Alt+F"]
+action = "spawn {{ $bin }}/toggle-focus-mode"
+{{- end }}
+repeat = false
+
+[keybinds."Mod+Alt+N"]
+action = "spawn xdg-open obsidian://daily?vault=personal"
+repeat = false
+
+[keybinds."Mod+Alt+Shift+W"]
+action = "spawn {{ $bin }}/save-wallpaper"
+repeat = false
+
+[keybinds."Mod+Alt+T"]
+action = "layout-toggle-split"
+repeat = false
+
+[keybinds."Mod+Alt+W"]
+action = "spawn noctalia msg panel-toggle wallpaper"
+repeat = false
+
+[keybinds."Mod+B"]
+action = "spawn zen-browser"
+repeat = false
+
+[keybinds."Mod+BackSpace"]
+action = "scratchpad-toggle terminal"
+repeat = false
+
+[keybinds."Mod+Ctrl+F"]
+action = "window-toggle-maximize-to-edges"
+repeat = false
+
+[keybinds."Mod+Ctrl+N"]
+action = "spawn obsidian"
+repeat = false
+
+[keybinds."Mod+Ctrl+Return"]
+action = "window-restore-from-scratchpad scratch"
+repeat = false
+
+[keybinds."Mod+Ctrl+Shift+W"]
+action = "spawn noctalia msg wallpaper-previous"
+repeat = false
+
+[keybinds."Mod+Ctrl+W"]
+action = "spawn {{ $bin }}/toggle-wallpaper"
+repeat = false
+
+[keybinds."Mod+D"]
+action = "scratchpad-toggle discord"
+repeat = false
+
+[keybinds."Mod+E"]
+action = "spawn luciole"
+repeat = false
+
+[keybinds."Mod+Escape"]
+action = "spawn noctalia msg session lock"
+repeat = false
+
+[keybinds."Mod+F"]
+action = "window-toggle-maximize"
+repeat = false
+
+[keybinds."Mod+M"]
+action = "scratchpad-toggle music"
+repeat = false
+
+[keybinds."Mod+N"]
+action = "scratchpad-toggle notes"
+repeat = false
+
+[keybinds."Mod+O"]
+action = "overview-toggle"
+repeat = false
+
+[keybinds."Mod+P"]
+action = "window-toggle-pinned"
+repeat = false
+
+[keybinds."Mod+Q"]
+action = "window-close"
+repeat = false
+
+[keybinds."Mod+Shift+B"]
+{{- if .laptop }}
+action = "spawn noctalia msg bar-toggle default eDP-1"
+{{- else }}
+action = "spawn noctalia msg bar-toggle default DP-3"
+{{- end }}
+repeat = false
+
+[keybinds."Mod+Shift+Escape"]
+action = "shortcuts-inhibit-toggle"
+allow_when_inhibited = true
+repeat = false
+
+[keybinds."Mod+Shift+F"]
+action = "window-toggle-fullscreen"
+repeat = false
+
+[keybinds."Mod+Shift+N"]
+action = "spawn emacsclient --alternate-editor= -cn {{ .chezmoi.homeDir }}/obsidian/personal/Inbox.md"
+repeat = false
+
+[keybinds."Mod+Shift+P"]
+action = "dpms-off"
+repeat = false
+
+[keybinds."Mod+Shift+Return"]
+action = "window-move-to-scratchpad scratch"
+repeat = false
+
+[keybinds."Mod+Shift+W"]
+action = "spawn noctalia msg wallpaper-next"
+repeat = false
+
+[keybinds."Mod+Space"]
+action = "spawn noctalia msg panel-toggle launcher"
+repeat = false
+
+[keybinds."Mod+T"]
+action = "spawn kitty"
+repeat = false
+
+[keybinds."Mod+V"]
+action = "window-toggle-floating"
+repeat = false
+
+[keybinds."Mod+W"]
+action = "column-toggle-tabbed"
+repeat = false
+
+[keybinds."Mod+X"]
+action = "spawn emacsclient --alternate-editor= --create-frame --no-wait"
+repeat = false
+
+[keybinds.Print]
+action = "spawn noctalia msg screenshot-region"
+repeat = false
+
+[keybinds."Shift+Print"]
+action = "spawn noctalia msg screenshot-fullscreen"
+repeat = false
+
+[keybinds.XF86AudioLowerVolume]
+action = "spawn noctalia msg volume-down"
+allow_when_locked = true
+
+[keybinds.XF86AudioMute]
+action = "spawn noctalia msg volume-mute"
+allow_when_locked = true
+repeat = false
+
+[keybinds.XF86AudioNext]
+action = "spawn noctalia msg media next"
+allow_when_locked = true
+
+[keybinds.XF86AudioPlay]
+action = "spawn noctalia msg media toggle"
+allow_when_locked = true
+repeat = false
+
+[keybinds.XF86AudioPrev]
+action = "spawn noctalia msg media previous"
+allow_when_locked = true
+
+[keybinds.XF86AudioRaiseVolume]
+action = "spawn noctalia msg volume-up"
+allow_when_locked = true
+
+[keybinds.XF86MonBrightnessDown]
+action = "spawn noctalia msg brightness-down"
+allow_when_locked = true
+
+[keybinds.XF86MonBrightnessUp]
+action = "spawn noctalia msg brightness-up"
+allow_when_locked = true
+
+[[layer_rule]]
+block_capture = true
+
+[layer_rule.match]
+namespace = "^noctalia-notification$"
+
+[[layer_rule]]
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+[layer_rule.match]
+namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^"]*)$'
+
+[[layer_rule]]
+blur_optimized = false
+
+[layer_rule.match]
+namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+
+[layout]
+extent_presets = [0.333, 0.4, 0.5, 0.6, 0.667, 1.0]
+{{- if .laptop }}
+gap = 6
+{{- else }}
+gap = 8
+{{- end }}
+mode = "dwindle"
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+[layout.struts]
+{{- if .laptop }}
+bottom = 2
+left = 2
+right = 2
+top = 2
+{{- else }}
+bottom = 4
+left = 4
+right = 4
+top = 4
+{{- end }}
+{{/**/}}
+{{- if .laptop }}
+[output.eDP-1]
+scale = 1.25
+{{- else }}
+[output.DP-2]
+mode = "1920x1080@239.761"
+position = [3440, 360]
+scale = 1.0
+tearing = true
+vrr = "disabled"
+{{- end }}
+workspace_axis = "horizontal"
+workspaces = 9
+{{- if not .laptop }}
+
+[output.DP-3]
+focus_at_startup = true
+mode = "3440x1440@144.001"
+position = [0, 0]
+scale = 1.0
+tearing = true
+vrr = "disabled"
+workspace_axis = "horizontal"
+workspaces = 9
+
+[output.DP-3.layout]
+mode = "scrolling"
+{{- end }}
+
+[[scratchpad]]
+name = "scratch"
+
+[[scratchpad]]
+name = "terminal"
+{{- if .laptop }}
+spawn_when_empty = "kitty --class kitty-dropdown -o background_opacity=0.90"
+{{- else }}
+spawn_when_empty = "kitty --class kitty-dropdown"
+{{- end }}
+
+[[scratchpad]]
+hide_when_empty = true
+name = "notes"
+spawn_when_empty = "{{ $bin }}/open-capture"
+
+[[scratchpad]]
+name = "discord"
+spawn_when_empty = "vesktop"
+
+[[scratchpad]]
+name = "music"
+spawn_when_empty = "spotify"
+{{- if .laptop }}
+
+[[window_rule]]
+corner_radius = 14
+
+[window_rule.match]
+is_floating = true
+{{- end }}
+
+[[window_rule]]
+shadow = false
+
+[window_rule.match]
+is_floating = false
+
+[[window_rule]]
+default_floating = true
+
+[window_rule.match]
+is_dialog = true
+
+[[window_rule]]
+default_floating = true
+
+[window_rule.match]
+title = "^(Open File|Open Files|Save As|Select Folder|Choose File|Authentication Required|Authenticate)$"
+
+[[window_rule]]
+default_floating = true
+
+[window_rule.default_floating_size_px]
+height = 900
+width = 1020
+
+[window_rule.match]
+app_id = "^dev.noctalia.Noctalia$"
+
+[[window_rule]]
+default_floating = true
+
+[window_rule.default_floating_size_px]
+height = 600
+width = 800
+
+[window_rule.match]
+app_id = "^dev.noctalia.UmbrielSharePicker$"
+
+[[window_rule]]
+default_floating = true
+default_focused = false
+default_maximize = false
+default_pinned = true
+
+[window_rule.default_floating_size_px]
+height = 270
+width = 480
+
+[window_rule.default_position]
+anchor = "bottom_right"
+x = 20
+y = 20
+
+[window_rule.match]
+title = "^Picture[ -]in[ -][Pp]icture$"
+
+[[window_rule]]
+block_capture = true
+default_floating = true
+default_focused = false
+default_pinned = true
+
+[window_rule.default_position]
+anchor = "bottom_right"
+x = 0
+y = 0
+
+[window_rule.match]
+title = "^notificationtoasts_.+_desktop"
+
+[[window_rule]]
+default_scratchpad = "music"
+
+[window_rule.default_floating_size]
+{{- if .laptop }}
+height = 0.7
+width = 0.75
+{{- else }}
+height = 0.9
+width = 0.9
+{{- end }}
+
+[window_rule.match]
+app_id = "^[Ss]potify$"
+
+[[window_rule]]
+default_scratchpad = "discord"
+
+[window_rule.default_floating_size]
+{{- if .laptop }}
+height = 0.8
+width = 0.8
+{{- else }}
+height = 0.9
+width = 0.9
+{{- end }}
+
+[window_rule.match]
+app_id = "^([Dd]iscord|vesktop)$"
+
+[[window_rule]]
+default_scratchpad = "notes"
+{{/**/}}
+{{- if .laptop }}
+[window_rule.default_floating_size]
+height = 0.35
+width = 0.55
+{{- else }}
+[window_rule.default_floating_size_px]
+height = 280
+width = 680
+{{- end }}
+
+[window_rule.match]
+app_id = "^emacs-notes$"
+
+[[window_rule]]
+{{- if .laptop }}
+blur = true
+{{- end }}
+default_scratchpad = "terminal"
+
+[window_rule.default_floating_size]
+{{- if .laptop }}
+height = 0.55
+width = 0.85
+{{- else }}
+height = 0.9
+width = 0.9
+{{- end }}
+
+[window_rule.default_position]
+anchor = "top"
+x = 0
+y = 10
+
+[window_rule.match]
+app_id = "^kitty-dropdown$"

@@ -1,0 +1,26 @@
+#!/bin/bash
+# Prints the collection for the current hour, or the whole library when none
+# of its images are here. With --pick, prints a random image from it instead,
+# skipping the image given as the next argument.
+set -eu
+shopt -s nullglob nocaseglob
+images() {
+  for f in "$1"/*.{jpg,jpeg,png,webp}; do
+    if [ -r "$f" ]; then realpath -- "$f"; fi
+  done
+}
+case "$(date +%H)" in
+  06|07|08|09) name=morning ;;
+  10|11|12|13) name=daydream ;;
+  14|15|16) name=retro ;;
+  17|18|19) name=dusk ;;
+  20|21) name=abstract ;;
+  *) name=midnight ;;
+esac
+dir={{ .wallpaperCollections | squote }}/$name
+[ -n "$(images "$dir")" ] || dir={{ .wallpaperDirectory | squote }}
+if [ "${1:-}" = --pick ]; then
+  images "$dir" | grep -vxF -- "${2:-}" | shuf -n 1
+else
+  printf '%s\n' "$dir"
+fi

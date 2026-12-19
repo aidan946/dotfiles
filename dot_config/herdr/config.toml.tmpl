@@ -1,0 +1,45 @@
+{{- $c := index .themes .theme -}}
+onboarding = false
+
+[ui]
+sidebar_width = 18
+sidebar_start_collapsed = true
+
+[ui.toast]
+delivery = "system"
+
+[keys]
+prefix = "ctrl+s"
+next_tab = ["prefix+n", "ctrl+alt+]"]
+previous_tab = ["prefix+p", "ctrl+alt+["]
+switch_workspace = ["prefix+shift+1..9"]
+navigate_workspace_up = ["k"]
+navigate_workspace_down = ["j"]
+
+[theme]
+name = "terminal"
+
+[theme.custom]
+accent = "{{ $c.blue }}"
+panel_bg = "{{ $c.bg }}"
+sidebar_bg = "{{ $c.bg }}"
+active_row_bg = "{{ $c.surface }}"
+selection_bg = "{{ $c.selection }}"
+surface0 = "{{ $c.surface }}"
+surface1 = "{{ $c.selection }}"
+surface_dim = "{{ $c.bg }}"
+overlay0 = "{{ $c.overlay0 }}"
+overlay1 = "{{ $c.overlay1 }}"
+text = "{{ $c.fg }}"
+subtext0 = "{{ $c.subtext0 }}"
+mauve = "{{ $c.magenta }}"
+green = "{{ $c.green }}"
+yellow = "{{ $c.yellow }}"
+red = "{{ $c.red }}"
+blue = "{{ $c.blue }}"
+teal = "{{ $c.cyan }}"
+peach = "{{ $c.orange }}"
+
+# The shell from .chezmoidata/settings.toml (`dots shell`).
+[terminal]
+default_shell = "{{ lookPath .shell | default .shell }}"

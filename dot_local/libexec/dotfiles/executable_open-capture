@@ -1,0 +1,3 @@
+#!/bin/bash
+systemctl --user start emacs-notes.service
+exec emacsclient -s notes -e "(my/capture)"

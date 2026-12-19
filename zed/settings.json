@@ -13,6 +13,24 @@
         "comment": { "font_style": "italic" },
         "comment.doc": { "font_style": "italic" }
       }
+    },
+    "Gruvbox Dark": {
+      "syntax": {
+        "comment": { "font_style": "italic" },
+        "comment.doc": { "font_style": "italic" }
+      }
+    },
+    "Rosé Pine": {
+      "syntax": {
+        "comment": { "font_style": "italic" },
+        "comment.doc": { "font_style": "italic" }
+      }
+    },
+    "Tokyo Night": {
+      "syntax": {
+        "comment": { "font_style": "italic" },
+        "comment.doc": { "font_style": "italic" }
+      }
     }
   },
   "vim_mode": true,
@@ -38,7 +56,9 @@
   },
   "tab_size": 2,
   "auto_install_extensions": {
-    "catppuccin": true
+    "catppuccin": true,
+    "rose-pine-theme": true,
+    "tokyo-night": true
   },
   "languages": {
     "Elixir": {

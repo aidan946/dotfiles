@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# Switch theme, shell or editor for the day. Choices live in .chezmoidata/settings.toml.
+#
+#   dots                         show what is picked and what you can pick from
+#   dots theme|shell|editor      choose one with fzf
+#   dots theme|shell|editor NAME pick NAME
+#   dots theme|shell|editor random
+#   dots surprise                a random theme, shell and editor
+set -euo pipefail
+
+src=$(chezmoi source-path)
+settings="$src/.chezmoidata/settings.toml"
+
+choices() {
+  case "$1" in
+    theme) jq -r '.themes | keys[]' "$src/.chezmoidata/themes.json" ;;
+    shell) for s in bash fish nu zsh; do command -v "$s" >/dev/null && echo "$s"; done ;;
+    editor)
+      for e in emacs nvim vim zed; do
+        if [ "$e" = zed ]; then
+          command -v zeditor >/dev/null || command -v zed >/dev/null || continue
+        else
+          command -v "$e" >/dev/null || continue
+        fi
+        echo "$e"
+      done ;;
+  esac
+}
+
+current() {
+  sed -nE "s/^$1 = \"(.*)\"/\1/p" "$settings"
+}
+
+random_choice() { # kind: any choice but the current one, when there is another
+  local now line options=()
+  now=$(current "$1")
+  while IFS= read -r line; do
+    [ "$line" = "$now" ] || options+=("$line")
+  done < <(choices "$1")
+  [ ${#options[@]} -gt 0 ] || options=("$now")
+  echo "${options[RANDOM % ${#options[@]}]}"
+}
+
+set_choice() { # kind value
+  if ! grep -qxF -- "$2" <<<"$(choices "$1")"; then
+    echo "dots: no $1 called '$2'. Choose from: $(choices "$1" | paste -sd' ')" >&2
+    exit 1
+  fi
+  sed -i.bak -E "s/^$1 = .*/$1 = \"$2\"/" "$settings"
+  rm -f "$settings.bak"
+  echo "$1: $2"
+}
+
+# Make running programs pick up the new files. Anything else uses them next time it starts.
+reload() {
+  pkill -USR1 -x kitty 2>/dev/null || true   # kitty rereads its config
+  pkill -USR2 -x ghostty 2>/dev/null || true # so does Ghostty (1.2 and later)
+  if tmux info >/dev/null 2>&1; then
+    tmux source-file "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf" || true
+  fi
+  if [ "$1" = theme ] && command -v emacsclient >/dev/null; then
+    local elisp='(progn (load (expand-file-name "dotfiles/theme/doom.el" (or (getenv "XDG_CONFIG_HOME") "~/.config")) nil t)
+                         (mapc (function disable-theme) custom-enabled-themes)
+                         (load-theme doom-theme t))'
+    for server in server notes; do
+      emacsclient -s "$server" -e t >/dev/null 2>&1 || continue
+      emacsclient -s "$server" -e "$elisp" >/dev/null 2>&1 ||
+        echo "dots: Emacs ($server) could not load the theme; run 'doom sync' if it is new." >&2
+    done
+  fi
+}
+
+pick() { # kind [value]
+  local value=${2:-}
+  if [ -z "$value" ]; then
+    if [ -t 0 ] && command -v fzf >/dev/null; then
+      value=$(choices "$1" | fzf --prompt="$1> " --select-1 --header="now: $(current "$1")") || exit 0
+    else
+      echo "dots: name a $1: $(choices "$1" | paste -sd' ')" >&2
+      exit 1
+    fi
+  elif [ "$value" = random ]; then
+    value=$(random_choice "$1")
+  fi
+  set_choice "$1" "$value"
+}
+
+case "${1:-}" in
+  "")
+    for kind in theme shell editor; do
+      printf '%-7s %-18s from: %s\n' "$kind" "$(current "$kind")" "$(choices "$kind" | paste -sd' ')"
+    done
+    exit 0 ;;
+  theme | shell | editor)
+    pick "$1" "${2:-}"
+    changed=$1 ;;
+  surprise)
+    for kind in theme shell editor; do set_choice "$kind" "$(random_choice "$kind")"; done
+    changed=theme ;;
+  -h | --help | help)
+    sed -n '2,9s/^# \{0,1\}//p' "$0"
+    exit 0 ;;
+  *)
+    echo "dots: unknown command '$1' (try dots --help)" >&2
+    exit 2 ;;
+esac
+
+chezmoi apply
+reload "$changed"

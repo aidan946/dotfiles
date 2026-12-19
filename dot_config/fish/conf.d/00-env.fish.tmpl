@@ -1,0 +1,4 @@
+# Session environment. conf.d runs before config.fish.
+set -q __DOTFILES_ENV_SOURCED; and return
+set -gx __DOTFILES_ENV_SOURCED 1
+{{ template "env" (dict "fmt" "fish" "ctx" .) }}

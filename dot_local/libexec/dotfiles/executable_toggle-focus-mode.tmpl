@@ -1,0 +1,32 @@
+#!/bin/bash
+# Focus mode: pause wallpaper rotation, silence notifications, tighten gaps, hide the bar.
+set -eu
+state="$XDG_RUNTIME_DIR/umbriel-focus"
+exec 9>"$state.lock"
+flock -n 9 || exit 0
+restore() {
+  read -r rotation dnd gap bar < "$state"
+  noctalia msg config-set wallpaper.automation.enabled "$rotation" &&
+  noctalia msg notification-dnd-set "$dnd" &&
+  umbriel config unset layout.gap &&
+  { [ "$(umbriel config get layout.gap)" = "$gap" ] || umbriel config set layout.gap "$gap"; } &&
+  noctalia msg "bar-$bar" default {{ (index .machines .machine).primary }} &&
+  rm -f "$state"
+}
+if [ -s "$state" ]; then
+  restore
+else
+  rotation=$(noctalia msg config-get wallpaper.automation.enabled)
+  dnd=$(noctalia msg notification-dnd-status)
+  gap=$(umbriel config get layout.gap)
+  bar=$(umbriel layers --json | jq -er '
+    if any(.[]; .namespace == "noctalia-bar-default" and .output == "{{ (index .machines .machine).primary }}" and .exclusive_zone > 0)
+    then "show" else "hide" end')
+  echo "$rotation $dnd $gap $bar" > "$state"
+  trap 'restore' ERR
+  noctalia msg config-set wallpaper.automation.enabled false
+  noctalia msg notification-dnd-set on
+  umbriel config set layout.gap 4
+  noctalia msg bar-hide default {{ (index .machines .machine).primary }}
+fi
+

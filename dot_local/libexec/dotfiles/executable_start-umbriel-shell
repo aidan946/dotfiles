@@ -1,0 +1,5 @@
+#!/bin/bash
+# Umbriel autostart: publish the session environment, then start the shell.
+set -eu
+dbus-update-activation-environment --systemd --all
+exec systemctl --user start --no-block noctalia.service emacs.service emacs-notes.service

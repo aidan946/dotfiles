@@ -1,0 +1,12 @@
+{{- $c := index .themes .theme -}}
+#!/bin/bash
+# Superfile owns its config.toml and creates it on first launch; set only the theme.
+# Runs on every apply, so the theme also lands once superfile has made the file.
+{{- if eq .chezmoi.os "darwin" }}
+file="$HOME/Library/Application Support/superfile/config.toml"
+{{- else }}
+file="${XDG_CONFIG_HOME:-$HOME/.config}/superfile/config.toml"
+{{- end }}
+if [ -f "$file" ] && [ ! -L "$file" ]; then
+  sed -i.bak -E 's/^(theme[[:space:]]*=[[:space:]]*)"[^"]*"/\1"{{ $c.superfile }}"/' "$file" && rm -f "$file.bak"
+fi

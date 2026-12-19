@@ -1,0 +1,58 @@
+status is-interactive; or return
+{{ template "aliases" (dict "fmt" "fish") }}
+
+set -g fish_greeting
+
+set -g fish_color_command blue
+set -g fish_color_keyword magenta
+set -g fish_color_quote green
+set -g fish_color_error red
+set -g fish_color_comment brblack
+set -g fish_color_autosuggestion brblack
+set -g fish_color_selection --background=black
+
+if set -q KITTY_INSTALLATION_DIR
+    set --global KITTY_SHELL_INTEGRATION no-rc
+    source "$KITTY_INSTALLATION_DIR/shell-integration/fish/vendor_conf.d/kitty-shell-integration.fish"
+    set --prepend fish_complete_path "$KITTY_INSTALLATION_DIR/shell-integration/fish/vendor_completions.d"
+end
+
+if test -r "$GHOSTTY_RESOURCES_DIR/shell-integration/fish/vendor_conf.d/ghostty-shell-integration.fish"
+    source "$GHOSTTY_RESOURCES_DIR/shell-integration/fish/vendor_conf.d/ghostty-shell-integration.fish"
+end
+
+mise activate fish | source
+zoxide init fish --cmd cd | source
+if test -f "$HOME/.opam/config"
+    opam env --shell fish | source
+end
+
+functions -e fish_mode_prompt
+
+function fish_prompt
+    set -l last_status $status
+
+    printf '\n'
+    if set -q SSH_CONNECTION; or set -q SSH_TTY; or fish_is_root_user
+        printf '%s@%s ' "$USER" (prompt_hostname)
+    end
+
+    printf '%s%s' (set_color blue) (prompt_pwd -d 0)
+    if set -l branch (command git symbolic-ref --quiet --short HEAD 2>/dev/null)
+        printf ' %s%s' (set_color brblack) "$branch"
+    end
+    if test "$CMD_DURATION" -ge 2000
+        printf ' %s%ss' (set_color yellow) (math --scale=0 "$CMD_DURATION / 1000")
+    end
+    printf '\n'
+
+    if contains -- "$fish_key_bindings" fish_vi_key_bindings fish_hybrid_key_bindings fish_helix_key_bindings
+        and test "$fish_bind_mode" = default
+        printf '%s❮' (set_color green)
+    else if test $last_status -ne 0
+        printf '%s❯' (set_color red)
+    else
+        printf '%s❯' (set_color magenta)
+    end
+    printf '%s ' (set_color normal)
+end

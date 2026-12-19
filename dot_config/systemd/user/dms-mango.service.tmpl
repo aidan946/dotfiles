@@ -1,0 +1,26 @@
+# The packaged dms.service is wanted by every graphical session, including umbriel's
+# Noctalia one, so run DMS from a mango-only unit instead.
+[Unit]
+Description=Dux Modular Shell for mango
+PartOf=mango-session.target
+After=mango-session.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=notify
+NotifyAccess=main
+BusName=org.freedesktop.Notifications
+ExecStartPre={{ .chezmoi.homeDir }}/.local/libexec/dotfiles/prepare-dux
+ExecStartPre={{ .chezmoi.homeDir }}/.local/libexec/dotfiles/mango-gtk-colors start
+ExecStopPost={{ .chezmoi.homeDir }}/.local/libexec/dotfiles/mango-gtk-colors stop
+ExecStart=/usr/bin/dms run --session
+ExecReload=/usr/bin/kill -USR1 $MAINPID
+Environment=QS_DISABLE_CRASH_HANDLER=1
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=90
+TimeoutStopSec=10
+
+[Install]
+WantedBy=mango-session.target

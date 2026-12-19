@@ -1,0 +1,41 @@
+#!/bin/bash
+# Install whatever is missing from .chezmoidata/packages.yaml. Runs on every
+# apply but does nothing once everything is installed.
+set -eu
+{{- if eq .chezmoi.os "linux" }}
+packages=(
+{{- range .packages.arch }}
+  {{ . }}
+{{- end }}
+)
+mapfile -t missing < <(pacman -T "${packages[@]}" || true)
+[ ${#missing[@]} -gt 0 ] || exit 0
+if ! command -v paru >/dev/null; then
+  echo "chezmoi: paru not found; install these yourself: ${missing[*]}" >&2
+elif [ -t 0 ] || sudo -n true 2>/dev/null; then
+  paru -S --needed --noconfirm "${missing[@]}"
+else
+  # No terminal to ask for the sudo password: carry on, retry next apply.
+  echo "chezmoi: skipping package install (no terminal for sudo). Missing: ${missing[*]}" >&2
+  echo "chezmoi: run 'chezmoi apply' in a terminal to install them." >&2
+fi
+{{- else if eq .chezmoi.os "darwin" }}
+brew=/opt/homebrew/bin/brew
+if [ ! -x "$brew" ]; then
+  echo "chezmoi: Homebrew not found; install it from https://brew.sh and apply again." >&2
+  exit 0
+fi
+brewfile=$(cat <<'EOF'
+{{- range .packages.darwin.brews }}
+brew {{ . | quote }}
+{{- end }}
+{{- range .packages.darwin.casks }}
+cask {{ . | quote }}
+{{- end }}
+EOF
+)
+"$brew" bundle check --no-upgrade --file=- <<<"$brewfile" >/dev/null 2>&1 && exit 0
+# A failed entry should not stop the rest of the apply.
+"$brew" bundle install --no-upgrade --file=- <<<"$brewfile" ||
+  echo "chezmoi: some Homebrew packages failed to install; see above." >&2
+{{- end }}

@@ -1,0 +1,8 @@
+[Unit]
+Description=Emacs daemon for quick notes capture
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/emacs --fg-daemon=notes --eval "(setq x-resource-name \"emacs-notes\")"
+SuccessExitStatus=15
+Restart=on-failure

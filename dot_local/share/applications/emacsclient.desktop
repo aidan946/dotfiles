@@ -1,0 +1,5 @@
+# Hide the distribution's "Emacs (Client)" entry; its "New Instance" action starts a standalone Emacs.
+[Desktop Entry]
+Type=Application
+Name=Emacs (Client)
+Hidden=true

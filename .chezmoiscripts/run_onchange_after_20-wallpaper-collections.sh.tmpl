@@ -1,0 +1,19 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# Rebuild the time-of-day wallpaper collections from .chezmoidata/wallpapers.yaml.
+# Each entry links an image in the library, so images never move or duplicate.
+set -eu
+library={{ .wallpaperDirectory | squote }}
+collections={{ .wallpaperCollections | squote }}
+link() { # collection file
+  mkdir -p "$collections/$1"
+  ln -sfn "$library/$2" "$collections/$1/$2"
+}
+# Remove links that are no longer listed; leave anything else alone.
+find "$collections" -mindepth 2 -maxdepth 2 -type l -delete 2>/dev/null || true
+{{- range $name, $files := .wallpapers }}
+{{- range $files }}
+link {{ $name }} {{ . | squote }}
+{{- end }}
+{{- end }}
+{{ end -}}

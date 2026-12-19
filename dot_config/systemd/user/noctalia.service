@@ -1,0 +1,12 @@
+# Started by umbriel's autostart after it publishes the session environment.
+[Unit]
+Description=Noctalia - A lightweight Wayland shell and bar
+Documentation=https://docs.noctalia.dev/v5/
+PartOf=graphical-session.target umbriel-session.target
+After=graphical-session.target dms-mango.service
+Conflicts=dms-mango.service
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/noctalia
+Restart=on-failure

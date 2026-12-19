@@ -1,0 +1,124 @@
+# Installed on every apply when missing: paru on Arch, Homebrew on macOS.
+packages:
+  arch:
+    # shells and terminal tools
+    - bash-completion
+    - fish
+    - nushell
+    - zsh
+    - zsh-autosuggestions
+    - zsh-syntax-highlighting
+    - eza
+    - fzf
+    - mise
+    - tmux
+    - zellij
+    - zoxide
+    - herdr-bin
+    # terminals
+    - ghostty
+    - kitty
+    # version control
+    - git
+    - jujutsu
+    - jjui-bin
+    - lazygit
+    # editors and dev tools
+    - neovim
+    - emacs-wayland
+    - zed-preview-bin
+    - chezmoi
+    - fastfetch
+    - ast-grep
+    - fd
+    - opam
+    - pixi
+    - ripgrep
+    - tidy
+    - tree-sitter-cli
+    - uv
+    - vim
+    - lazysql-bin
+    - superfile
+    - sqlite
+    - codecrafters-bin
+    - exercism-bin
+    # desktops: pick one at the greetd login screen
+    - greetd
+    - noctalia-greeter
+    - umbriel
+    - xdg-desktop-portal-umbriel
+    - noctalia
+    - mangowm
+    - dux-shell
+    - matugen
+    - niri
+    - quickshell
+    - inir-deps
+    - cliphist
+    # desktop apps and theming
+    - spotify
+    - spicetify-bin
+    - darkly-bin
+    - dconf
+    - adw-gtk-theme
+    - gimp
+    - jq
+    - phinger-cursors
+    - swaylock
+    - wl-clipboard
+    # fonts
+    - inter-font
+    - maplemono-ttf
+    - otf-commit-mono
+    - otf-monaspace
+    - ttf-firacode-nerd
+    - ttf-nerd-fonts-symbols
+    - ttf-symbola
+  darwin:
+    brews:
+      - bash-completion@2
+      - fish
+      - nushell
+      - zsh-autosuggestions
+      - zsh-syntax-highlighting
+      - eza
+      - fzf
+      - mise
+      - tmux
+      - zellij
+      - zoxide
+      - git
+      - jj
+      - jjui
+      - lazygit
+      - neovim
+      - vim
+      - fastfetch
+      - ast-grep
+      - fd
+      - llvm
+      - opam
+      - pixi
+      - rebar3
+      - ripgrep
+      - tidy-html5
+      - tree-sitter-cli
+      - uv
+      - lazysql
+      - superfile
+      - sqlite
+      - exercism
+      - codecrafters-io/tap/codecrafters
+    casks:
+      - nikitabobko/tap/aerospace
+      - ghostty
+      - kitty
+      - zed
+      - emacs-app
+      - font-inter
+      - font-maple-mono
+      - font-commit-mono
+      - font-monaspace
+      - font-fira-code-nerd-font
+      - font-symbols-only-nerd-font

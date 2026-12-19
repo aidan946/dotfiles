@@ -1,0 +1,10 @@
+#!/bin/bash
+# Link the current wallpaper into the Favourites folder.
+set -eu
+file=$(noctalia msg wallpaper-get {{ (index .machines .machine).primary }})
+[ -f "$file" ] || exit 1
+dir={{ joinPath .wallpaperDirectory "Favourites" | squote }}
+mkdir -p "$dir"
+target="$dir/$(basename "$file")"
+if [ ! -e "$target" ]; then ln -s "$(realpath "$file")" "$target"; fi
+noctalia msg notification-show "Wallpaper saved" "$target"

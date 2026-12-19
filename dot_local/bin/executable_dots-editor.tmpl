@@ -1,0 +1,12 @@
+#!/bin/sh
+# $EDITOR points here, so `dots editor` takes effect in shells that are already open.
+# Generated from `editor` in .chezmoidata/settings.toml.
+{{- if eq .editor "emacs" }}
+exec emacsclient --tty --alternate-editor= "$@"
+{{- else if eq .editor "zed" }}
+exec {{ if lookPath "zeditor" }}zeditor{{ else }}zed{{ end }} --wait "$@"
+{{- else if eq .editor "vim" }}
+exec vim "$@"
+{{- else }}
+exec nvim "$@"
+{{- end }}

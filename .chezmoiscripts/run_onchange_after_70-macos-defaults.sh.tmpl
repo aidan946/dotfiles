@@ -1,0 +1,11 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# System preferences formerly set by nix-darwin.
+set -eu
+defaults write com.apple.dock autohide -bool true
+defaults write com.apple.finder FXPreferredViewStyle -string clmv
+defaults write -g AppleInterfaceStyle -string Dark
+defaults write -g KeyRepeat -int 2
+defaults write -g InitialKeyRepeat -int 15
+killall Dock Finder 2>/dev/null || true
+{{ end -}}

@@ -1,0 +1,13 @@
+{{- /* Machine profile, from the hostname. Rerun `chezmoi init` after changing this file. */ -}}
+{{- $machine := "mac" -}}
+{{- if eq .chezmoi.os "linux" -}}
+{{-   $machine = ternary "laptop" "desktop" (eq .chezmoi.hostname "aidan-linux-laptop") -}}
+{{- end -}}
+sourceDir = "~/dotfiles"
+
+[data]
+machine = {{ $machine | quote }}
+laptop = {{ eq $machine "laptop" }}
+# Local wallpaper library, and the time-of-day collections linked from it.
+wallpaperDirectory = {{ joinPath .chezmoi.homeDir "Pictures/Wallpapers" | quote }}
+wallpaperCollections = {{ joinPath .chezmoi.homeDir ".local/share/umbriel/wallpapers" | quote }}

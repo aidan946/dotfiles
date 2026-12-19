@@ -1,0 +1,65 @@
+typeset -U path cdpath fpath manpath
+
+autoload -U compinit && compinit
+
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE="$ZDOTDIR/.zsh_history"
+
+setopt CORRECT HIST_FCNTL_LOCK HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+setopt NO_APPEND_HISTORY NO_EXTENDED_HISTORY NO_HIST_EXPIRE_DUPS_FIRST
+setopt NO_HIST_FIND_NO_DUPS NO_HIST_IGNORE_ALL_DUPS NO_HIST_SAVE_NO_DUPS
+{{ template "aliases" (dict "fmt" "sh") }}
+
+# Arch, then Homebrew.
+__dotfiles_source_plugin() {
+  local f
+  for f in /usr/share/zsh/plugins/$1/$1.zsh /opt/homebrew/share/$1/$1.zsh; do
+    if [[ -r $f ]]; then source "$f"; return; fi
+  done
+}
+
+__dotfiles_source_plugin zsh-autosuggestions
+ZSH_AUTOSUGGEST_STRATEGY=(history)
+
+if [[ -n $KITTY_INSTALLATION_DIR ]]; then
+  export KITTY_SHELL_INTEGRATION="no-rc"
+  autoload -Uz -- "$KITTY_INSTALLATION_DIR"/shell-integration/zsh/kitty-integration
+  kitty-integration
+  unfunction kitty-integration
+fi
+
+if [[ -r "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration ]]; then
+  source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
+fi
+
+eval "$(mise activate zsh)"
+eval "$(zoxide init zsh --cmd cd)"
+
+if [[ -f "$HOME/.opam/config" ]]; then
+  eval "$(opam env --shell zsh)"
+fi
+
+unsetopt PROMPT_SUBST
+autoload -Uz add-zsh-hook
+
+__dotfiles_prompt_precmd() {
+  local branch
+
+  PROMPT=$'\n'
+  if [[ -n $SSH_CONNECTION || -n $SSH_TTY ]] || (( EUID == 0 )); then
+    PROMPT+='%n@%m '
+  fi
+  PROMPT+='%F{blue}%~%f'
+  if branch=$(command git symbolic-ref --quiet --short HEAD 2>/dev/null); then
+    PROMPT+=" %F{8}${branch//\%/%%}%f"
+  fi
+  PROMPT+=$'\n%(?.%F{magenta}.%F{red})❯%f '
+}
+
+add-zsh-hook precmd __dotfiles_prompt_precmd
+
+# Must be sourced last.
+__dotfiles_source_plugin zsh-syntax-highlighting
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern cursor)
+unfunction __dotfiles_source_plugin

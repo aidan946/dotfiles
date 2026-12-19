@@ -1,0 +1,20 @@
+{{- /* Shell aliases. Call with (dict "fmt" "sh|fish|nu"). Nushell keeps its own ls. */ -}}
+{{- $emacs := "emacsclient --alternate-editor=" -}}
+{{- $aliases := list
+  (list "claude" "claude --settings ~/.config/dotfiles/claude-theme.json")
+  (list "codex" "codex -c tui.theme=dotfiles")
+  (list "emacs" (printf "%s --create-frame --no-wait" $emacs))
+  (list "et" (printf "%s --tty" $emacs))
+  (list "fastfetch" "fastfetch --color-keys blue --color-title magenta --color-separator cyan")
+  (list "ls" "eza")
+-}}
+{{- range $aliases }}
+{{-   $name := index . 0 }}{{ $cmd := index . 1 }}
+{{-   if eq $.fmt "sh" }}
+alias -- {{ $name }}={{ $cmd | squote }}
+{{-   else if eq $.fmt "fish" }}
+alias {{ $name }} {{ $cmd | squote }}
+{{-   else if and (eq $.fmt "nu") (ne $name "ls") }}
+alias {{ $name | quote }} = {{ $cmd }}
+{{-   end }}
+{{- end }}

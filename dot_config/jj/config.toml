@@ -1,0 +1,7 @@
+[ui]
+default-command = "log"
+diff-editor = "nvim"
+
+[user]
+email = "aidanstevens90@gmail.com"
+name = "Aidan"

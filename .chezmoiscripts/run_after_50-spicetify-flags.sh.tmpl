@@ -1,0 +1,9 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# Spicetify relaunches /opt/spotify/spotify directly, bypassing the wrapper that
+# reads spotify-flags.conf, and resets this line on `spicetify apply`.
+ini="${XDG_CONFIG_HOME:-$HOME/.config}/spicetify/config-xpui.ini"
+if [ -f "$ini" ]; then
+  sed -i 's|^spotify_launch_flags *=.*|spotify_launch_flags   = --ozone-platform=wayland|' "$ini"
+fi
+{{ end -}}

@@ -1,0 +1,6 @@
+#!/bin/bash
+# Pause or resume Noctalia's wallpaper rotation.
+case "$(noctalia msg config-get wallpaper.automation.enabled)" in
+  true) exec noctalia msg config-set wallpaper.automation.enabled false ;;
+  false) exec noctalia msg config-set wallpaper.automation.enabled true ;;
+esac

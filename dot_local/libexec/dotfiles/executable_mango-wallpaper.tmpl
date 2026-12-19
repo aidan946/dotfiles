@@ -1,0 +1,24 @@
+#!/bin/bash
+# Mango wallpaper rotation through DMS: toggle | prev | next | auto (timer).
+set -euo pipefail
+paused="$XDG_RUNTIME_DIR/mango-wallpaper-paused"
+case "$1" in
+  toggle)
+    if rm "$paused" 2>/dev/null; then state=resumed; else touch "$paused"; state=paused; fi
+    exec dms ipc call toast info "Wallpaper rotation $state" ;;
+  prev) exec dms ipc call wallpaper prev ;;
+  auto)
+    [ ! -e "$paused" ] || exit 0
+    [ "$(dms ipc call lock isLocked)" = false ] || exit 0
+    mmsg get all-clients |
+      jq -e 'all(.clients[]; (.is_visible and .is_fullscreen) | not)' >/dev/null || exit 0 ;;
+  next) ;;
+  *) exit 2 ;;
+esac
+file=$({{ .chezmoi.homeDir }}/.local/libexec/dotfiles/wallpaper-collection --pick "$(dms ipc call wallpaper get)")
+[ -n "$file" ] || exit 0
+result=$(dms ipc call wallpaper set "$file")
+if [[ "$result" == ERROR:* ]]; then
+  printf '%s\n' "$result" >&2
+  exit 1
+fi

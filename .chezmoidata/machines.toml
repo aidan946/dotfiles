@@ -1,0 +1,7 @@
+# Per-machine values, looked up with (index .machines .machine).
+[machines.laptop]
+primary = "eDP-1"
+uiFontSize = 11
+
+[machines.desktop]
+primary = "DP-3"

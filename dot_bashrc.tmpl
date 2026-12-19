@@ -1,0 +1,55 @@
+# Commands that should be applied only for interactive shells.
+[[ $- == *i* ]] || return
+
+HISTFILESIZE=100000
+HISTSIZE=10000
+
+shopt -s histappend
+shopt -s extglob
+shopt -s globstar
+shopt -s checkjobs
+shopt -s promptvars
+{{ template "aliases" (dict "fmt" "sh") }}
+
+if [[ ! -v BASH_COMPLETION_VERSINFO ]]; then
+  for f in /usr/share/bash-completion/bash_completion /opt/homebrew/etc/profile.d/bash_completion.sh; do
+    if [[ -r $f ]]; then . "$f"; break; fi
+  done
+fi
+
+if [[ -r "${GHOSTTY_RESOURCES_DIR}/shell-integration/bash/ghostty.bash" ]]; then
+  builtin source "${GHOSTTY_RESOURCES_DIR}/shell-integration/bash/ghostty.bash"
+fi
+
+if [[ -n $KITTY_INSTALLATION_DIR ]]; then
+  export KITTY_SHELL_INTEGRATION="no-rc"
+  source "$KITTY_INSTALLATION_DIR/shell-integration/bash/kitty.bash"
+fi
+
+eval "$(mise activate bash)"
+eval "$(zoxide init bash --cmd cd)"
+
+if [[ -f "$HOME/.opam/config" ]]; then
+  eval "$(opam env --shell bash)"
+fi
+
+__dotfiles_prompt() {
+  local last_status=$? colour=35
+
+  PS1='\n'
+  if [[ -n $SSH_CONNECTION || -n $SSH_TTY ]] || (( EUID == 0 )); then
+    PS1+='\u@\h '
+  fi
+  PS1+='\[\e[34m\]\w\[\e[0m\]'
+
+  if __dotfiles_prompt_branch=$(command git symbolic-ref --quiet --short HEAD 2>/dev/null); then
+    PS1+=' \[\e[90m\]${__dotfiles_prompt_branch}\[\e[0m\]'
+  fi
+
+  (( last_status )) && colour=31
+  PS1+="\n\[\e[${colour}m\]❯\[\e[0m\] "
+  return "$last_status"
+}
+
+# Scalar assignment updates only the first entry when PROMPT_COMMAND is an array.
+PROMPT_COMMAND="__dotfiles_prompt${PROMPT_COMMAND:+;$PROMPT_COMMAND}"

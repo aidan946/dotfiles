@@ -1,0 +1,21 @@
+{{- if eq .chezmoi.os "linux" -}}
+{{- $font := dig "uiFontSize" 0 (index .machines .machine) -}}
+#!/bin/bash
+# GNOME/GTK interface settings, and the UI font for KDE and GTK. KDE and GTK
+# also write these files, so set single keys and keep their other settings.
+set -eu
+dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'"
+dconf write /org/gnome/desktop/interface/cursor-theme "'phinger-cursors-light'"
+dconf write /org/gnome/desktop/interface/cursor-size 24
+{{- if $font }}
+dconf write /org/gnome/desktop/interface/font-name "'Inter {{ $font }}'"
+if [ -x /usr/bin/kwriteconfig6 ]; then
+  for key in font menuFont toolBarFont; do
+    kwriteconfig6 --file kdeglobals --group General --key "$key" "Inter,{{ $font }},-1,5,50,0,0,0,0,0"
+  done
+  for version in 3 4; do
+    kwriteconfig6 --file "${XDG_CONFIG_HOME:-$HOME/.config}/gtk-$version.0/settings.ini" --group Settings --key gtk-font-name "Inter {{ $font }}"
+  done
+fi
+{{- end }}
+{{ end -}}

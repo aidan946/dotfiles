@@ -1,0 +1,5 @@
+# Started by mango's exec_once after it imports WAYLAND_DISPLAY into systemd.
+[Unit]
+Description=Mango session
+BindsTo=graphical-session.target
+After=graphical-session.target

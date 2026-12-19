@@ -1,0 +1,9 @@
+layout {
+	pane borderless=true size=1 {
+		plugin location="compact-bar"
+	}
+	pane
+	pane borderless=true size=1 {
+		plugin location="status-bar"
+	}
+}

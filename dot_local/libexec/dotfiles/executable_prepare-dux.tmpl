@@ -1,0 +1,36 @@
+#!/bin/bash
+# Merge the managed Dux settings into the files DMS owns, before each start.
+# Sources: ~/.config/dotfiles/dux/{settings,bar}.json
+set -eu
+umask 077
+src={{ .chezmoi.homeDir }}/.config/dotfiles/dux
+update() {
+  file=$1
+  shift
+  mkdir -p "$(dirname "$file")"
+  tmp=$(mktemp "$file.XXXXXX")
+  trap 'rm -f "$tmp"' EXIT
+  if [ -s "$file" ]; then
+    jq -e "$@" "$file" > "$tmp"
+  else
+    echo '{}' | jq -e "$@" > "$tmp"
+  fi
+  mv "$tmp" "$file"
+  trap - EXIT
+}
+update "${XDG_CONFIG_HOME:-$HOME/.config}/dms/settings.json" \
+  --slurpfile settings "$src/settings.json" \
+  --slurpfile bar "$src/bar.json" '
+    . + $settings[0] |
+    .barConfigs |= (
+      if length == 0 then [{id:"default", name:"Main Bar", screenPreferences:["all"]}] else . end |
+      (map(.id) | index("default") // 0) as $i |
+      .[$i] += $bar[0]
+    )'
+update "${XDG_STATE_HOME:-$HOME/.local/state}/dms/session.json" \
+  --argjson trayIds '["Claude_status_icon_1","chrome_status_icon_1","proton.vpn.app.gtk"]' '
+  .wallpaperCyclingEnabled = false |
+  .hiddenTrayIds = ((.hiddenTrayIds // []) + $trayIds | unique) |
+  .monitorCyclingSettings |= ((. // {}) | map_values(.enabled = false)) |
+  .wallpaperTransition = "fade" |
+  .wallpaperTransitionDuration = 600'
