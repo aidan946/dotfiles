@@ -137,8 +137,8 @@ let
     }
     // lib.optionalAttrs machine.laptop {
       cursor = {
-        theme = "Bibata-Modern-Ice";
-        size = 20;
+        theme = config.home.pointerCursor.name;
+        size = config.home.pointerCursor.size;
       };
       touchpad = {
         tap = true;
@@ -490,6 +490,14 @@ in
 
   xdg.configFile."spotify-flags.conf".text = ''
     --ozone-platform=wayland
+  '';
+
+  # Spicetify relaunches /opt/spotify/spotify directly, bypassing the wrapper that reads spotify-flags.conf.
+  home.activation.spicetifyWaylandFlags = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    ini="${config.xdg.configHome}/spicetify/config-xpui.ini"
+    if [ -f "$ini" ]; then
+      run ${pkgs.gnused}/bin/sed -i 's|^spotify_launch_flags *=.*|spotify_launch_flags   = --ozone-platform=wayland|' "$ini"
+    fi
   '';
 
   xdg.configFile."umbriel/config.toml".source = toml.generate "umbriel-config.toml" settings;

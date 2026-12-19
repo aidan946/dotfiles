@@ -25,7 +25,7 @@ let
     width: height: y: format:
     lockWidget "clock" width height y {
       inherit format;
-      font_family = "Geist";
+      font_family = "Inter";
       background = false;
       shadow = true;
     };

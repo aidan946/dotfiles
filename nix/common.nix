@@ -6,7 +6,7 @@
 }:
 let
   inherit (pkgs.stdenv.hostPlatform) isLinux;
-  fontName = "Geist";
+  fontName = "Inter";
   fontSize = config.my.uiFontSize;
   fontDescription = "${fontName} ${toString fontSize}";
   cursor = config.home.pointerCursor;
@@ -50,9 +50,9 @@ in
 
   home.pointerCursor = lib.mkIf isLinux {
     enable = true;
-    package = pkgs.bibata-cursors;
-    name = "Bibata-Modern-Ice";
-    size = 20;
+    package = pkgs.phinger-cursors;
+    name = "phinger-cursors-light";
+    size = 24;
   };
 
   dconf.settings."org/gnome/desktop/interface" = lib.mkIf isLinux {
@@ -89,8 +89,9 @@ in
 
   home.packages = with pkgs; [
     maple-mono.truetype
+    commit-mono
     monaspace.frozen
-    geist-font
+    inter
     nerd-fonts.fira-code
     nerd-fonts.symbols-only
     symbola

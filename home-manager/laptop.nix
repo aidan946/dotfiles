@@ -1,7 +1,6 @@
 {
   imports = [
     ../nix/noctalia-redesign.nix
-    ../nix/wallpaper-collections.nix
   ];
 
   my.uiFontSize = 11;

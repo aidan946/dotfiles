@@ -4,9 +4,7 @@
     package = null;
     systemd.enable = false;
     settings = {
-      font-family = "Monaspace Neon Frozen";
-      font-family-italic = "Monaspace Radon Frozen";
-      font-family-bold-italic = "Monaspace Radon Frozen";
+      font-family = "CommitMono";
       font-style = "Regular";
       font-size = 15;
 

@@ -7,6 +7,7 @@
   imports = [
     ../nix/common.nix
     ../nix/mango.nix
+    ../nix/wallpaper-collections.nix
     ../nix/noctalia.nix
     ../nix/umbriel.nix
   ];

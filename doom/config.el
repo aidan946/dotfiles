@@ -8,16 +8,18 @@
 
 ;;; Appearance
 
-(setq doom-font (font-spec :family "Monaspace Neon Frozen" :size 21 :weight 'regular)
+(setq doom-font (font-spec :family "CommitMono" :size 22 :weight 'medium)
       display-line-numbers-type 'relative)
 
 (setq catppuccin-flavor 'mocha
       doom-theme 'catppuccin)
 
-;; Keep the theme's comment colours and the buffer's text scale.
-(custom-set-faces!
-  '(font-lock-comment-face :family "Monaspace Radon Frozen" :slant italic)
-  '(font-lock-comment-delimiter-face :family "Monaspace Radon Frozen" :slant italic))
+(defconst my/pipe-symbol '("|>" . (?\s (Br . Bl) ?\s (Bc . Bc) ?▷)))
+
+(add-hook! 'prog-mode-hook
+  (defun my/prettify-pipe-h ()
+    (setq-local prettify-symbols-alist (list my/pipe-symbol))
+    (prettify-symbols-mode +1)))
 
 ;;; Editing
 
@@ -70,8 +72,25 @@
                 explicit-shell-file-name fish))
 
 ;;; Language servers
+;; 2. Configure Flymake to avoid aggressive checking & popups (Neovim style)
+(after! flymake
+  (setq flymake-no-changes-timeout 1.5
+        flymake-start-on-newline nil))
+
+;; 3. Pause Flymake while in Evil Insert mode (`update_in_insert = false`)
+(add-hook 'evil-insert-state-entry-hook
+          (lambda ()
+            (when (bound-and-true-p flymake-mode)
+              (setq-local flymake-no-changes-timeout nil))))
+
+(add-hook 'evil-insert-state-exit-hook
+          (lambda ()
+            (when (bound-and-true-p flymake-mode)
+              (kill-local-variable 'flymake-no-changes-timeout)
+              (flymake-start))))
 
 (after! eglot
+  (setq eglot-code-action-indications nil)
   (add-to-list 'eglot-ignored-server-capabilities :documentOnTypeFormattingProvider))
 
 (add-hook! 'eglot-managed-mode-hook
@@ -96,8 +115,6 @@
 
 (after! dape
   (setq dape-inlay-hints nil))
-
-
 
 ;;; Languages
 
@@ -125,7 +142,7 @@
   :after typst-ts-mode
   :config
   ;; Optional: use "default" for system browser or "xwidget" for inside Emacs
-  (setq typst-preview-browser "xwidget"))
+  (setq typst-preview-browser "default"))
 
 
 ;;; Agent tasks

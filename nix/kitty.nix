@@ -5,12 +5,13 @@
 
   programs.kitty = {
     enable = true;
+    package = null;
     settings = {
-      font_family = "Monaspace Argon Frozen";
+      font_family = "CommitMono";
       bold_font = "auto";
-      italic_font = "MonaspaceRadonFrozen-Italic";
-      bold_italic_font = "MonaspaceRadonFrozen-BoldItalic";
-      font_size = 15.0;
+      italic_font = "auto";
+      bold_italic_font = "auto";
+      font_size = 16.0;
 
       touch_scroll_multiplier = 3.0;
       sync_to_monitor = false;
@@ -27,6 +28,8 @@
       tab_bar_margin_height = "8 0";
       tab_bar_style = "custom";
       tab_bar_min_tabs = 2;
+      # Radon's italics overhang their cell and get clipped.
+      active_tab_font_style = "bold";
       tab_separator = ''""'';
       tab_title_template = "{title if len(title) <= 24 else title[:23] + chr(8230)}";
 
