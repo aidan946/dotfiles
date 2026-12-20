@@ -1,0 +1,14 @@
+# Bitwarden desktop for every graphical session (mango, niri, umbriel); it also
+# serves the SSH agent at ~/.bitwarden-ssh-agent.sock.
+[Unit]
+Description=Bitwarden password manager
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/bitwarden-desktop
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

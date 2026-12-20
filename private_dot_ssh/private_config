@@ -1,0 +1,4 @@
+# Keys are served by the Bitwarden desktop SSH agent. With the agent locked or
+# not running, ssh falls back to any key files in ~/.ssh.
+Host *
+  IdentityAgent ~/.bitwarden-ssh-agent.sock
