@@ -509,15 +509,6 @@ app_id = "^([Dd]iscord|vesktop)$"
 title = "Popout"
 
 [[window_rule]]
-default_workspace = 1
-{{- if not .laptop }}
-default_output = "DP-3"
-{{- end }}
-
-[window_rule.match]
-app_id = "^zen$"
-
-[[window_rule]]
 default_scratchpad = "notes"
 
 [window_rule.default_floating_size]
