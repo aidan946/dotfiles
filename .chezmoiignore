@@ -19,7 +19,6 @@ zed
 .local/share/applications
 .local/share/icons
 .local/state/dms
-.ssh/config
 {{ end }}
 
 {{ if ne .chezmoi.os "darwin" }}

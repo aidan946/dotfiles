@@ -33,9 +33,6 @@ stylua = "latest"
 "go:github.com/cweill/gotests/gotests" = "latest"
 "go:github.com/x-motemen/gore/cmd/gore" = "latest"
 
-# cli tools
-"npm:@bitwarden/cli" = "latest"
-
 # learning platforms
 "go:github.com/bootdotdev/bootdev" = "latest"
 

@@ -8,7 +8,7 @@
   (list "QT_STYLE_OVERRIDE" "Darkly")
 -}}
 {{- if eq .ctx.chezmoi.os "linux" -}}
-{{-   $vars = concat $vars (list (list "SSH_AUTH_SOCK" (printf "%s/.bitwarden-ssh-agent.sock" $home)) (list "XCURSOR_THEME" "phinger-cursors-light")) -}}
+{{-   $vars = concat $vars (list (list "XCURSOR_THEME" "phinger-cursors-light")) -}}
 {{- end -}}
 {{- $path := list "$HOME/.local/bin" "$HOME/.config/emacs/bin" "$HOME/.local/share/mise/shims" -}}
 {{- if eq .ctx.chezmoi.os "darwin" -}}

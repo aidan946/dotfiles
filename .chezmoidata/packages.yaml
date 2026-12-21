@@ -62,7 +62,6 @@ packages:
     - darkly-bin
     - dconf
     - adw-gtk-theme
-    - bitwarden
     - gimp
     - jq
     - phinger-cursors
