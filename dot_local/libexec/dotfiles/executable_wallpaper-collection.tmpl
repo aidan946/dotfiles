@@ -1,9 +1,10 @@
 #!/bin/bash
-# Prints the collection for the current hour, or the whole library when none
-# of its images are here. With --pick, prints a random image from it instead,
-# skipping the image given as the next argument.
-set -eu
+# Run by wallpaper-collection.timer: point whichever shell is running at the
+# collection for the current hour. Collections are subfolders of the library;
+# when the hour's folder has no images, the library itself is used.
+set -euo pipefail
 shopt -s nullglob nocaseglob
+library={{ .wallpaperDirectory | squote }}
 images() {
   for f in "$1"/*.{jpg,jpeg,png,webp}; do
     if [ -r "$f" ]; then realpath -- "$f"; fi
@@ -17,10 +18,30 @@ case "$(date +%H)" in
   20|21) name=abstract ;;
   *) name=midnight ;;
 esac
-dir={{ .wallpaperCollections | squote }}/$name
-[ -n "$(images "$dir")" ] || dir={{ .wallpaperDirectory | squote }}
-if [ "${1:-}" = --pick ]; then
-  images "$dir" | grep -vxF -- "${2:-}" | shuf -n 1
-else
-  printf '%s\n' "$dir"
+dir=$library/$name
+[ -n "$(images "$dir")" ] || dir=$library
+
+if systemctl --user is-active --quiet noctalia.service; then
+  # Noctalia rotates through wallpaper.directory itself.
+  current=$(noctalia msg config-get wallpaper.directory)
+  value=$(jq -n --arg path "$dir" '$path')
+  # config-get can print a basic or literal TOML string.
+  if [[ "$current" != "$value" && "$current" != "'$dir'" ]]; then
+    noctalia msg config-set wallpaper.directory "$value"
+  fi
+  if [ ! -r "$(noctalia msg wallpaper-get)" ]; then
+    noctalia msg wallpaper-set {{ joinPath .chezmoi.workingTree "wallpaper/space.png" | squote }}
+  fi
+elif systemctl --user is-active --quiet dms-mango.service; then
+  # Dux rotates within the folder of the current wallpaper, so move it into
+  # the new folder by setting one of its images.
+  current=$(dms ipc call wallpaper get)
+  [ "$(dirname -- "$current")" != "$dir" ] || exit 0
+  file=$(images "$dir" | grep -vxF -- "$current" | shuf -n 1 || true)
+  [ -n "$file" ] || exit 0
+  result=$(dms ipc call wallpaper set "$file")
+  if [[ "$result" == ERROR:* ]]; then
+    printf '%s\n' "$result" >&2
+    exit 1
+  fi
 fi

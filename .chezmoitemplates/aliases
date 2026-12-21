@@ -1,5 +1,5 @@
 {{- /* Shell aliases. Call with (dict "fmt" "sh|fish|nu"). Nushell keeps its own ls. */ -}}
-{{- $emacs := "emacsclient --alternate-editor=" -}}
+{{- $emacs := "emacsclient" -}}
 {{- $aliases := list
   (list "claude" "claude --settings ~/.config/dotfiles/claude-theme.json")
   (list "codex" "codex -c tui.theme=dotfiles")

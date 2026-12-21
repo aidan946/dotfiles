@@ -1,9 +1,0 @@
-{{- $c := index .themes .theme -}}
-#!/bin/bash
-# Zed edits its settings.json in place (it is symlinked into this repository),
-# so set just the theme line. Zed reloads it as soon as it changes.
-# theme: {{ $c.zed_theme }}
-set -eu
-file={{ joinPath .chezmoi.workingTree "zed/settings.json" | squote }}
-sed -i.bak -E 's/^(  "theme": )"[^"]*"/\1{{ $c.zed_theme | quote | replace "/" "\\/" | replace "&" "\\&" }}/' "$file"
-rm -f "$file.bak"

@@ -1,48 +1,34 @@
 {{- $bin := joinPath .chezmoi.homeDir ".local/libexec/dotfiles" -}}
-# Noctalia shell. The laptop gets the capsule bar and lock screen redesign.
+# Noctalia shell. Machine differences: bar scale, battery and the eDP-1 lock screen layout.
 config_version = 20
 
 [audio]
 enable_sounds = false
 
 [bar.default]
-{{- if .laptop }}
 background_opacity = 0.0
 capsule_thickness = 1.0
 center = ["group:time"]
-{{- else }}
-background_opacity = 0.7
-center = ["date", "clock"]
-{{- end }}
 concave_edge_corners = false
-{{- if .laptop }}
 end = ["group:status"]
-{{- else }}
-end = ["tray", "notifications", "network", "bluetooth", "control-center", "session"]
-{{- end }}
 margin_edge = 8
 margin_ends = 8
-{{- if .laptop }}
 padding = 0
-{{- end }}
 panel_overlap = 2
-{{- if .laptop }}
 radius = 10
+{{- if .laptop }}
 scale = 1.0
 {{- else }}
-radius = 8
 scale = 1.25
 {{- end }}
 shadow = false
-{{- if .laptop }}
 start = ["group:activity"]
+{{- if .laptop }}
 thickness = 32
 {{- else }}
-start = ["workspaces", "media"]
 thickness = 34
 {{- end }}
 widget_spacing = 8
-{{- if .laptop }}
 
 [[bar.default.capsule_group]]
 fill = "surface"
@@ -63,14 +49,17 @@ widget_spacing = 8
 [[bar.default.capsule_group]]
 fill = "surface"
 id = "status"
+{{- if .laptop }}
 members = ["tray", "notifications", "network", "battery", "control-center"]
+{{- else }}
+members = ["tray", "notifications", "network", "bluetooth", "control-center"]
+{{- end }}
 opacity = 0.92
 padding = 12.0
 widget_spacing = 8
 
 [bar.default.dead_zone]
 click_through = true
-{{- end }}
 
 [brightness]
 enable_ddcutil = true
@@ -89,13 +78,11 @@ shadow = false
 
 [location]
 address = "Melbourne, Australia"
-{{- if .laptop }}
 
 [lockscreen]
 tint_intensity = 0.42
 transition = ["fade"]
 transition_duration = 350.0
-{{- end }}
 
 [lockscreen_widgets]
 {{- if .laptop }}
@@ -185,10 +172,8 @@ speed = 2.0
 auto_sync = true
 
 [shell.panel]
-{{- if .laptop }}
 control_center_placement = "floating"
 open_near_click_control_center = true
-{{- end }}
 shadow = false
 
 [system.monitor]
@@ -215,7 +200,7 @@ transition_duration = 750.0
 enabled = true
 interval_seconds = 1800
 order = "random"
-pause_on_fullscreen = true
+pause_on_fullscreen = false
 
 [wallpaper.default]
 path = "{{ .chezmoi.workingTree }}/wallpaper/space.png"
@@ -224,42 +209,36 @@ path = "{{ .chezmoi.workingTree }}/wallpaper/space.png"
 [widget.battery]
 display_mode = "graphic"
 font_scale = 0.75
+{{- end }}
 
 [widget.cat]
 type = "noctalia/bongocat:cat"
-{{- end }}
 
 [widget.clock]
 format = "{:%-I:%M %p}"
-{{- if .laptop }}
 
 [widget.media]
-peek = true
-{{- end }}
+hide_when_idle = true
+hide_when_no_media = true
+peek = false
+rotate_album_art = true
+title_scroll = "on_hover"
 
 [widget.network]
 show_label = false
 
 [widget.tray]
-{{- if .laptop }}
 detached_panel = true
-{{- end }}
 drawer = true
-{{- if .laptop }}
 drawer_background_opacity = 0.92
-{{- end }}
 
 [widget.weather]
 show_condition = false
 
 [widget.workspaces]
-{{- if .laptop }}
 active_pill_size = 2.5
-{{- end }}
 hide_when_empty = true
-{{- if .laptop }}
 inactive_pill_size = 1.0
 pill_scale = 0.6
 show_labels = false
 style = "regular"
-{{- end }}

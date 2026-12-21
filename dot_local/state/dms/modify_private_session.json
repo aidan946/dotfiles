@@ -1,0 +1,29 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Dux keeps its running state here (current wallpaper and so on). Only the keys
+       below are managed; everything else Dux has saved is kept. */ -}}
+{{- $session := dict
+  "wallpaperCyclingEnabled" true
+  "wallpaperCyclingMode" "interval"
+  "wallpaperCyclingInterval" 1800
+  "wallpaperCyclingRandom" true
+  "wallpaperCyclingRecursive" false
+  "wallpaperCyclingFolderPath" ""
+  "wallpaperTransition" "fade"
+  "wallpaperTransitionDuration" 600
+  "nightModeEnabled" true
+  "nightModeAutoEnabled" true
+  "nightModeAutoMode" "location"
+  "nightModeUseIPLocation" false
+  "latitude" -37.81
+  "longitude" 144.96
+-}}
+{{- $hiddenTrayIds := list "Claude_status_icon_1" "chrome_status_icon_1" "proton.vpn.app.gtk" -}}
+{{- $cur := dict -}}
+{{- if .chezmoi.stdin }}{{ $cur = fromJson .chezmoi.stdin }}{{ end -}}
+{{- range $k, $v := $session }}{{ $_ := set $cur $k $v }}{{ end -}}
+{{- $_ := set $cur "hiddenTrayIds" (concat (get $cur "hiddenTrayIds" | default list) $hiddenTrayIds | uniq | sortAlpha) -}}
+{{- /* Rotation is global: switch off any per-monitor cycling Dux has saved. */ -}}
+{{- $monitors := get $cur "monitorCyclingSettings" | default dict -}}
+{{- range $name, $m := $monitors }}{{ $_ := set $m "enabled" false }}{{ end -}}
+{{- $_ := set $cur "monitorCyclingSettings" $monitors -}}
+{{ toPrettyJson $cur }}

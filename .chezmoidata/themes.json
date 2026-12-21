@@ -39,11 +39,9 @@
       "selection_bg": "#f5e0dc",
       "selection_fg": "#1e1e2e",
       "subtext0": "#a6adc8",
-      "superfile": "catppuccin-mocha",
       "surface": "#313244",
       "url": "#f5e0dc",
-      "yellow": "#f9e2af",
-      "zed_theme": "Catppuccin Mocha"
+      "yellow": "#f9e2af"
     },
     "gruvbox-dark": {
       "active_border": "#83a598",
@@ -84,11 +82,9 @@
       "selection_bg": "#504945",
       "selection_fg": "#ebdbb2",
       "subtext0": "#ebdbb2",
-      "superfile": "gruvbox",
       "surface": "#3c3836",
       "url": "#8ec07c",
-      "yellow": "#fabd2f",
-      "zed_theme": "Gruvbox Dark"
+      "yellow": "#fabd2f"
     },
     "rose-pine": {
       "active_border": "#31748f",
@@ -129,11 +125,9 @@
       "selection_bg": "#403d52",
       "selection_fg": "#e0def4",
       "subtext0": "#e0def4",
-      "superfile": "rose-pine",
       "surface": "#1f1d2e",
       "url": "#9ccfd8",
-      "yellow": "#f6c177",
-      "zed_theme": "Rosé Pine"
+      "yellow": "#f6c177"
     },
     "tokyonight-night": {
       "active_border": "#7aa2f7",
@@ -174,11 +168,9 @@
       "selection_bg": "#33467c",
       "selection_fg": "#c0caf5",
       "subtext0": "#c0caf5",
-      "superfile": "tokyonight",
       "surface": "#24283b",
       "url": "#7dcfff",
-      "yellow": "#e0af68",
-      "zed_theme": "Tokyo Night"
+      "yellow": "#e0af68"
     }
   }
 }

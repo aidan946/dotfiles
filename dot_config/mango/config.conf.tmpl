@@ -36,9 +36,7 @@ blur_params_saturation=1.2
 border_px=2
 border_radius=10
 cursor_size=24
-{{- if .laptop }}
 cursor_theme=phinger-cursors-light
-{{- end }}
 deck_tab_mode=1
 default_master_count=1
 default_master_factor=0.62
@@ -188,11 +186,10 @@ layer_rule=no_animation:1,no_blur:1,layer_name:^(quickshell|dms:.*)$
 bind=SUPER,a,spawn,dms ipc call dash toggle overview
 bind=SUPER,c,spawn,dms ipc call clipboard toggle
 bind=SUPER+ALT,w,spawn,dms ipc call dash toggle wallpaper
-bind=SUPER+CTRL,w,spawn,{{ $bin }}/mango-wallpaper toggle
-bind=SUPER+SHIFT,w,spawn,{{ $bin }}/mango-wallpaper next
-bind=SUPER+CTRL+SHIFT,w,spawn,{{ $bin }}/mango-wallpaper prev
-bind=SUPER,bracketright,spawn,{{ $bin }}/mango-wallpaper next
-bind=SUPER,bracketleft,spawn,{{ $bin }}/mango-wallpaper prev
+bind=SUPER+SHIFT,w,spawn,dms ipc call wallpaper next
+bind=SUPER+CTRL+SHIFT,w,spawn,dms ipc call wallpaper prev
+bind=SUPER,bracketright,spawn,dms ipc call wallpaper next
+bind=SUPER,bracketleft,spawn,dms ipc call wallpaper prev
 bind=SUPER,t,spawn,kitty
 bind=NONE,Print,spawn,dms screenshot
 bind=SHIFT,Print,spawn,dms screenshot full
@@ -201,7 +198,7 @@ bind=SUPER+SHIFT,Escape,spawn,dms ipc call powermenu toggle
 bind=SUPER,b,spawn,zen-browser
 bind=SUPER,e,spawn,dfiles
 bind=SUPER,space,spawn,dms ipc call spotlight toggle
-bind=SUPER,x,spawn,emacsclient --alternate-editor= --create-frame --no-wait
+bind=SUPER,x,spawn,emacsclient --create-frame --no-wait
 bind=SUPER,q,killclient,
 bind=SUPER,Escape,spawn,dms ipc call lock lock
 bind=SUPER+CTRL,r,reload_config
@@ -299,15 +296,11 @@ bind=SUPER,Return,toggle_scratchpad
 bind=SUPER+CTRL,Return,restore_minimized
 bind=SUPER,i,minimized,
 bind=SUPER+SHIFT,i,restore_minimized
-{{- if .laptop }}
 bind=SUPER,BackSpace,toggle_named_scratchpad,kitty-dropdown,none,kitty --class kitty-dropdown -o background_opacity=0.90
-{{- else }}
-bind=SUPER,BackSpace,toggle_named_scratchpad,kitty-dropdown,none,kitty --class kitty-dropdown
-{{- end }}
 bind=SUPER,n,toggle_named_scratchpad,emacs-notes,none,{{ $bin }}/open-capture
 bind=SUPER,d,toggle_named_scratchpad,vesktop,none,vesktop
 bind=SUPER,m,toggle_named_scratchpad,spotify,none,spotify
-bind=SUPER+SHIFT,n,spawn,emacsclient --alternate-editor= -cn {{ .chezmoi.homeDir }}/obsidian/personal/Inbox.md
+bind=SUPER+SHIFT,n,spawn,emacsclient -cn {{ .chezmoi.homeDir }}/obsidian/personal/Inbox.md
 bind=SUPER+ALT,n,spawn,xdg-open obsidian://daily?vault=personal
 bind=SUPER+CTRL,n,spawn,obsidian
 bind=SUPER+ALT,x,incgaps,1

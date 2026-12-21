@@ -3,7 +3,6 @@
 {{- $vars := list
   (list "EDITOR" .ctx.editor)
   (list "VISUAL" .ctx.visual)
-  (list "FZF_DEFAULT_OPTS_FILE" (printf "%s/.config/fzf/fzfrc" $home))
   (list "OBSIDIAN_VAULT" (printf "%s/obsidian/personal" $home))
   (list "QT_QPA_PLATFORMTHEME" "kde")
   (list "QT_STYLE_OVERRIDE" "Darkly")

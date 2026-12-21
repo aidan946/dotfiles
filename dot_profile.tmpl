@@ -1,0 +1,5 @@
+# Session environment for POSIX login shells; ~/.zshenv sources this too.
+if [ -z "${__DOTFILES_ENV_SOURCED-}" ]; then
+export __DOTFILES_ENV_SOURCED=1
+{{ template "env" (dict "fmt" "sh" "ctx" .) }}
+fi

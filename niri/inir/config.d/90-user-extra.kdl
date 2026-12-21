@@ -37,5 +37,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 binds {
-    Mod+X hotkey-overlay-title="Emacs (client)" { spawn "emacsclient" "--alternate-editor=" "--create-frame" "--no-wait"; }
+    Mod+X hotkey-overlay-title="Emacs (client)" { spawn "emacsclient" "--create-frame" "--no-wait"; }
 }

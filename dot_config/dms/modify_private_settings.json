@@ -1,0 +1,210 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Dux owns this file and saves UI changes to it. Only the keys below are managed:
+       top-level settings are set as given, and the bar settings are merged into the
+       "default" bar. Everything else Dux has saved is kept. */ -}}
+{{- $settings := `
+{
+  "clockDateFormat": "ddd d MMM",
+  "clockFormat": "12h",
+  "currentThemeCategory": "dynamic",
+  "currentThemeName": "dynamic",
+  "dashCards": [
+    {
+      "col": 0,
+      "h": 1,
+      "id": "clock",
+      "row": 0,
+      "w": 2
+    },
+    {
+      "col": 2,
+      "h": 1,
+      "id": "weather",
+      "row": 0,
+      "w": 1
+    },
+    {
+      "col": 0,
+      "h": 3,
+      "id": "calendar",
+      "row": 1,
+      "w": 3
+    },
+    {
+      "col": 0,
+      "h": 1,
+      "id": "media",
+      "row": 4,
+      "w": 3
+    },
+    {
+      "col": 3,
+      "config": {
+        "metrics": [
+          {
+            "device": "cpu",
+            "on": true,
+            "vals": [
+              "usage"
+            ]
+          },
+          {
+            "device": "memory",
+            "on": true,
+            "vals": [
+              "used"
+            ]
+          }
+        ]
+      },
+      "h": 1,
+      "id": "sysmon",
+      "row": 0,
+      "w": 3
+    },
+    {
+      "col": 3,
+      "h": 4,
+      "id": "notifications",
+      "row": 1,
+      "w": 3
+    }
+  ],
+  "displayFontFamily": "Google Sans Flex",
+  "fontFamily": "Google Sans Flex",
+  "fontScale": 1.05,
+  "fontWeight": 500,
+  "frameEnabled": false,
+  "launcherStyle": "island",
+  "lockScreenBlurStrength": 70,
+  "lockScreenScrimOpacity": 35,
+  "mangoLayoutBorderSize": 2,
+  "mangoLayoutGapsOutOverride": 8,
+  "mangoLayoutGapsOverride": 6,
+  "mangoLayoutRadiusOverride": 10,
+  "matugenSurfaceTint": "low",
+  "matugenTemplateAlacritty": false,
+  "matugenTemplateFoot": false,
+  "matugenTemplateGhostty": false,
+  "matugenTemplateGtk": true,
+  "matugenTemplateKcolorscheme": true,
+  "matugenTemplateKitty": false,
+  "matugenTemplateMangowc": true,
+  "matugenTemplateVesktop": true,
+  "matugenTemplateWezterm": false,
+  "monoFontFamily": "CommitMono",
+  "motionDuration": 0,
+  "notificationPopupShadowEnabled": true,
+  "popupTransparency": 0.96,
+  "radiusMode": "scale",
+  "radiusStrength": 40,
+  "runDmsMatugenTemplates": true,
+  "systemTrayIconTintMode": "none",
+  "weatherEnabled": true,
+  "widgetBackgroundColor": "default"
+}
+` | fromJson -}}
+{{- $bar := `
+{
+  "attachToScreenEdge": false,
+  "autoHide": false,
+  "barInsetPadding": 10,
+  "centerWidgets": [],
+  "dot": false,
+  "enabled": true,
+  "followInterfaceStyle": false,
+  "fontScale": 1.05,
+  "iconScale": 1.0,
+  "island": true,
+  "islandActivitiesEnabled": true,
+  "islandCompactThickness": 38,
+  "islandDashDefaultTab": "overview",
+  "islandDashTabs": true,
+  "islandExpandedOpacity": 0.94,
+  "islandFloating": false,
+  "islandHomeClockDisplay": "both",
+  "islandHomeCompactTight": false,
+  "islandHomeLayout": [
+    {
+      "enabled": true,
+      "id": "media"
+    },
+    {
+      "enabled": true,
+      "id": "clock"
+    }
+  ],
+  "islandInteractionMode": "hybrid",
+  "islandMediaAutoSwitch": true,
+  "islandMediaClockVisible": true,
+  "islandMediaControls": true,
+  "islandNotch": true,
+  "islandNotificationExpand": true,
+  "islandNotificationPopups": true,
+  "islandOuterGap": 10,
+  "islandPalette": "dim",
+  "islandPillShape": true,
+  "islandPlacement": "edge",
+  "islandReserveThickness": 40,
+  "islandRouteDash": "island",
+  "islandRouteMedia": "island",
+  "islandSatelliteBackground": true,
+  "islandSatelliteGothCorners": true,
+  "islandSatellitePosition": "edges",
+  "islandSatellitesEnabled": true,
+  "islandSpringDamping": 52,
+  "islandSpringMass": 1,
+  "islandSpringStiffness": 640,
+  "islandSystemOsd": true,
+  "islandUseOverlayLayer": false,
+  "leftWidgets": [
+    {
+      "dwlShowAllTags": false,
+      "enabled": true,
+      "id": "workspaceSwitcher",
+      "showWorkspaceApps": false,
+      "showWorkspaceIndex": true,
+      "workspaceColorMode": "primary",
+      "workspaceIndicatorRoundness": 100,
+      "workspaceIndicatorStyle": "pills",
+      "workspaceOccupiedColorMode": "none",
+      "workspaceUnfocusedColorMode": "none"
+    }
+  ],
+  "maximizeDetection": false,
+  "noBackground": false,
+  "position": 0,
+  "rightWidgets": [
+    "systemTray",
+    {
+      "enabled": true,
+      "id": "controlCenterButton",
+      "showAudioIcon": true,
+      "showBatteryIcon": false,
+      "showNetworkIcon": true
+    }
+  ],
+  "spacing": 6,
+  "surfaceColor": "default",
+  "transparency": 0.92,
+  "widgetFollowInterfaceStyle": false,
+  "widgetStyle": "pills",
+  "widgetTransparency": 0.0
+}
+` | fromJson -}}
+{{- if .laptop -}}
+{{-   $right := $bar.rightWidgets -}}
+{{-   $battery := dict "enabled" true "id" "battery" "showBatteryPercent" true -}}
+{{-   $_ := set $bar "rightWidgets" (concat (list (first $right)) (list $battery) (rest $right)) -}}
+{{- end -}}
+{{- $cur := dict -}}
+{{- if .chezmoi.stdin }}{{ $cur = fromJson .chezmoi.stdin }}{{ end -}}
+{{- range $k, $v := $settings }}{{ $_ := set $cur $k $v }}{{ end -}}
+{{- $bars := get $cur "barConfigs" | default list -}}
+{{- if not $bars }}{{ $bars = list (dict "id" "default" "name" "Main Bar" "screenPreferences" (list "all")) }}{{ end -}}
+{{- $i := 0 -}}
+{{- range $n, $b := $bars }}{{ if eq (get $b "id") "default" }}{{ $i = $n }}{{ end }}{{ end -}}
+{{- $default := index $bars $i -}}
+{{- range $k, $v := $bar }}{{ $_ := set $default $k $v }}{{ end -}}
+{{- $_ := set $cur "barConfigs" $bars -}}
+{{ toPrettyJson $cur }}

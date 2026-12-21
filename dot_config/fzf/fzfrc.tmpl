@@ -1,3 +1,0 @@
-{{- $c := index .themes .theme -}}
-# Read through FZF_DEFAULT_OPTS_FILE, so theme changes reach shells that are already open after `chezmoi apply`.
---color=bg+:{{ $c.selection }},fg+:{{ $c.fg }},hl:{{ $c.blue }},hl+:{{ $c.blue }},pointer:{{ $c.magenta }},prompt:{{ $c.cyan }},info:{{ $c.muted }}

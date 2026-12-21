@@ -1,8 +1,0 @@
-" Read from ~/.config/vim because ~/.vim and ~/.vimrc do not exist.
-" A vimrc stops Vim loading its defaults, so keep them.
-unlet! skip_defaults_vim
-source $VIMRUNTIME/defaults.vim
-
-" Follow the terminal's palette.
-set background=dark
-set notermguicolors

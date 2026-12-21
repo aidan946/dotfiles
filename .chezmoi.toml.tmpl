@@ -5,9 +5,13 @@
 {{- end -}}
 sourceDir = "~/dotfiles"
 
+[merge]
+# `chezmoi merge`: three-way diff in nvim (home file, source file, target state).
+command = "nvim"
+args = ["-d", {{`"{{ .Destination }}", "{{ .Source }}", "{{ .Target }}"`}}]
+
 [data]
 machine = {{ $machine | quote }}
 laptop = {{ eq $machine "laptop" }}
-# Local wallpaper library, and the time-of-day collections linked from it.
+# Local wallpaper library; time-of-day collections are its subfolders (morning, daydream, ...).
 wallpaperDirectory = {{ joinPath .chezmoi.homeDir "Pictures/Wallpapers" | quote }}
-wallpaperCollections = {{ joinPath .chezmoi.homeDir ".local/share/umbriel/wallpapers" | quote }}
