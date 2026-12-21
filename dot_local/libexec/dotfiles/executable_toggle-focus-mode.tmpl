@@ -1,9 +1,41 @@
 #!/bin/bash
-# Focus mode: pause wallpaper rotation, silence notifications, tighten gaps, hide the bar.
+# Focus mode: pause wallpaper rotation, silence notifications, tighten gaps.
+# Umbriel also hides the bar; Dux refuses to hide an island bar over IPC.
 set -eu
-state="$XDG_RUNTIME_DIR/umbriel-focus"
+case "${XDG_CURRENT_DESKTOP:-}" in
+  mango*) session=mango ;;
+  *) session=umbriel ;;
+esac
+state="$XDG_RUNTIME_DIR/$session-focus"
 exec 9>"$state.lock"
 flock -n 9 || exit 0
+
+if [ "$session" = mango ]; then
+  paused_file="$XDG_RUNTIME_DIR/mango-wallpaper-paused"
+  restore() {
+    read -r paused dnd < "$state"
+    [ "$paused" = true ] || rm -f "$paused_file"
+    [ "$dnd" = true ] || dms ipc call notifications disableDoNotDisturb >/dev/null
+    # Reloading drops the setoption gaps and brings back the configured ones.
+    mmsg dispatch reload_config &&
+    rm -f "$state"
+  }
+  if [ -s "$state" ]; then
+    restore
+  else
+    paused=false
+    [ ! -e "$paused_file" ] || paused=true
+    dnd=$(dms ipc call notifications getDoNotDisturb)
+    echo "$paused $dnd" > "$state"
+    trap 'restore' ERR
+    touch "$paused_file"
+    dms ipc call notifications enableDoNotDisturbIndefinitely >/dev/null
+    for option in gap_inner_horizontal gap_inner_vertical; do mmsg dispatch "setoption,$option,4"; done
+    for option in gap_outer_horizontal gap_outer_vertical; do mmsg dispatch "setoption,$option,6"; done
+  fi
+  exit 0
+fi
+
 restore() {
   read -r rotation dnd gap bar < "$state"
   noctalia msg config-set wallpaper.automation.enabled "$rotation" &&
@@ -29,4 +61,3 @@ else
   umbriel config set layout.gap 4
   noctalia msg bar-hide default {{ (index .machines .machine).primary }}
 fi
-

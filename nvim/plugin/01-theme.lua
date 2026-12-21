@@ -1,5 +1,5 @@
 -- The theme comes from ~/.config/dotfiles/theme/nvim.lua, which chezmoi writes
--- from .chezmoidata/themes.json (switch with `dots theme`).
+-- from .chezmoidata/themes.json.
 local ok, theme = pcall(dofile, vim.fn.expand '~/.config/dotfiles/theme/nvim.lua')
 if not ok then
   theme = { src = 'https://github.com/catppuccin/nvim', colorscheme = 'catppuccin-mocha' }

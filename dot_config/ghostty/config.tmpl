@@ -7,7 +7,7 @@ window-padding-x = 8
 window-padding-y = 8
 
 shell-integration-features = ssh-env
-# The shell from .chezmoidata/settings.toml (`dots shell`).
+# The shell from .chezmoidata/settings.toml.
 command = direct:{{ lookPath .shell | default .shell }}
 
 keybind = global:cmd+grave_accent=toggle_quick_terminal

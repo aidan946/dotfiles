@@ -33,4 +33,10 @@ update "${XDG_STATE_HOME:-$HOME/.local/state}/dms/session.json" \
   .hiddenTrayIds = ((.hiddenTrayIds // []) + $trayIds | unique) |
   .monitorCyclingSettings |= ((. // {}) | map_values(.enabled = false)) |
   .wallpaperTransition = "fade" |
-  .wallpaperTransitionDuration = 600'
+  .wallpaperTransitionDuration = 600 |
+  .nightModeEnabled = true |
+  .nightModeAutoEnabled = true |
+  .nightModeAutoMode = "location" |
+  .nightModeUseIPLocation = false |
+  .latitude = -37.81 |
+  .longitude = 144.96'

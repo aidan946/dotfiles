@@ -1,6 +1,6 @@
 {{- $c := index .themes .theme -}}
 set  -g default-terminal "tmux-256color"
-# The shell from .chezmoidata/settings.toml (`dots shell`).
+# The shell from .chezmoidata/settings.toml.
 set  -g default-shell "{{ lookPath .shell | default .shell }}"
 set  -g base-index      1
 setw -g pane-base-index 1

@@ -11,7 +11,7 @@
 (setq doom-font (font-spec :family "CommitMono" :size 22 :weight 'medium)
       display-line-numbers-type 'relative)
 
-;; chezmoi writes the theme from .chezmoidata/themes.json; switch with `dots theme`.
+;; chezmoi writes the theme from .chezmoidata/themes.json.
 (setq doom-theme 'catppuccin)
 (load (expand-file-name "dotfiles/theme/doom.el"
                         (or (getenv "XDG_CONFIG_HOME") "~/.config"))
@@ -221,6 +221,7 @@
                     gpt-6-luna))))
 
 (load! "chat")
+(load! "chezmoi")
 
 ;;; Notes
 

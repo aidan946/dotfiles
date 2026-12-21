@@ -1,6 +1,6 @@
 ;;; $DOOMDIR/packages.el -*- lexical-binding: t; no-byte-compile: t -*-
 
-;; Themes for `dots theme` (see .chezmoidata/themes.json). Gruvbox and Tokyo
+;; Themes listed in .chezmoidata/themes.json. Gruvbox and Tokyo
 ;; Night come with doom-themes.
 (package! catppuccin-theme)
 (package! autothemer)

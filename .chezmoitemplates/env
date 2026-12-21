@@ -1,20 +1,15 @@
 {{- /* Session environment for every shell. Call with (dict "fmt" "sh|fish|nu" "ctx" .). */ -}}
 {{- $home := .ctx.chezmoi.homeDir -}}
 {{- $vars := list
-  (list "EDITOR" (printf "%s/.local/bin/dots-editor" $home))
-  (list "VISUAL" (printf "%s/.local/bin/dots-editor" $home))
+  (list "EDITOR" .ctx.editor)
+  (list "VISUAL" .ctx.visual)
   (list "FZF_DEFAULT_OPTS_FILE" (printf "%s/.config/fzf/fzfrc" $home))
   (list "OBSIDIAN_VAULT" (printf "%s/obsidian/personal" $home))
   (list "QT_QPA_PLATFORMTHEME" "kde")
   (list "QT_STYLE_OVERRIDE" "Darkly")
-  (list "XDG_BIN_HOME" (printf "%s/.local/bin" $home))
-  (list "XDG_CACHE_HOME" (printf "%s/.cache" $home))
-  (list "XDG_CONFIG_HOME" (printf "%s/.config" $home))
-  (list "XDG_DATA_HOME" (printf "%s/.local/share" $home))
-  (list "XDG_STATE_HOME" (printf "%s/.local/state" $home))
 -}}
 {{- if eq .ctx.chezmoi.os "linux" -}}
-{{-   $vars = concat $vars (list (list "SSH_AUTH_SOCK" (printf "%s/.bitwarden-ssh-agent.sock" $home)) (list "XCURSOR_SIZE" "24") (list "XCURSOR_THEME" "phinger-cursors-light")) -}}
+{{-   $vars = concat $vars (list (list "SSH_AUTH_SOCK" (printf "%s/.bitwarden-ssh-agent.sock" $home)) (list "XCURSOR_THEME" "phinger-cursors-light")) -}}
 {{- end -}}
 {{- $path := list "$HOME/.local/bin" "$HOME/.config/emacs/bin" "$HOME/.local/share/mise/shims" -}}
 {{- if eq .ctx.chezmoi.os "darwin" -}}

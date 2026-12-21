@@ -1,9 +1,4 @@
-# What you feel like using today. Change these with `dots`, or edit and run `chezmoi apply`.
-
-# Colour scheme for terminals, editors and terminal programs: a key of themes.json.
 theme = "catppuccin-mocha"
-# Shell that kitty, Ghostty, tmux and zellij start: bash, fish, nu or zsh.
-# Your login shell stays as it is (change that with chsh).
 shell = "fish"
-# What $EDITOR opens: emacs, nvim, vim or zed.
 editor = "nvim"
+visual = "emacs"
