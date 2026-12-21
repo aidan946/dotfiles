@@ -83,8 +83,8 @@ gestures {
 
 // ── Cursor theme ────────────────────────────────────────────────────────────
 cursor {
-    xcursor-theme "phinger-cursors-light"
-    xcursor-size 24
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 22
     hide-when-typing
 }
 

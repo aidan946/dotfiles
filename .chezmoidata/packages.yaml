@@ -64,7 +64,7 @@ packages:
     - adw-gtk-theme
     - gimp
     - jq
-    - phinger-cursors
+    - bibata-cursor-theme
     - swaylock
     - wl-clipboard
     # fonts

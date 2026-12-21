@@ -1,5 +1,4 @@
 {{- $bin := joinPath .chezmoi.homeDir ".local/libexec/dotfiles" -}}
-# Umbriel compositor. Noctalia rewrites the included noctalia.toml when the wallpaper changes.
 [animation.overview]
 curve = "ease-out-cubic"
 duration_ms = 240
@@ -23,7 +22,7 @@ style = "slide"
 
 [appearance]
 border_width = 2
-corner_radius = 10
+corner_radius = 12
 
 [appearance.blur]
 client_requests = false
@@ -49,8 +48,8 @@ enabled = false
 files = ["noctalia.toml"]
 
 [input.cursor]
-size = 24
-theme = "phinger-cursors-light"
+size = 22
+theme = "Bibata-Modern-Classic"
 
 [input.focus]
 follows_mouse = "always"
@@ -79,10 +78,6 @@ tap = true
 "Mod+3" = "workspace-switch --index 3"
 "Mod+4" = "workspace-switch --index 4"
 "Mod+5" = "workspace-switch --index 5"
-"Mod+6" = "workspace-switch --index 6"
-"Mod+7" = "workspace-switch --index 7"
-"Mod+8" = "workspace-switch --index 8"
-"Mod+9" = "workspace-switch --index 9"
 "Mod+Alt+Left" = "column-focus-tab-previous"
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Comma" = "window-consume-left"
@@ -113,10 +108,6 @@ tap = true
 "Mod+Shift+3" = "window-move-to-workspace --index 3"
 "Mod+Shift+4" = "window-move-to-workspace --index 4"
 "Mod+Shift+5" = "window-move-to-workspace --index 5"
-"Mod+Shift+6" = "window-move-to-workspace --index 6"
-"Mod+Shift+7" = "window-move-to-workspace --index 7"
-"Mod+Shift+8" = "window-move-to-workspace --index 8"
-"Mod+Shift+9" = "window-move-to-workspace --index 9"
 "Mod+Shift+H" = "column-move-left"
 "Mod+Shift+J" = "window-move-down"
 "Mod+Shift+K" = "window-move-up"
@@ -349,7 +340,7 @@ tearing = true
 vrr = "disabled"
 {{- end }}
 workspace_axis = "horizontal"
-workspaces = 9
+workspaces = 5
 {{- if not .laptop }}
 
 [output.DP-3]
@@ -360,7 +351,7 @@ scale = 1.0
 tearing = true
 vrr = "disabled"
 workspace_axis = "horizontal"
-workspaces = 9
+workspaces = 5
 
 [output.DP-3.layout]
 mode = "scrolling"
@@ -387,16 +378,31 @@ name = "music"
 spawn_when_empty = "spotify"
 
 [[window_rule]]
-corner_radius = 14
+dim_behind = 0.3
 
 [window_rule.match]
-is_floating = true
+is_scratchpad = true
 
 [[window_rule]]
 shadow = false
 
 [window_rule.match]
 is_floating = false
+
+[[window_rule]]
+tearing = false
+
+[[window_rule]]
+tearing = true
+
+[window_rule.match]
+app_id = ["^steam_app_[0-9]+$", "^gamescope$"]
+
+[[window_rule]]
+tearing = true
+
+[window_rule.match]
+content_type = "game"
 
 [[window_rule]]
 default_floating = true
@@ -476,11 +482,40 @@ app_id = "^[Ss]potify$"
 default_scratchpad = "discord"
 
 [window_rule.default_floating_size]
-height = 0.8
-width = 0.8
+height = 0.95
+width = 0.95
 
 [window_rule.match]
 app_id = "^([Dd]iscord|vesktop)$"
+# Main window only ("… - Discord", or "Discord"/"Vesktop" while loading), so popouts stay out.
+title = "(Discord|Vesktop)$"
+
+[[window_rule]]
+default_floating = true
+default_focused = false
+default_pinned = true
+
+[window_rule.default_floating_size_px]
+height = 360
+width = 640
+
+[window_rule.default_position]
+anchor = "bottom_right"
+x = 20
+y = 20
+
+[window_rule.match]
+app_id = "^([Dd]iscord|vesktop)$"
+title = "Popout"
+
+[[window_rule]]
+default_workspace = 1
+{{- if not .laptop }}
+default_output = "DP-3"
+{{- end }}
+
+[window_rule.match]
+app_id = "^zen$"
 
 [[window_rule]]
 default_scratchpad = "notes"

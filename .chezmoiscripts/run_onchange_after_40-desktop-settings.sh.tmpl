@@ -5,8 +5,14 @@
 # also write these files, so set single keys and keep their other settings.
 set -eu
 dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'"
-dconf write /org/gnome/desktop/interface/cursor-theme "'phinger-cursors-light'"
-dconf write /org/gnome/desktop/interface/cursor-size 24
+dconf write /org/gnome/desktop/interface/cursor-theme "'Bibata-Modern-Classic'"
+dconf write /org/gnome/desktop/interface/cursor-size 22
+for version in 3 4; do
+  settings="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-$version.0/settings.ini"
+  [ -f "$settings" ] || continue
+  sed -i -e 's/^gtk-cursor-theme-name=.*/gtk-cursor-theme-name=Bibata-Modern-Classic/' \
+    -e 's/^gtk-cursor-theme-size=.*/gtk-cursor-theme-size=22/' "$settings"
+done
 {{- if $font }}
 dconf write /org/gnome/desktop/interface/font-name "'Inter {{ $font }}'"
 if [ -x /usr/bin/kwriteconfig6 ]; then
