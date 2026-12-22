@@ -73,6 +73,15 @@ tap = true
 {{- end }}
 
 [keybinds]
+{{- if not .laptop }}
+"Mod+Alt+1" = "window-set-primary-extent 0.333"
+"Mod+Alt+2" = "window-set-primary-extent 0.5"
+"Mod+Alt+3" = "window-set-primary-extent 0.667"
+"Mod+C" = "column-center"
+"Mod+MouseMiddle" = "layout-scroll-drag"
+"Mod+Shift+WheelDown" = "workspace-next"
+"Mod+Shift+WheelUp" = "workspace-previous"
+{{- end }}
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"
 "Mod+3" = "workspace-switch --index 3"
@@ -313,13 +322,27 @@ blur_optimized = false
 
 [layer_rule.match]
 namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+{{- if not .laptop }}
+
+# The cached wallpaper blur ignores scratchpad dim_behind, so the bar's capsule
+# edges glow undimmed while a scratchpad is open. Blur the live scene instead.
+[[layer_rule]]
+blur_optimized = false
+
+[layer_rule.match]
+namespace = "^noctalia-bar-"
+{{- end }}
 
 [layout]
 extent_presets = [0.333, 0.4, 0.5, 0.6, 0.667, 1.0]
-gap = 6
+gap = {{ ternary 6 8 .laptop }}
 mode = "dwindle"
 
 [layout.scrolling]
+{{- if not .laptop }}
+center_focused = "on_overflow"
+center_on_overview_select = true
+{{- end }}
 default_extent_fraction = 0.5
 
 [layout.struts]
@@ -350,11 +373,18 @@ position = [0, 0]
 scale = 1.0
 tearing = true
 vrr = "disabled"
-workspace_axis = "horizontal"
+# The window strip runs perpendicular to the workspace axis.
+workspace_axis = "vertical"
 workspaces = 5
 
 [output.DP-3.layout]
 mode = "scrolling"
+
+# Umbriel restores the column's previous width when a neighbour appears.
+[[window_rule]]
+match.output = "^DP-3$"
+match.is_alone = true
+default_scrolling_extent = 1.0
 {{- end }}
 
 [[scratchpad]]
@@ -472,8 +502,8 @@ title = "^notificationtoasts_.+_desktop"
 default_scratchpad = "music"
 
 [window_rule.default_floating_size]
-height = 0.7
-width = 0.75
+height = {{ ternary 0.7 0.85 .laptop }}
+width = {{ ternary 0.75 0.55 .laptop }}
 
 [window_rule.match]
 app_id = "^[Ss]potify$"
@@ -483,7 +513,7 @@ default_scratchpad = "discord"
 
 [window_rule.default_floating_size]
 height = 0.95
-width = 0.95
+width = {{ ternary 0.95 0.65 .laptop }}
 
 [window_rule.match]
 app_id = "^([Dd]iscord|vesktop)$"
@@ -513,7 +543,7 @@ default_scratchpad = "notes"
 
 [window_rule.default_floating_size]
 height = 0.35
-width = 0.55
+width = {{ ternary 0.55 0.35 .laptop }}
 
 [window_rule.match]
 app_id = "^emacs-notes$"
@@ -524,12 +554,12 @@ default_scratchpad = "terminal"
 
 [window_rule.default_floating_size]
 height = 0.55
-width = 0.85
+width = {{ ternary 0.85 0.6 .laptop }}
 
 [window_rule.default_position]
-anchor = "top"
+anchor = "{{ ternary "top" "center" .laptop }}"
 x = 0
-y = 10
+y = {{ ternary 10 0 .laptop }}
 
 [window_rule.match]
 app_id = "^kitty-dropdown$"

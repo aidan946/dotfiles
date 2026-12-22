@@ -178,6 +178,9 @@
                                       agent-shell-openai-make-codex-config)))
     (agent-shell-new-shell)))
 
+;; Doom's vertico module binds SPC a to `embark-act' (still on C-;).
+(map! :leader "a" nil)
+
 (map! :leader
       (:prefix ("a" . "AI")
        :desc "Open project agent"     "a" #'agent-shell

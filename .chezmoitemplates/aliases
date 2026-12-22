@@ -1,8 +1,6 @@
 {{- /* Shell aliases. Call with (dict "fmt" "sh|fish|nu"). Nushell keeps its own ls. */ -}}
 {{- $emacs := "emacsclient" -}}
 {{- $aliases := list
-  (list "claude" "claude --settings ~/.config/dotfiles/claude-theme.json")
-  (list "codex" "codex -c tui.theme=dotfiles")
   (list "emacs" (printf "%s --create-frame --no-wait" $emacs))
   (list "et" (printf "%s --tty" $emacs))
   (list "fastfetch" "fastfetch --color-keys blue --color-title magenta --color-separator cyan")

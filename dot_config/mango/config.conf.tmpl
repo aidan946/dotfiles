@@ -66,8 +66,8 @@ focus_cross_tag=0
 focus_direction_only_zone_overlap=1
 focus_on_activate=1
 focused_opacity=1.0
-gap_inner_horizontal=6
-gap_inner_vertical=6
+gap_inner_horizontal={{ ternary 6 8 .laptop }}
+gap_inner_vertical={{ ternary 6 8 .laptop }}
 gap_outer_horizontal=8
 gap_outer_vertical=8
 hotarea_disable_on_fullscreen=1
@@ -96,7 +96,7 @@ scratchpad_width_ratio=0.84
 scroller_default_proportion=0.5
 scroller_default_proportion_single=1.0
 scroller_focus_center=0
-scroller_prefer_center=0
+scroller_prefer_center={{ ternary 0 1 .laptop }}
 scroller_proportion_preset=0.333,0.4,0.5,0.6,0.667,1.0
 scroller_structs=20
 shadow_only_floating=1
@@ -166,18 +166,20 @@ monitor_rule=name:DP-2,width:1920,height:1080,refresh:239.761,x:3440,y:360
 monitor_rule=name:DP-3,width:3440,height:1440,refresh:144.001,x:0,y:0
 {{- end }}
 
-tag_rule=id:1,layout_name:dwindle
-tag_rule=id:2,layout_name:dwindle
-tag_rule=id:3,layout_name:dwindle
-tag_rule=id:4,layout_name:dwindle
-tag_rule=id:5,layout_name:dwindle
-
-window_rule=is_named_scratchpad:1,width:0.85,height:0.55,offset_y:-100,app_id:^kitty-dropdown$
-window_rule=is_named_scratchpad:1,width:0.55,height:0.35,app_id:^emacs-notes$
+{{ range $id := list 1 2 3 4 5 -}}
+{{ if $.laptop -}}
+tag_rule=id:{{ $id }},layout_name:dwindle
+{{ else -}}
+tag_rule=id:{{ $id }},monitor_name:DP-3,layout_name:scroller
+tag_rule=id:{{ $id }},monitor_name:DP-2,layout_name:dwindle
+{{ end -}}
+{{ end }}
+window_rule=is_named_scratchpad:1,width:{{ ternary 0.85 0.6 .laptop }},height:0.55{{ if .laptop }},offset_y:-100{{ end }},app_id:^kitty-dropdown$
+window_rule=is_named_scratchpad:1,width:{{ ternary 0.55 0.35 .laptop }},height:0.35,app_id:^emacs-notes$
 # Main window only; popouts ("Discord Popout" when they open) float pinned instead.
-window_rule=is_named_scratchpad:1,width:0.88,height:0.88,app_id:^([Dd]iscord|vesktop)$,title:(Discord|Vesktop)$
+window_rule=is_named_scratchpad:1,width:{{ ternary 0.88 0.65 .laptop }},height:0.88,app_id:^([Dd]iscord|vesktop)$,title:(Discord|Vesktop)$
 window_rule=is_floating:1,is_global:1,offset_x:100,offset_y:100,width:640,height:360,app_id:^([Dd]iscord|vesktop)$,title:Popout
-window_rule=is_named_scratchpad:1,width:0.75,height:0.7,app_id:^[Ss]potify$
+window_rule=is_named_scratchpad:1,width:{{ ternary 0.75 0.55 .laptop }},height:{{ ternary 0.7 0.85 .laptop }},app_id:^[Ss]potify$
 {{- if not .laptop }}
 window_rule=force_tearing:1,app_id:^(steam_app_[0-9]+|gamescope)$
 {{- end }}
@@ -241,6 +243,11 @@ bind=SUPER,f,togglemaximizescreen,
 bind=SUPER+CTRL,f,togglefakefullscreen,
 bind=SUPER+SHIFT,f,togglefullscreen,
 bind=SUPER+ALT,o,toggleoverlay,
+{{- if not .laptop }}
+bind=SUPER+ALT,1,set_proportion,0.333
+bind=SUPER+ALT,2,set_proportion,0.5
+bind=SUPER+ALT,3,set_proportion,0.667
+{{- end }}
 bind=SUPER,r,switch_proportion_preset,
 bind=SUPER+SHIFT,r,set_proportion,1.0
 bind=SUPER,comma,scroller_stack,left
@@ -322,6 +329,10 @@ mousebind=SUPER,btn_right,moveresize,curresize
 
 axisbind=SUPER,UP,focusdir,left
 axisbind=SUPER,DOWN,focusdir,right
+{{- if not .laptop }}
+axisbind=SUPER+SHIFT,UP,viewtoleft,0
+axisbind=SUPER+SHIFT,DOWN,viewtoright,0
+{{- end }}
 {{- if .laptop }}
 
 gesturebind=none,left,3,focusdir,left

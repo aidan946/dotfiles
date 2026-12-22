@@ -158,6 +158,8 @@
   "widgetTransparency": 0.0
 }
 ` | fromJson -}}
+{{- /* Desktop gets wider inner gaps, matching umbriel. */ -}}
+{{- $_ := set $settings "mangoLayoutGapsOverride" (ternary 6 8 .laptop) -}}
 {{- /* Laptop uses a shorter bar and swaps Bluetooth for the battery. */ -}}
 {{- $height := ternary 36 38 .laptop -}}
 {{- $_ := set $bar "islandCompactThickness" $height -}}
