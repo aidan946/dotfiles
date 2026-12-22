@@ -54,7 +54,6 @@ packages:
     - matugen
     - niri
     - quickshell
-    - inir-deps
     - cliphist
     # desktop apps and theming
     - spotify
