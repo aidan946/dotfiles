@@ -61,6 +61,10 @@ packages:
     - darkly-bin
     - dconf
     - adw-gtk-theme
+    - papirus-icon-theme
+    - plasma-integration
+    - plasma-workspace
+    - kde-gtk-config
     - gimp
     - jq
     - bibata-cursor-theme

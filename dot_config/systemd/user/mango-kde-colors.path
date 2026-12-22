@@ -1,0 +1,8 @@
+# Reapply the KDE colours whenever Dux regenerates them (new wallpaper or mode).
+[Unit]
+Description=Watch Dux's KDE colour schemes
+PartOf=dms-mango.service
+
+[Path]
+PathChanged=%h/.local/share/color-schemes/DankMatugenDark.colors
+PathChanged=%h/.local/share/color-schemes/DankMatugenLight.colors

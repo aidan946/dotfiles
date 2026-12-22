@@ -7,7 +7,8 @@ for dir in "${XDG_CONFIG_HOME:-$HOME/.config}"/gtk-{3,4}.0; do
   if [ "$1" = start ]; then
     mkdir -p "$dir"
     touch "$css"
-    grep -qsF 'dank-colors.css' "$css" && continue
+    # Noctalia's import may follow an older Dux one, and the last import wins.
+    sed -i '/^[[:space:]]*@import.*dank-colors\.css/d' "$css"
     tmp=$(mktemp "$css.XXXXXX")
     trap 'rm -f "$tmp"' EXIT
     # Keep CSS imports above style rules, with Dux after the existing imports.
@@ -25,7 +26,7 @@ for dir in "${XDG_CONFIG_HOME:-$HOME/.config}"/gtk-{3,4}.0; do
     mv "$tmp" "$css"
     trap - EXIT
   elif [ -f "$css" ]; then
-    sed -i '/dank-colors\.css.*dms-mango/d' "$css"
+    sed -i '/^[[:space:]]*@import.*dank-colors\.css/d' "$css"
   fi
 done
 

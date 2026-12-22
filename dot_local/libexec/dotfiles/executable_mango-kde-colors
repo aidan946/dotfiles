@@ -1,0 +1,17 @@
+#!/bin/bash
+# Make Dux's (dux) or Noctalia's (noctalia) generated colours the active KDE scheme.
+# Dux writes its scheme files but leaves the active one alone.
+set -eu
+schemes="${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes"
+scheme=noctalia
+if [ "$1" = dux ]; then
+  session="${XDG_STATE_HOME:-$HOME/.local/state}/dms/session.json"
+  scheme=DankMatugenDark
+  [ "$(jq -r .isLightMode "$session" 2>/dev/null)" != true ] || scheme=DankMatugenLight
+fi
+[ -f "$schemes/$scheme.colors" ] || exit 0
+# The compositor is already gone when this runs at the end of a mango session.
+export QT_QPA_PLATFORM=offscreen
+# Plasma skips a scheme that is already active, even if its colours changed.
+plasma-apply-colorscheme BreezeDark >/dev/null
+plasma-apply-colorscheme "$scheme" >/dev/null

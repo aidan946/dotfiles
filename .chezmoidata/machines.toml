@@ -5,3 +5,4 @@ uiFontSize = 11
 
 [machines.desktop]
 primary = "DP-3"
+uiFontSize = 11

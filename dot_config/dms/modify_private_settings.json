@@ -25,6 +25,7 @@
   "fontScale": 1.05,
   "fontWeight": 500,
   "frameEnabled": false,
+  "iconThemeDark": "Papirus-Dark",
   "launcherStyle": "island",
   "lockScreenBlurStrength": 70,
   "lockScreenScrimOpacity": 35,

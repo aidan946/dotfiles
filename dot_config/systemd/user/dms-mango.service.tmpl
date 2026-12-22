@@ -4,6 +4,7 @@
 Description=Dux Modular Shell for mango
 PartOf=mango-session.target
 After=mango-session.target
+Wants=mango-kde-colors.path
 StartLimitIntervalSec=60
 StartLimitBurst=5
 
@@ -12,7 +13,9 @@ Type=notify
 NotifyAccess=main
 BusName=org.freedesktop.Notifications
 ExecStartPre={{ .chezmoi.homeDir }}/.local/libexec/dotfiles/mango-gtk-colors start
+ExecStartPost=-{{ .chezmoi.homeDir }}/.local/libexec/dotfiles/mango-kde-colors dux
 ExecStopPost={{ .chezmoi.homeDir }}/.local/libexec/dotfiles/mango-gtk-colors stop
+ExecStopPost=-{{ .chezmoi.homeDir }}/.local/libexec/dotfiles/mango-kde-colors noctalia
 ExecStart=/usr/bin/dms run --session
 ExecReload=/usr/bin/kill -USR1 $MAINPID
 Environment=QS_DISABLE_CRASH_HANDLER=1
