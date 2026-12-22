@@ -1,5 +1,5 @@
 {{- $bin := joinPath .chezmoi.homeDir ".local/libexec/dotfiles" -}}
-# Noctalia shell. Machine differences: bar scale, battery and the eDP-1 lock screen layout.
+# Noctalia shell. The bar is identical on every machine; only the eDP-1 lock screen layout is laptop-only.
 config_version = 20
 
 [audio]
@@ -16,18 +16,10 @@ margin_ends = 8
 padding = 0
 panel_overlap = 2
 radius = 12
-{{- if .laptop }}
 scale = 1.0
-{{- else }}
-scale = 1.25
-{{- end }}
 shadow = false
 start = ["group:activity"]
-{{- if .laptop }}
 thickness = 32
-{{- else }}
-thickness = 34
-{{- end }}
 widget_spacing = 8
 
 [[bar.default.capsule_group]]
@@ -49,11 +41,7 @@ widget_spacing = 8
 [[bar.default.capsule_group]]
 fill = "surface"
 id = "status"
-{{- if .laptop }}
 members = ["tray", "notifications", "network", "battery", "control-center"]
-{{- else }}
-members = ["tray", "notifications", "network", "bluetooth", "control-center"]
-{{- end }}
 opacity = 0.92
 padding = 12.0
 widget_spacing = 8
@@ -206,12 +194,10 @@ pause_on_fullscreen = false
 
 [wallpaper.default]
 path = "{{ .chezmoi.workingTree }}/wallpaper/space.png"
-{{- if .laptop }}
 
 [widget.battery]
 display_mode = "graphic"
 font_scale = 0.75
-{{- end }}
 
 [widget.cat]
 type = "noctalia/bongocat:cat"
