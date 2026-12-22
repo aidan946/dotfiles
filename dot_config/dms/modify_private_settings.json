@@ -1,74 +1,24 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Dux owns this file and saves UI changes to it. Only the keys below are managed:
-       top-level settings are set as given, and the bar settings are merged into the
-       "default" bar. Everything else Dux has saved is kept. */ -}}
+{{- /* Merge our settings into Dux's file so unrelated UI preferences survive. */ -}}
 {{- $settings := `
 {
+  "audioVisualizerEnabled": false,
   "clockDateFormat": "ddd d MMM",
   "clockFormat": "12h",
   "currentThemeCategory": "dynamic",
   "currentThemeName": "dynamic",
   "dashCards": [
-    {
-      "col": 0,
-      "h": 1,
-      "id": "clock",
-      "row": 0,
-      "w": 2
+    {"id": "clock",         "col": 0, "row": 0, "w": 2, "h": 1},
+    {"id": "weather",       "col": 2, "row": 0, "w": 1, "h": 1},
+    {"id": "calendar",      "col": 0, "row": 1, "w": 3, "h": 3},
+    {"id": "media",         "col": 0, "row": 4, "w": 3, "h": 1},
+    {"id": "sysmon",        "col": 3, "row": 0, "w": 3, "h": 1,
+      "config": {"metrics": [
+        {"device": "cpu", "on": true, "vals": ["usage"]},
+        {"device": "memory", "on": true, "vals": ["used"]}
+      ]}
     },
-    {
-      "col": 2,
-      "h": 1,
-      "id": "weather",
-      "row": 0,
-      "w": 1
-    },
-    {
-      "col": 0,
-      "h": 3,
-      "id": "calendar",
-      "row": 1,
-      "w": 3
-    },
-    {
-      "col": 0,
-      "h": 1,
-      "id": "media",
-      "row": 4,
-      "w": 3
-    },
-    {
-      "col": 3,
-      "config": {
-        "metrics": [
-          {
-            "device": "cpu",
-            "on": true,
-            "vals": [
-              "usage"
-            ]
-          },
-          {
-            "device": "memory",
-            "on": true,
-            "vals": [
-              "used"
-            ]
-          }
-        ]
-      },
-      "h": 1,
-      "id": "sysmon",
-      "row": 0,
-      "w": 3
-    },
-    {
-      "col": 3,
-      "h": 4,
-      "id": "notifications",
-      "row": 1,
-      "w": 3
-    }
+    {"id": "notifications", "col": 3, "row": 1, "w": 3, "h": 4}
   ],
   "displayFontFamily": "Google Sans Flex",
   "fontFamily": "Google Sans Flex",
@@ -109,6 +59,7 @@
   "attachToScreenEdge": false,
   "autoHide": false,
   "barInsetPadding": 10,
+  "batteryColorMode": "primary",
   "centerWidgets": [],
   "dot": false,
   "enabled": true,
@@ -117,7 +68,7 @@
   "iconScale": 1.0,
   "island": true,
   "islandActivitiesEnabled": true,
-  "islandCompactThickness": 38,
+  "islandBatteryStyle": "solid",
   "islandDashDefaultTab": "overview",
   "islandDashTabs": true,
   "islandExpandedOpacity": 0.94,
@@ -125,33 +76,30 @@
   "islandHomeClockDisplay": "both",
   "islandHomeCompactTight": false,
   "islandHomeLayout": [
-    {
-      "enabled": true,
-      "id": "media"
-    },
-    {
-      "enabled": true,
-      "id": "clock"
-    }
+    {"id": "clock", "enabled": true},
+    {"id": "weather", "enabled": true}
   ],
-  "islandInteractionMode": "hybrid",
-  "islandMediaAutoSwitch": true,
+  "islandInteractionMode": "click",
+  "islandMediaAutoSwitch": false,
   "islandMediaClockVisible": true,
   "islandMediaControls": true,
   "islandNotch": true,
-  "islandNotificationExpand": true,
+  "islandNotificationExpand": false,
   "islandNotificationPopups": true,
   "islandOuterGap": 10,
   "islandPalette": "dim",
   "islandPillShape": true,
   "islandPlacement": "edge",
-  "islandReserveThickness": 40,
   "islandRouteDash": "island",
   "islandRouteMedia": "island",
+  "islandRouteControlCenter": "island",
+  "islandRoutePowerMenu": "island",
   "islandSatelliteBackground": true,
-  "islandSatelliteGothCorners": true,
+  "islandSatelliteFollowInterfaceStyle": true,
+  "islandSatelliteGothCorners": false,
   "islandSatellitePosition": "edges",
   "islandSatellitesEnabled": true,
+  "islandScrollEmptyStrip": false,
   "islandSpringDamping": 52,
   "islandSpringMass": 1,
   "islandSpringStiffness": 640,
@@ -159,29 +107,47 @@
   "islandUseOverlayLayer": false,
   "leftWidgets": [
     {
-      "dwlShowAllTags": false,
+      "dwlShowAllTags": true,
       "enabled": true,
       "id": "workspaceSwitcher",
+      "scrollEnabled": true,
       "showWorkspaceApps": false,
-      "showWorkspaceIndex": true,
+      "showWorkspaceIndex": false,
+      "showWorkspaceName": false,
       "workspaceColorMode": "primary",
+      "workspaceFollowFocus": false,
       "workspaceIndicatorRoundness": 100,
+      "workspaceIndicatorCompact": true,
       "workspaceIndicatorStyle": "pills",
-      "workspaceOccupiedColorMode": "none",
-      "workspaceUnfocusedColorMode": "none"
+      "workspaceOccupiedColorMode": "secondary",
+      "workspaceUnfocusedColorMode": "default"
+    },
+    {
+      "enabled": true,
+      "id": "music",
+      "mediaAdaptiveWidthEnabled": true,
+      "mediaShowCoverArt": true,
+      "mediaShowLyrics": false,
+      "mediaSize": 1,
+      "mediaStyle": "controls",
+      "mediaVisualizerMode": "never"
     }
   ],
   "maximizeDetection": false,
-  "noBackground": false,
+  "noBackground": true,
   "position": 0,
   "rightWidgets": [
-    "systemTray",
+    {"id": "systemTray", "trayAutoOverflow": false},
+    "privacyIndicator",
+    "notificationButton",
     {
       "enabled": true,
       "id": "controlCenterButton",
       "showAudioIcon": true,
       "showBatteryIcon": false,
-      "showNetworkIcon": true
+      "showBluetoothIcon": true,
+      "showNetworkIcon": true,
+      "showScreenSharingIcon": false
     }
   ],
   "spacing": 6,
@@ -192,19 +158,25 @@
   "widgetTransparency": 0.0
 }
 ` | fromJson -}}
+{{- /* Laptop uses a shorter bar and swaps Bluetooth for the battery. */ -}}
+{{- $height := ternary 36 38 .laptop -}}
+{{- $_ := set $bar "islandCompactThickness" $height -}}
+{{- $_ := set $bar "islandReserveThickness" $height -}}
 {{- if .laptop -}}
-{{-   $right := $bar.rightWidgets -}}
-{{-   $battery := dict "enabled" true "id" "battery" "showBatteryPercent" true -}}
-{{-   $_ := set $bar "rightWidgets" (concat (list (first $right)) (list $battery) (rest $right)) -}}
+{{-   $controls := last $bar.rightWidgets -}}
+{{-   $_ := set $controls "showBluetoothIcon" false -}}
+{{-   $battery := dict "enabled" true "id" "battery" "batteryStyle" "solid" "showBatteryPercent" true -}}
+{{-   $_ := set $bar "rightWidgets" (concat (initial $bar.rightWidgets) (list $battery $controls)) -}}
 {{- end -}}
 {{- $cur := dict -}}
 {{- if .chezmoi.stdin }}{{ $cur = fromJson .chezmoi.stdin }}{{ end -}}
 {{- range $k, $v := $settings }}{{ $_ := set $cur $k $v }}{{ end -}}
 {{- $bars := get $cur "barConfigs" | default list -}}
 {{- if not $bars }}{{ $bars = list (dict "id" "default" "name" "Main Bar" "screenPreferences" (list "all")) }}{{ end -}}
-{{- $i := 0 -}}
-{{- range $n, $b := $bars }}{{ if eq (get $b "id") "default" }}{{ $i = $n }}{{ end }}{{ end -}}
-{{- $default := index $bars $i -}}
-{{- range $k, $v := $bar }}{{ $_ := set $default $k $v }}{{ end -}}
+{{- range $b := $bars -}}
+{{-   if eq $b.id "default" -}}
+{{-     range $k, $v := $bar }}{{ $_ := set $b $k $v }}{{ end -}}
+{{-   end -}}
+{{- end -}}
 {{- $_ := set $cur "barConfigs" $bars -}}
 {{ toPrettyJson $cur }}
