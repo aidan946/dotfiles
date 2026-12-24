@@ -84,7 +84,7 @@ gestures {
 // ── Cursor theme ────────────────────────────────────────────────────────────
 cursor {
     xcursor-theme "Bibata-Modern-Classic"
-    xcursor-size 22
+    xcursor-size 20
     hide-when-typing
 }
 

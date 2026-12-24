@@ -178,7 +178,7 @@ community_ids = ["discord", "heroiclauncher", "prismlauncher", "qbittorrent", "h
 
 [theme.templates.user.obsidian_personal]
 input_path = "{{ .chezmoi.homeDir }}/.config/noctalia/templates/obsidian.css"
-output_path = "{{ .chezmoi.homeDir }}/obsidian/personal/.obsidian/snippets/noctalia.css"
+output_path = "{{ .chezmoi.homeDir }}/obsidian/personal/.obsidian/snippets/noctalia-palette.css"
 
 [wallpaper]
 directory = {{ .wallpaperDirectory | quote }}
@@ -202,12 +202,12 @@ font_scale = 0.75
 type = "noctalia/bongocat:cat"
 
 [widget.clock]
-format = "{:%-I:%M %p}"
+format = "{:%l:%M %p}"
 
 [widget.media]
 hide_when_idle = true
 hide_when_no_media = true
-peek = false
+peek = true
 rotate_album_art = false
 title_scroll = "on_hover"
 

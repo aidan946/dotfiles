@@ -6,14 +6,14 @@
 set -eu
 dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'"
 dconf write /org/gnome/desktop/interface/cursor-theme "'Bibata-Modern-Classic'"
-dconf write /org/gnome/desktop/interface/cursor-size 22
+dconf write /org/gnome/desktop/interface/cursor-size 20
 dconf write /org/gnome/desktop/interface/gtk-theme "'adw-gtk3-dark'"
 dconf write /org/gnome/desktop/interface/icon-theme "'Papirus-Dark'"
 if [ -x /usr/bin/kwriteconfig6 ]; then
   kwriteconfig6 --file kdeglobals --group Icons --key Theme Papirus-Dark
   # KDE copies its cursor to GTK at login, falling back to Breeze if unset.
   kwriteconfig6 --notify --file kcminputrc --group Mouse --key cursorTheme Bibata-Modern-Classic
-  kwriteconfig6 --notify --file kcminputrc --group Mouse --key cursorSize 22
+  kwriteconfig6 --notify --file kcminputrc --group Mouse --key cursorSize 20
 fi
 for version in 3 4; do
   settings="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-$version.0/settings.ini"
@@ -21,7 +21,7 @@ for version in 3 4; do
   sed -i -e 's/^gtk-theme-name=.*/gtk-theme-name=adw-gtk3-dark/' \
     -e 's/^gtk-icon-theme-name=.*/gtk-icon-theme-name=Papirus-Dark/' \
     -e 's/^gtk-cursor-theme-name=.*/gtk-cursor-theme-name=Bibata-Modern-Classic/' \
-    -e 's/^gtk-cursor-theme-size=.*/gtk-cursor-theme-size=22/' "$settings"
+    -e 's/^gtk-cursor-theme-size=.*/gtk-cursor-theme-size=20/' "$settings"
 done
 {{- if $font }}
 dconf write /org/gnome/desktop/interface/font-name "'Inter {{ $font }}'"

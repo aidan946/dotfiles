@@ -1,15 +1,21 @@
 {{- $bin := joinPath .chezmoi.homeDir ".local/libexec/dotfiles" -}}
+[animation.dim_unfocused]
+dim = 0.08
+
 [animation.overview]
 curve = "ease-out-cubic"
 duration_ms = 240
 
 [animation.scratchpad]
+blur = true
 curve = "ease-out-cubic"
+dim = 0.5
 duration_ms = 180
 
 [animation.windows_in]
 curve = "ease-out-cubic"
 duration_ms = 160
+scale = 0.9
 
 [animation.windows_out]
 curve = "ease-out-cubic"
@@ -34,6 +40,9 @@ enabled = true
 offset_y = 6
 softness = 22
 
+[appearance.tab_bar]
+font = "Inter 10"
+
 [colors]
 shadow = "#00000040"
 
@@ -48,7 +57,7 @@ enabled = false
 files = ["noctalia.toml"]
 
 [input.cursor]
-size = 22
+size = 20
 theme = "Bibata-Modern-Classic"
 
 [input.focus]
@@ -391,6 +400,7 @@ default_scrolling_extent = 1.0
 name = "scratch"
 
 [[scratchpad]]
+hide_when_empty = true
 name = "terminal"
 spawn_when_empty = "kitty --class kitty-dropdown -o background_opacity=0.90"
 
@@ -400,10 +410,12 @@ name = "notes"
 spawn_when_empty = "{{ $bin }}/open-capture"
 
 [[scratchpad]]
+hide_when_empty = true
 name = "discord"
 spawn_when_empty = "vesktop"
 
 [[scratchpad]]
+hide_when_empty = true
 name = "music"
 spawn_when_empty = "spotify"
 
