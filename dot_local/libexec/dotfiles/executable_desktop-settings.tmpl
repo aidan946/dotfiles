@@ -1,0 +1,31 @@
+{{- $font := (index .machines .machine).uiFontSize -}}
+#!/bin/bash
+# Run before Noctalia or Dux starts, to undo what iNiR sets on niri.
+set -eu
+interface=/org/gnome/desktop/interface
+dconf write $interface/color-scheme "'prefer-dark'"
+dconf write $interface/gtk-theme "'adw-gtk3-dark'"
+dconf write $interface/icon-theme "'Papirus-Dark'"
+dconf write $interface/font-name "'Inter {{ $font }}'"
+dconf write $interface/cursor-theme "'Bibata-Modern-Classic'"
+dconf write $interface/cursor-size 20
+
+kwriteconfig6 --file kdeglobals --group Icons --key Theme Papirus-Dark
+for key in font menuFont toolBarFont; do
+  kwriteconfig6 --file kdeglobals --group General --key "$key" "Inter,{{ $font }},-1,5,50,0,0,0,0,0"
+done
+# KDE copies its cursor to GTK at login, falling back to Breeze if unset.
+kwriteconfig6 --notify --file kcminputrc --group Mouse --key cursorTheme Bibata-Modern-Classic
+kwriteconfig6 --notify --file kcminputrc --group Mouse --key cursorSize 20
+
+for dir in "$HOME"/.config/gtk-{3,4}.0; do
+  gtk() { kwriteconfig6 --file "$dir/settings.ini" --group Settings --key "$1" "$2"; }
+  gtk gtk-theme-name adw-gtk3-dark
+  gtk gtk-icon-theme-name Papirus-Dark
+  gtk gtk-font-name "Inter {{ $font }}"
+  gtk gtk-cursor-theme-name Bibata-Modern-Classic
+  gtk gtk-cursor-theme-size 20
+  if grep -qs 'iNiR theming' "$dir/gtk.css"; then
+    echo '@import url("noctalia.css");' > "$dir/gtk.css"
+  fi
+done

@@ -12,6 +12,7 @@ StartLimitBurst=5
 Type=notify
 NotifyAccess=main
 BusName=org.freedesktop.Notifications
+ExecStartPre=-{{ .chezmoi.homeDir }}/.local/libexec/dotfiles/desktop-settings
 ExecStartPre={{ .chezmoi.homeDir }}/.local/libexec/dotfiles/mango-gtk-colors start
 ExecStartPost=-{{ .chezmoi.homeDir }}/.local/libexec/dotfiles/mango-kde-colors dux
 ExecStopPost={{ .chezmoi.homeDir }}/.local/libexec/dotfiles/mango-gtk-colors stop
