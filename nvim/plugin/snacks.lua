@@ -25,15 +25,22 @@ require('snacks').setup {
   words = { enabled = true },
 }
 
+vim.keymap.set('n', '<leader>sh', function()
+  Snacks.picker.help()
+end, { desc = 'Search Help' })
+vim.keymap.set('n', '<leader>sk', function()
+  Snacks.picker.keymaps()
+end, { desc = 'Search Keymaps' })
+vim.keymap.set('n', '<leader>gh', function()
+  Snacks.picker.git_diff()
+end, { desc = 'Git Hunks' })
+vim.keymap.set('n', '<leader>gs', function()
+  Snacks.picker.git_status()
+end, { desc = 'Git Status' })
+
 vim.keymap.set({ 'n' }, '<leader>z', function()
   Snacks.zen()
 end, { desc = 'Toggle Zen Mode' })
-vim.keymap.set({ 'n' }, '<leader>.', function()
-  Snacks.scratch()
-end, { desc = 'Toggle Scratch Buffer' })
-vim.keymap.set({ 'n' }, '<leader>S', function()
-  Snacks.scratch.select()
-end, { desc = 'Select Scratch Buffer' })
 vim.keymap.set({ 'n' }, '<leader>n', function()
   Snacks.notifier.show_history()
 end, { desc = 'Notification History' })
@@ -61,19 +68,12 @@ end, { desc = 'Dismiss All Notifications' })
 vim.keymap.set({ 'n', 't' }, '<c-_>', function()
   Snacks.terminal()
 end, { desc = 'Toggle Terminal' })
-vim.keymap.set({ 'n', 't' }, ']]', function()
+vim.keymap.set('n', ']]', function()
   Snacks.words.jump(vim.v.count1)
 end, { desc = 'Next Reference' })
-vim.keymap.set({ 'n', 't' }, '[[', function()
+vim.keymap.set('n', '[[', function()
   Snacks.words.jump(-vim.v.count1)
 end, { desc = 'Prev Reference' })
-vim.keymap.set({ 'n' }, '<leader>sh', function()
-  Snacks.picker.help()
-end, { desc = 'Search Help' })
-vim.keymap.set({ 'n' }, '<leader>sk', function()
-  Snacks.picker.keymaps()
-end, { desc = 'Search Keymaps' })
-
 vim.schedule(function()
   Snacks.toggle.option('spell', { name = 'Spelling' }):map '<leader>us'
   Snacks.toggle.option('wrap', { name = 'Wrap' }):map '<leader>uw'
@@ -83,6 +83,15 @@ vim.schedule(function()
   Snacks.toggle.option('conceallevel', { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 }):map '<leader>uc'
   Snacks.toggle.treesitter():map '<leader>uT'
   Snacks.toggle.option('background', { off = 'light', on = 'dark', name = 'Dark Background' }):map '<leader>ub'
+  Snacks.toggle({
+    name = 'Format on Save',
+    get = function()
+      return not vim.g.disable_autoformat
+    end,
+    set = function(enabled)
+      vim.g.disable_autoformat = not enabled
+    end,
+  }):map '<leader>uf'
   Snacks.toggle.inlay_hints():map '<leader>uh'
   Snacks.toggle.indent():map '<leader>ug'
   Snacks.toggle.dim():map '<leader>uD'

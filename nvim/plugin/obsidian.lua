@@ -1,6 +1,7 @@
 vim.pack.add { 'https://github.com/obsidian-nvim/obsidian.nvim' }
 
 require('obsidian').setup {
+  picker = { name = 'snacks.picker' },
   ui = { enable = false },
   sync = {
     enabled = false,

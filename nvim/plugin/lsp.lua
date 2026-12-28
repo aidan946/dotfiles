@@ -5,7 +5,9 @@ vim.pack.add {
 }
 
 require('fidget').setup {}
-require('lazydev').setup {}
+require('lazydev').setup {
+  library = { { path = 'snacks.nvim', words = { 'Snacks' } } },
+}
 
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
@@ -17,17 +19,33 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     map('<leader>ca', function()
       require('tiny-code-action').code_action {}
-    end, '[G]oto Code [A]ction', { 'n', 'x' })
+    end, 'Code Action', { 'n', 'x' })
+    map('<leader>cA', function()
+      require('tiny-code-action').code_action { context = { only = { 'source' } } }
+    end, 'Source Actions')
+    map('<leader>co', function()
+      require('tiny-code-action').code_action { context = { only = { 'source.organizeImports' } }, apply = true }
+    end, 'Organize Imports')
+    map('grI', function()
+      Snacks.picker.lsp_incoming_calls()
+    end, 'Incoming Calls')
+    map('grO', function()
+      Snacks.picker.lsp_outgoing_calls()
+    end, 'Outgoing Calls')
     map('grr', function()
       Snacks.picker.lsp_references()
     end, '[G]oto [R]eferences')
     map('gri', function()
       Snacks.picker.lsp_implementations()
     end, '[G]oto [I]mplementation')
-    map('grd', function()
+    local function definition()
       Snacks.picker.lsp_definitions()
-    end, '[G]oto [D]efinition')
-    map('grD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
+    end
+    map('gd', definition, 'Go to Definition')
+    map('grd', definition, 'Go to Definition')
+    map('grD', function()
+      Snacks.picker.lsp_declarations()
+    end, '[G]oto [D]eclaration')
     map('gO', function()
       Snacks.picker.lsp_symbols()
     end, 'Open Document Symbols')
@@ -37,48 +55,17 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('grt', function()
       Snacks.picker.lsp_type_definitions()
     end, '[G]oto [T]ype Definition')
-
-    local client = vim.lsp.get_client_by_id(event.data.client_id)
-    if client and client:supports_method('textDocument/inlayHint', event.buf) then
-      map('<leader>th', function()
-        local filter = { bufnr = event.buf }
-        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
-      end, '[T]oggle Inlay [H]ints')
-    end
   end,
 })
 
--- Keep one set of highlights per buffer until the last supporting client leaves.
-local highlights = vim.api.nvim_create_augroup('lsp-highlight', { clear = true })
-vim.api.nvim_create_autocmd({ 'LspAttach', 'LspDetach' }, {
-  group = vim.api.nvim_create_augroup('lsp-highlight-clients', { clear = true }),
-  callback = function(event)
-    local opts = { group = highlights, buffer = event.buf }
-    local clients = vim.lsp.get_clients { bufnr = event.buf, method = 'textDocument/documentHighlight' }
-    local supported = vim.iter(clients):any(function(client)
-      return event.event ~= 'LspDetach' or client.id ~= event.data.client_id
-    end)
-    local active = #vim.api.nvim_get_autocmds(opts) > 0
-    if supported == active then
-      return
-    end
-    if not supported then
-      vim.api.nvim_clear_autocmds(opts)
-      vim.api.nvim_buf_call(event.buf, vim.lsp.buf.clear_references)
-      return
-    end
-    vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
-      buffer = event.buf,
-      group = highlights,
-      callback = vim.lsp.buf.document_highlight,
-    })
-    vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
-      buffer = event.buf,
-      group = highlights,
-      callback = vim.lsp.buf.clear_references,
-    })
-  end,
-})
+for key, severity in pairs { e = 'ERROR', w = 'WARN' } do
+  for prefix, direction in pairs { ['['] = -1, [']'] = 1 } do
+    local label = direction == 1 and 'Next ' or 'Previous '
+    vim.keymap.set('n', prefix .. key, function()
+      vim.diagnostic.jump { count = direction * vim.v.count1, severity = vim.diagnostic.severity[severity] }
+    end, { desc = label .. (key == 'e' and 'Error' or 'Warning') })
+  end
+end
 
 vim.diagnostic.config {
   severity_sort = true,
@@ -96,6 +83,7 @@ vim.diagnostic.config {
 }
 
 local servers = {
+  bashls = {},
   clangd = {},
   eslint = {
     settings = {
@@ -119,6 +107,7 @@ local servers = {
   ols = {},
   ruff = {},
   rust_analyzer = {},
+  ty = {},
   vtsls = {},
   zls = {},
 }

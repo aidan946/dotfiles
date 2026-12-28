@@ -2,7 +2,13 @@ vim.pack.add {
   'https://github.com/alker0/chezmoi.vim',
 }
 
-vim.g['chezmoi#use_external'] = 'chezmoi'
+-- Avoid running chezmoi source-path when this config is linked from the source tree.
+local root = vim.fs.dirname(vim.fn.resolve(vim.fn.stdpath 'config'))
+if vim.uv.fs_stat(root .. '/.chezmoi.toml.tmpl') then
+  vim.g['chezmoi#source_dir_path'] = root
+else
+  vim.g['chezmoi#use_external'] = 'chezmoi'
+end
 vim.g['chezmoi#use_tmp_buffer'] = true
 
 vim.cmd.runtime { 'filetype.vim', bang = true }

@@ -90,12 +90,6 @@ require('nvim-treesitter-textobjects').setup {
   move = { set_jumps = true },
 }
 
-local move = function(fn, query, desc)
-  return function()
-    require('nvim-treesitter-textobjects.move')[fn](query, 'textobjects')
-  end, desc
-end
-
 local moves = {
   { ']f', 'goto_next_start', '@function.outer', 'Next function start' },
   { ']c', 'goto_next_start', '@class.outer', 'Next class start' },
@@ -111,7 +105,21 @@ local moves = {
   { '[A', 'goto_previous_end', '@parameter.inner', 'Previous parameter end' },
 }
 
-for _, m in ipairs(moves) do
-  local rhs, desc = move(m[2], m[3], m[4])
-  vim.keymap.set({ 'n', 'x', 'o' }, m[1], rhs, { desc = desc })
+local modes = { 'n', 'x', 'o' }
+for _, move in ipairs(moves) do
+  local key, method, query, desc = unpack(move)
+  local function jump()
+    require('nvim-treesitter-textobjects.move')[method](query, 'textobjects')
+  end
+
+  if key == ']c' or key == '[c' then
+    -- Native diff motions must work in every split, including operator-pending mode.
+    local plug = '<Plug>(aidan-' .. method .. '-class)'
+    vim.keymap.set(modes, plug, jump, { desc = desc })
+    vim.keymap.set(modes, key, function()
+      return vim.wo.diff and key or plug
+    end, { expr = true, desc = desc })
+  else
+    vim.keymap.set(modes, key, jump, { desc = desc })
+  end
 end

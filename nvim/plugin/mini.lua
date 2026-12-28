@@ -1,6 +1,3 @@
-vim.pack.add {
-  'https://github.com/JoosepAlviste/nvim-ts-context-commentstring',
-}
 require('mini.surround').setup()
 
 local ai = require 'mini.ai'
@@ -23,42 +20,6 @@ require('mini.ai').setup {
     U = ai.gen_spec.function_call { name_pattern = '[%w_]' }, -- without dot in function name
   },
 }
-
-require('ts_context_commentstring').setup {
-  enable_autocmd = false,
-}
-
-local lazy_load_mini_comment = function()
-  require('mini.comment').setup {
-    options = {
-      custom_commentstring = function()
-        return require('ts_context_commentstring.internal').calculate_commentstring() or vim.bo.commentstring
-      end,
-    },
-  }
-end
-
-vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile', 'BufWritePre' }, {
-  callback = lazy_load_mini_comment,
-  once = true,
-})
-
-require('mini.cursorword').setup {}
-
-require('mini.diff').setup {
-  view = {
-    style = 'sign',
-    signs = {
-      add = '▎',
-      change = '▎',
-      delete = '',
-    },
-  },
-}
-
-vim.keymap.set('n', '<leader>go', function()
-  require('mini.diff').toggle_overlay(0)
-end, { desc = 'Toggle mini.diff overlay' })
 
 require('mini.files').setup {
   windows = {
@@ -93,6 +54,4 @@ package.preload['nvim-web-devicons'] = function()
   return package.loaded['nvim-web-devicons']
 end
 
-require('mini.jump').setup {}
 require('mini.move').setup {}
-require('mini.pairs').setup {}

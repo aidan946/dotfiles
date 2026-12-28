@@ -1,17 +1,13 @@
 vim.pack.add { 'https://github.com/stevearc/conform.nvim' }
 
 require('conform').setup {
-  notify_on_error = false,
+  notify_on_error = true,
   format_on_save = function(bufnr)
-    local disable_filetypes = { c = true, cpp = true }
-    if disable_filetypes[vim.bo[bufnr].filetype] then
+    local ft = vim.bo[bufnr].filetype
+    if vim.g.disable_autoformat or ft == 'c' or ft == 'cpp' then
       return nil
-    else
-      return {
-        timeout_ms = 500,
-        lsp_format = 'fallback',
-      }
     end
+    return { timeout_ms = 500, lsp_format = 'fallback' }
   end,
   formatters_by_ft = {
     lua = { 'stylua' },
