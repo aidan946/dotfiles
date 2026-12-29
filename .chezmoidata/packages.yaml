@@ -17,6 +17,9 @@ packages:
     - herdr-bin
     - herdr-app-bin
     - herdr-core-bin
+    # coding agents
+    - openai-codex
+    - pi-coding-agent-bin
     # terminals
     - ghostty
     - kitty
