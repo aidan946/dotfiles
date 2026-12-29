@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Back and Forward",
+  "palette": [
+    { "title": "Go back", "command": "kitchen-history.back", "group": "Navigation" },
+    { "title": "Go forward", "command": "kitchen-history.forward", "group": "Navigation" }
+  ]
+}

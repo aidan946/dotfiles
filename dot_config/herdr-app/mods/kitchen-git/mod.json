@@ -1,0 +1,43 @@
+{
+  "place": "none",
+  "title": "Git Panel",
+  "focusable": true,
+  "palette": [
+    {
+      "title": "Git: Switch branch",
+      "command": "kitchen-git.branches",
+      "group": "Git",
+      "words": "checkout refs find"
+    },
+    {
+      "title": "Git: Fetch",
+      "command": "kitchen-git.fetch",
+      "group": "Git",
+      "words": "remote"
+    },
+    {
+      "title": "Git: Pull",
+      "command": "kitchen-git.pull",
+      "group": "Git",
+      "words": "remote fast-forward"
+    },
+    {
+      "title": "Git: Push",
+      "command": "kitchen-git.push",
+      "group": "Git",
+      "words": "remote"
+    },
+    {
+      "title": "Git: Refresh",
+      "command": "kitchen-git.refresh",
+      "group": "Git",
+      "words": "reload"
+    },
+    {
+      "title": "Git: Write commit message",
+      "command": "kitchen-git.write",
+      "group": "Git",
+      "words": "generate ai commit message"
+    }
+  ]
+}

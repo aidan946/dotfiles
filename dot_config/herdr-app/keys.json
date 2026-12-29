@@ -58,7 +58,30 @@
     "ctrl-shift-z": "pane.zoom",
     "ctrl-shift-l": "layout.switch",
     "f2": "tab.rename",
-    "shift-f2": "space.rename"
+    "shift-f2": "space.rename",
+    "alt-p": "mod.open:kitchen-goto",
+    "alt-shift-p": "kitchen-agents.next-attention",
+    "alt-o": "mod.open:kitchen-goto-file",
+    "alt-e": "kitchen-tabs.toggle-editor",
+    "alt-g": "kitchen-tabs.toggle-git",
+    "alt-shift-d": "kitchen-tabs.toggle-database",
+    "alt-shift-f": "kitchen-search.toggle",
+    "f4": "kitchen-search.next",
+    "shift-f4": "kitchen-search.prev",
+    "alt-q": "mod.open:kitchen-actions",
+    "alt-shift-u": "mod.open:kitchen-usage",
+    "alt-shift-left": "kitchen-history.back",
+    "alt-shift-right": "kitchen-history.forward",
+    "alt-shift-z": "kitchen-files.undo",
+    "alt-shift-1": "agent.select:1",
+    "alt-shift-2": "agent.select:2",
+    "alt-shift-3": "agent.select:3",
+    "alt-shift-4": "agent.select:4",
+    "alt-shift-5": "agent.select:5",
+    "alt-shift-6": "agent.select:6",
+    "alt-shift-7": "agent.select:7",
+    "alt-shift-8": "agent.select:8",
+    "alt-shift-9": "agent.select:9"
   },
   "terminal": {
     "ctrl-backspace": "send:\u0017",
@@ -70,5 +93,76 @@
     "ctrl-v": "terminal.paste_image",
     "ctrl-insert": "terminal.copy",
     "shift-insert": "terminal.paste"
+  },
+  "mod:kitchen-editor": {
+    "ctrl-s": "kitchen-editor.save",
+    "ctrl-w": "kitchen-editor.close",
+    "ctrl-f": "kitchen-editor.find",
+    "ctrl-h": "kitchen-editor.replace",
+    "f3": "kitchen-editor.find-next",
+    "shift-f3": "kitchen-editor.find-prev",
+    "escape": "kitchen-editor.escape",
+    "ctrl-shift-v": "kitchen-editor.preview",
+    "ctrl-b": "kitchen-editor.bold",
+    "ctrl-i": "kitchen-editor.italic",
+    "ctrl-e": "kitchen-editor.code",
+    "ctrl-k": "kitchen-editor.link",
+    "ctrl-shift-x": "kitchen-editor.strike",
+    "ctrl-shift-8": "kitchen-editor.bullets",
+    "ctrl-shift-7": "kitchen-editor.numbers",
+    "ctrl-shift-9": "kitchen-editor.tasks",
+    "ctrl-/": "kitchen-editor.comment",
+    "alt-up": "kitchen-editor.line-up",
+    "alt-down": "kitchen-editor.line-down",
+    "ctrl-shift-d": "kitchen-editor.duplicate",
+    "ctrl-d": "kitchen-editor.next-same",
+    "alt-f3": "kitchen-editor.next-change",
+    "alt-shift-f3": "kitchen-editor.prev-change",
+    "ctrl-\\": "kitchen-editor.split-right",
+    "ctrl-shift-\\": "kitchen-editor.other-side",
+    "ctrl-shift-f": "kitchen-editor.search-project"
+  },
+  "mod:kitchen-editor > Input": {
+    "ctrl-f": "kitchen-editor.find",
+    "ctrl-shift-f": "kitchen-editor.search-project",
+    "ctrl-w": "kitchen-editor.close",
+    "ctrl-shift-v": "kitchen-editor.preview",
+    "ctrl-\\": "kitchen-editor.split-right",
+    "ctrl-shift-\\": "kitchen-editor.other-side"
+  },
+  "mod:kitchen-files": {
+    "alt-shift-c": "kitchen-files.copy-path",
+    "alt-shift-r": "kitchen-files.copy-relative-path",
+    "delete": "kitchen-files.delete",
+    "alt-n": "kitchen-files.new-file",
+    "alt-shift-n": "kitchen-files.new-folder",
+    "f2": "kitchen-files.rename"
+  },
+  "mod:kitchen-search": {
+    "alt-up": "kitchen-search.older",
+    "alt-down": "kitchen-search.newer",
+    "alt-enter": "kitchen-search.replace-all"
+  },
+  "mod:kitchen-search > Input": {
+    "alt-shift-f": "kitchen-search.toggle",
+    "down": "kitchen-search.list",
+    "tab": "kitchen-search.tab",
+    "shift-tab": "kitchen-search.back-tab",
+    "alt-enter": "kitchen-search.replace-all"
+  },
+  "mod:kitchen-actions": {
+    "ctrl-n": "kitchen-actions.new",
+    "ctrl-e": "kitchen-actions.edit"
+  },
+  "mod:kitchen-goto > Input": {
+    "up": "kitchen-goto.up",
+    "down": "kitchen-goto.down"
+  },
+  "mod:kitchen-goto-file > Input": {
+    "up": "kitchen-goto-file.up",
+    "down": "kitchen-goto-file.down"
+  },
+  "mod:kitchen-database > Input": {
+    "ctrl-enter": "kitchen-database.run"
   }
 }

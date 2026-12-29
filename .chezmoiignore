@@ -32,3 +32,7 @@ zed
 {{ if ne .machine "desktop" }}
 .config/mango/toggle-monitors.sh
 {{ end }}
+
+# Editor support files Herdr generates.
+.config/herdr-app/mods/*/gpui-kit.d.ts
+.config/herdr-app/mods/*/jsconfig.json

@@ -1,0 +1,18 @@
+{
+  "place": "none",
+  "title": "Aidan's Kitchen Settings",
+  "overlay": {
+    "kind": "dialog",
+    "width": 880
+  },
+  "palette": [
+    {
+      "title": "Aidan's Kitchen Settings…",
+      "command": "mod.open",
+      "args": {
+        "name": "kitchen-settings"
+      },
+      "words": "preferences features kitchen agent usage limits tasks git issues database toolbar labels open in apps external quick actions timeout"
+    }
+  ]
+}

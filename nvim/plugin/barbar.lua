@@ -1,6 +1,12 @@
 vim.g.barbar_auto_setup = false
 vim.pack.add { 'https://github.com/romgrk/barbar.nvim' }
 
+package.preload['nvim-web-devicons'] = package.preload['nvim-web-devicons']
+  or function()
+    require('mini.icons').mock_nvim_web_devicons()
+    return package.loaded['nvim-web-devicons']
+  end
+
 require('barbar').setup {
   animation = false,
   auto_hide = 1,

@@ -1,2 +1,5 @@
 os:
   editPreset: nvim
+gui:
+  # Herdr identifies as Ghostty but cannot draw the detailed graph symbols (herdr-app#1700).
+  commitGraphStyle: classic
