@@ -1,5 +1,6 @@
 # Repository files, not targets. nvim, doom, zed and niri are symlinked into ~/.config.
 README.md
+AGENTS.md
 THIRD_PARTY_LICENSES.md
 doom
 niri

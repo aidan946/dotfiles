@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+# Link only repository skills. Claude manages its own synced directory.
+skills="$HOME/.claude/skills"
+mkdir -p "$skills"
+for source in "{{ .chezmoi.sourceDir }}/dot_agents/skills"/*; do
+    name=${source##*/}
+    [ "$name" != synced ] || continue
+    [ -s "$HOME/.agents/skills/$name/SKILL.md" ] || continue
+    link="$skills/$name"
+    if [ -e "$link" ] || [ -L "$link" ]; then
+        if [ "$(readlink "$link" || true)" != "../../.agents/skills/$name" ]; then
+            printf 'Keeping existing Claude skill %s\n' "$link" >&2
+        fi
+        continue
+    fi
+    ln -s "../../.agents/skills/$name" "$link"
+done

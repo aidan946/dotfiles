@@ -21,3 +21,13 @@ Edit the files in this repository and run `chezmoi apply`, using `chezmoi diff` 
 | `.chezmoiscripts/` | Package installs, systemd reloads, desktop settings and macOS defaults |
 | `dot_local/libexec/dotfiles/` | Session and wallpaper scripts used by mango, umbriel and Noctalia |
 | `dot_config/systemd/user/` | Units for the shells, Emacs and wallpaper rotation |
+
+## Coding agents
+
+Edit personal instructions in `dot_agents/AGENTS.md`. Codex, Claude Code and Pi link to the installed file. The root `AGENTS.md` applies only to this repository.
+
+Add shared skills under `dot_agents/skills/<name>/SKILL.md`. Run `chezmoi apply ~/.agents/skills ~/.claude/skills` to install them and create missing Claude links. The script leaves existing entries and Claude’s synced skills alone. When retiring a skill, check for a leftover Claude link.
+
+Edit installed skills directly or use Pi’s skill toggle. To keep a local change in Git, run `chezmoi re-add ~/.agents/skills/how/SKILL.md` with the skill you edited before applying again. Synced skills stay read-only in Pi.
+
+Pi settings are defaults. Change them in Pi and future applies will keep your choices.

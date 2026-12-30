@@ -39,6 +39,24 @@ describe("DefaultSkillLocator", () => {
     assert.equal(byPath.has("/repo/.agents/skills/ignored-project-legacy-root.md"), false);
   });
 
+  it("allows local edits to installed skills and protects synced skills", async () => {
+    const root = "/home/tester/.agents/skills";
+    const fs = new MemoryTreeFileSystem([
+      `${root}/how/SKILL.md`,
+      "/home/tester/dotfiles/dot_agents/skills/how/SKILL.md",
+      `${root}/synced/team/tool/SKILL.md`,
+      `${root}/local/SKILL.md`,
+      "/repo/.agents/skills/how/SKILL.md",
+    ]);
+    const files = await new DefaultSkillLocator(fs).findSkillFiles("/repo");
+    assert.deepEqual(files.filter((file) => file.editable).map((file) => file.filePath), [
+      `${root}/how/SKILL.md`,
+      `${root}/local/SKILL.md`,
+      "/repo/.agents/skills/how/SKILL.md",
+    ]);
+    assert.equal(files.length, 4);
+  });
+
   it("deduplicates global and project skill roots that resolve to the same directory", async () => {
     const canonicalSkillRoot = "/home/tester/.dotfiles/home/.agents/skills";
     const fs = new MemoryTreeFileSystem(

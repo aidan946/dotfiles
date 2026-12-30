@@ -1,2 +1,3 @@
-policy:
-  allow_implicit_invocation: false
+interface:
+  display_name: "Show Me"
+  short_description: "Explain visually with diagrams and sketches"

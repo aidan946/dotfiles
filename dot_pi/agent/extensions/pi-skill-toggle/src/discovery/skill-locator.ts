@@ -1,8 +1,8 @@
 import { constants } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import type { FileSystem } from "../ports/fs.ts";
 import type { LocatedSkillFile, SkillSource } from "../types.ts";
-import { getSkillRoots } from "./pi-paths.ts";
+import { getGlobalAgentsSkillDir, getSkillRoots } from "./pi-paths.ts";
 
 export interface SkillLocator {
   findSkillFiles(cwd: string): Promise<LocatedSkillFile[]>;
@@ -13,6 +13,7 @@ export class DefaultSkillLocator implements SkillLocator {
 
   async findSkillFiles(cwd: string): Promise<LocatedSkillFile[]> {
     const roots = getSkillRoots(cwd);
+    const synced = join(getGlobalAgentsSkillDir(), "synced") + sep;
     const files: LocatedSkillFile[] = [];
     const seenCanonicalSkillFiles = new Set<string>();
     const seenSkillRoots = new Set<string>();
@@ -29,6 +30,7 @@ export class DefaultSkillLocator implements SkillLocator {
         const canonicalSkillFile = await this.fs.realpath(file.filePath);
         if (seenCanonicalSkillFiles.has(canonicalSkillFile)) continue;
         seenCanonicalSkillFiles.add(canonicalSkillFile);
+        if (canonicalSkillFile.startsWith(synced)) file.editable = false;
         files.push(file);
       }
     }

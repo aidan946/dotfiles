@@ -529,8 +529,8 @@ width = {{ ternary 0.95 0.65 .laptop }}
 
 [window_rule.match]
 app_id = "^([Dd]iscord|vesktop)$"
-# Main window only ("… - Discord", or "Discord"/"Vesktop" while loading), so popouts stay out.
-title = "(Discord|Vesktop)$"
+# Match by app ID and exclude windows handled by the popout rule below.
+title = "^(?!.*Popout)"
 
 [[window_rule]]
 default_floating = true
