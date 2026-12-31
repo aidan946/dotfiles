@@ -1,0 +1,17 @@
+# Drop-down terminal, opened with `kitten quick-access-terminal`.
+# It is a layer above the workspaces, so the compositor never has to move it.
+{{- if .laptop }}
+edge top
+lines 660px
+margin_top 10
+margin_left 226
+margin_right 226
+{{- else }}
+# A fixed size, because the two monitors have different widths.
+edge center-sized
+columns 1400px
+lines 790px
+{{- end }}
+background_opacity 0.90
+# Let a click on another window take the keyboard.
+focus_policy on-demand

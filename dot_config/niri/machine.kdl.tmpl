@@ -1,0 +1,40 @@
+layout {
+    gaps {{ ternary 6 8 .laptop }}
+{{- if not .laptop }}
+    center-focused-column "on-overflow"
+{{- end }}
+}
+
+{{- if .laptop }}
+
+// Keep unfocused windows solid so the integrated GPU has less to blend and blur.
+// The tray bridge stays hidden by its own rule.
+window-rule {
+    match is-active=false
+    exclude app-id="^xembedsniproxy$"
+    opacity 1.0
+}
+
+// Blur only the wallpaper behind tiled windows. Blurring what is really behind them is
+// redone every frame while switching workspaces, which the integrated GPU can't keep up with.
+window-rule {
+    background-effect {
+        xray true
+    }
+}
+
+window-rule {
+    match is-floating=true
+    background-effect {
+        xray false
+    }
+}
+{{- end }}
+{{- if not .laptop }}
+
+binds {
+    Mod+Alt+1 { set-column-width "33.333%"; }
+    Mod+Alt+2 { set-column-width "50%"; }
+    Mod+Alt+3 { set-column-width "66.667%"; }
+}
+{{- end }}

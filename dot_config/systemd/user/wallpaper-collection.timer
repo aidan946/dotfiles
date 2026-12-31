@@ -1,8 +1,8 @@
-# Start with either shell, then check on the half hour. Every collection boundary falls on this schedule.
+# Start with the desktop shell, then check on the half hour.
 # No After= on the shells: a timer comes before timers.target, so that would be an ordering cycle.
 # The service it starts is ordered after them instead.
 [Unit]
-PartOf=noctalia.service dms-mango.service
+PartOf=noctalia.service dms-mango.service dms-niri.service
 
 [Timer]
 AccuracySec=1s
@@ -10,4 +10,4 @@ OnActiveSec=5s
 OnCalendar=*-*-* *:00,30:00
 
 [Install]
-WantedBy=noctalia.service dms-mango.service
+WantedBy=noctalia.service dms-mango.service dms-niri.service

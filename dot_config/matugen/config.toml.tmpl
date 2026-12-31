@@ -1,0 +1,12 @@
+# Extra wallpaper palettes for Dux, which runs these after its own templates.
+# Noctalia writes the same files from ~/.config/noctalia/config.toml.
+[config]
+
+[templates.obsidian_personal]
+input_path = "{{ .chezmoi.homeDir }}/.config/matugen/templates/obsidian.css"
+output_path = "{{ .chezmoi.homeDir }}/obsidian/personal/.obsidian/snippets/noctalia-palette.css"
+
+# Matugen reads the same syntax here, so both shells share one template.
+[templates.sloth_launcher]
+input_path = "{{ .chezmoi.homeDir }}/.config/noctalia/templates/sloth-launcher.toml"
+output_path = "{{ .chezmoi.homeDir }}/.config/sloth-launcher/colors.toml"

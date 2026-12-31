@@ -1,0 +1,3 @@
+# Retired files, deleted from the home directory on apply.
+.config/systemd/user/emacs-notes.service
+.local/libexec/dotfiles/open-capture

@@ -7,6 +7,7 @@
 - Reproduce bugs where practical. Add a focused regression test when cheap, run the relevant checks and report what remains unverified.
 - Keep small tasks in one session. When delegation is permitted and worthwhile, split independent investigations or request a fresh read-only review. Give each writer exclusive files and verify the combined result.
 - For recurring mistakes, suggest a durable fix such as a test, type or project rule.
+- Toolchains and dev tools are managed by mise. Use mise-managed tools/commands.
 
 Shared skills live in ~/.agents/skills/<name>/SKILL.md. If a requested skill is missing from the client menu, read its file directly when available. Use recall, grilling, teach, handoff and reflect only on request.
 

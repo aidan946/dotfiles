@@ -1,4 +1,5 @@
 {{- $bin := joinPath .chezmoi.homeDir ".local/libexec/dotfiles" -}}
+{{- $sloth := joinPath .chezmoi.homeDir ".cargo/bin/sloth_launcher_msg" -}}
 [animation.dim_unfocused]
 dim = 0.08
 
@@ -201,10 +202,6 @@ repeat = false
 action = "scratchpad-toggle music"
 repeat = false
 
-[keybinds."Mod+N"]
-action = "scratchpad-toggle notes"
-repeat = false
-
 [keybinds."Mod+O"]
 action = "overview-toggle"
 repeat = false
@@ -250,9 +247,21 @@ repeat = false
 action = "spawn noctalia msg wallpaper-next"
 repeat = false
 
+{{- if stat $sloth }}
+
+[keybinds."Mod+Shift+Space"]
+action = "spawn noctalia msg panel-toggle launcher"
+repeat = false
+
+[keybinds."Mod+Space"]
+action = "spawn {{ $sloth }}"
+repeat = false
+{{- else }}
+
 [keybinds."Mod+Space"]
 action = "spawn noctalia msg panel-toggle launcher"
 repeat = false
+{{- end }}
 
 [keybinds."Mod+T"]
 action = "spawn kitty"
@@ -331,6 +340,14 @@ blur_optimized = false
 
 [layer_rule.match]
 namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+
+[[layer_rule]]
+blur = true
+blur_ignore_alpha = 0.5
+blur_optimized = false
+
+[layer_rule.match]
+namespace = "^sloth-launcher$"
 {{- if not .laptop }}
 
 # The cached wallpaper blur ignores scratchpad dim_behind, so the bar's capsule
@@ -403,11 +420,6 @@ name = "scratch"
 hide_when_empty = true
 name = "terminal"
 spawn_when_empty = "kitty --class kitty-dropdown -o background_opacity=0.90"
-
-[[scratchpad]]
-hide_when_empty = true
-name = "notes"
-spawn_when_empty = "{{ $bin }}/open-capture"
 
 [[scratchpad]]
 hide_when_empty = true
@@ -549,16 +561,6 @@ y = 20
 [window_rule.match]
 app_id = "^([Dd]iscord|vesktop)$"
 title = "Popout"
-
-[[window_rule]]
-default_scratchpad = "notes"
-
-[window_rule.default_floating_size]
-height = 0.35
-width = {{ ternary 0.55 0.35 .laptop }}
-
-[window_rule.match]
-app_id = "^emacs-notes$"
 
 [[window_rule]]
 blur = true

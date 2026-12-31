@@ -1,0 +1,8 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Enable our bar button and leave every other plugin's settings alone. */ -}}
+{{- $cur := dict -}}
+{{- if .chezmoi.stdin }}{{ $cur = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $button := get $cur "settingsButton" | default dict -}}
+{{- $_ := set $button "enabled" true -}}
+{{- $_ := set $cur "settingsButton" $button -}}
+{{ toPrettyJson $cur }}

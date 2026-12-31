@@ -1,5 +1,5 @@
 #!/bin/bash
-# Add (start) or remove (stop) the Dux colour import in GTK CSS while the mango shell runs.
+# Add (start) or remove (stop) the Dux colour import in GTK CSS.
 set -eu
 for dir in "${XDG_CONFIG_HOME:-$HOME/.config}"/gtk-{3,4}.0; do
   css="$dir/gtk.css"
@@ -18,7 +18,7 @@ for dir in "${XDG_CONFIG_HOME:-$HOME/.config}"/gtk-{3,4}.0; do
       END {
         for (i = 0; i <= NR; i++) {
           if (i > 0) print lines[i]
-          if (i == lastImport) print "@import url(\"dank-colors.css\"); /* dms-mango */"
+          if (i == lastImport) print "@import url(\"dank-colors.css\"); /* Dux Shell */"
         }
       }
     ' "$css" > "$tmp"

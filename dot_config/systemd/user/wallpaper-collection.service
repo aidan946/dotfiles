@@ -3,7 +3,7 @@
 # The shell's IPC can lag its readiness at login; retry rather than fail.
 StartLimitIntervalSec=60
 StartLimitBurst=5
-After=noctalia.service dms-mango.service
+After=noctalia.service dms-mango.service dms-niri.service
 
 [Service]
 Type=oneshot

@@ -1,6 +1,6 @@
 {{- $font := (index .machines .machine).uiFontSize -}}
 #!/bin/bash
-# Run before Noctalia or Dux starts, to undo what iNiR sets on niri.
+# Set the shared cursor, icons and fonts before Noctalia or Dux starts.
 set -eu
 interface=/org/gnome/desktop/interface
 dconf write $interface/color-scheme "'prefer-dark'"
@@ -25,7 +25,4 @@ for dir in "$HOME"/.config/gtk-{3,4}.0; do
   gtk gtk-font-name "Inter {{ $font }}"
   gtk gtk-cursor-theme-name Bibata-Modern-Classic
   gtk gtk-cursor-theme-size 20
-  if grep -qs 'iNiR theming' "$dir/gtk.css"; then
-    echo '@import url("noctalia.css");' > "$dir/gtk.css"
-  fi
 done

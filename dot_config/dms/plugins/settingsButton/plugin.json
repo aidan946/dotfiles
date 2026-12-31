@@ -1,0 +1,12 @@
+{
+  "id": "settingsButton",
+  "name": "Settings button",
+  "description": "Opens Dux settings from the bar.",
+  "version": "1.0.0",
+  "author": "Aidan",
+  "type": "widget",
+  "capabilities": ["dankbar-widget"],
+  "component": "./SettingsButton.qml",
+  "icon": "settings",
+  "permissions": []
+}

@@ -14,23 +14,13 @@
 // Borders and the focus ring follow that shape instead of filling in behind
 // the window: a see-through app that draws its own title bar stays see-through.
 window-rule {
-    geometry-corner-radius 16
+    geometry-corner-radius 12
     clip-to-geometry true
     draw-border-with-background false
     background-effect {
         blur true
         xray false
     }
-}
-
-// iNiR Settings as a window (iRiS "iNiR Settings", Material and Waffle "Settings — iNiR"): two thirds of the screen,
-// room for the sidebar beside a page that keeps its answers in a column, instead of half a column. The shell and the
-// Settings window carry app id "inir-settings" (its desktop entry and icon), the welcome "inir"; org.quickshell is what
-// a shell older than that carries.
-window-rule {
-    match app-id=r#"^(inir|inir-settings|org\.quickshell)$"# title="^iNiR Settings$"
-    match app-id=r#"^(inir|inir-settings|org\.quickshell)$"# title="^Settings — iNiR$"
-    default-column-width { proportion 0.66667; }
 }
 
 // Gaming surfaces: avoid client clipping so fullscreen games remain eligible
@@ -65,6 +55,27 @@ window-rule {
 window-rule {
     match title=r#"(?i)^picture.in.picture$"#
     open-floating true
+    open-focused false
+    default-column-width { fixed 480; }
+    default-window-height { fixed 270; }
+    default-floating-position x=20 y=20 relative-to="bottom-right"
+}
+
+// File choosers and authentication dialogs open above the current window.
+window-rule {
+    match title=r#"^(Open File|Open Files|Open Folder|Select Folder|Choose File|Save File|Save As|Authentication Required|Authenticate)$"#
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 680; }
+}
+
+window-rule {
+    match app-id=r#"(?i)^(discord|vesktop)$"# title="Popout"
+    open-floating true
+    open-focused false
+    default-column-width { fixed 640; }
+    default-window-height { fixed 360; }
+    default-floating-position x=20 y=20 relative-to="bottom-right"
 }
 
 window-rule {
@@ -72,6 +83,7 @@ window-rule {
     open-floating true
     open-focused false
     default-floating-position x=10 y=10 relative-to="bottom-right"
+    block-out-from "screen-capture" kind="hide"
 }
 
 // KDE's XEmbed→SNI bridge exposes a transient X11 window during tray watcher
@@ -85,26 +97,3 @@ window-rule {
     border { off; }
     shadow { off; }
 }
-
-// ── Privacy: block password managers from screen capture ────────────────────
-// Uncomment the block below to hide these apps during screencasts.
-// /-window-rule {
-//     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
-//     match app-id=r#"^org\.gnome\.World\.Secrets$"#
-//     block-out-from "screen-capture"
-// }
-
-// ── Floating apps ───────────────────────────────────────────────────────────
-// Apps that work better as floating windows.
-// window-rule {
-//     match app-id="pavucontrol"
-//     open-floating true
-// }
-// window-rule {
-//     match app-id="nm-connection-editor"
-//     open-floating true
-// }
-// window-rule {
-//     match app-id=r#"^org\.gnome\.Calculator$"#
-//     open-floating true
-// }

@@ -2,7 +2,7 @@
 # Started by mango's exec_once; the session target lives as long as the compositor.
 set -eu
 dbus-update-activation-environment --systemd --all
-systemctl --user start --no-block mango-session.target emacs.service emacs-notes.service
+systemctl --user start --no-block mango-session.target emacs.service sloth-launcher.service
 trap 'systemctl --user stop --no-block mango-session.target' EXIT
 trap 'exit 0' HUP INT TERM
 # The compositor closes its IPC stream when the session ends.

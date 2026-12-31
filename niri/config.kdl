@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// iNiR — Niri Compositor Configuration
+// Niri configuration
 // ─────────────────────────────────────────────────────────────────────────────
 //
 // This config is split into modular files under config.d/ so you can edit
@@ -11,9 +11,9 @@
 //   40  Environment variables (Qt, XDG, theming)
 //   50  Processes spawned at login
 //   60  Animations (spring physics tuning)
-//   70  Key bindings (iNiR shell + window management)
-//   80  Layer rules (backdrop surfaces for iNiR panels)
-//   90  Your personal overrides (never touched by updates)
+//   70  Key bindings (Dux Shell + window management)
+//   80  Layer rules (Dux wallpaper and blur)
+//   90  Personal overrides
 //
 // Docs: https://niri-wm.github.io/niri/Configuration:-Introduction
 // KDL format: https://kdl.dev
@@ -24,7 +24,7 @@
 // Restart apps after toggling this.
 prefer-no-csd
 
-// Hide the built-in hotkey cheatsheet on startup (iNiR has its own: Mod+/).
+// Hide the built-in hotkey cheatsheet on startup (Mod+/ opens the Dux cheatsheet).
 hotkey-overlay {
     skip-at-startup
 }
@@ -36,7 +36,6 @@ debug {
 }
 
 // Where native Niri screenshots land (Print key).
-// iNiR's region selector (Mod+Shift+S) uses its own path.
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 // ── Modular includes ────────────────────────────────────────────────────────
@@ -50,6 +49,10 @@ include "config.d/70-binds.kdl"
 include "config.d/80-layer-rules.kdl"
 include "config.d/90-user-extra.kdl"
 
-include optional=true "noctalia.kdl"
-
 include optional=true "outputs.kdl"
+include optional=true "machine.kdl"
+
+// Keep the local fallback palette below the layout defaults and give Dux the last word.
+include optional=true "noctalia.kdl"
+include optional=true "dms/colors.kdl"
+include optional=true "dms/windowrules.kdl"

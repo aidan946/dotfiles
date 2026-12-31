@@ -1,0 +1,8 @@
+# Written by Noctalia and Dux: edit ~/.config/noctalia/templates/sloth-launcher.toml instead.
+panel = "{{colors.surface_container_low.default.hex}}"
+selected = "{{colors.primary_container.default.hex}}"
+primary = "{{colors.primary.default.hex}}"
+outline = "{{colors.outline_variant.default.hex}}"
+text = "{{colors.on_surface.default.hex}}"
+description = "{{colors.on_surface_variant.default.hex}}"
+hint = "{{colors.outline.default.hex}}"

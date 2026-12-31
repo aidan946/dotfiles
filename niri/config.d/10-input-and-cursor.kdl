@@ -1,0 +1,60 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// 10 — Input devices, gestures & cursor
+// ─────────────────────────────────────────────────────────────────────────────
+// Docs: https://niri-wm.github.io/niri/Configuration:-Input
+//
+// Omitting a setting leaves it at the libinput / Niri default.
+// All values here are applied live — no restart needed.
+// ─────────────────────────────────────────────────────────────────────────────
+
+input {
+    keyboard {
+        xkb {
+            layout "au"
+            options "caps:escape"
+        }
+
+        // Enable numlock at login.
+        numlock
+
+        // How quickly held keys start repeating (ms) and how fast (chars/s).
+        repeat-delay 200
+        repeat-rate 40
+    }
+
+    touchpad {
+        tap
+        tap-button-map "left-right-middle"
+
+        natural-scroll
+        scroll-factor 0.5
+        drag-lock
+        // Keep the touchpad active while typing, as in Umbriel.
+        accel-speed 0.0
+    }
+
+    mouse {
+        // "flat" = raw movement, "adaptive" = acceleration curve.
+        accel-profile "flat"
+    }
+
+    // "Mod" = Super on bare metal, Alt inside a nested Niri window.
+    mod-key "Super"
+    mod-key-nested "Alt"
+
+    focus-follows-mouse
+}
+
+// ── Gestures ────────────────────────────────────────────────────────────────
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+// ── Cursor theme ────────────────────────────────────────────────────────────
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 20
+    hide-when-typing
+}

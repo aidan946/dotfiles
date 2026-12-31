@@ -1,0 +1,9 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// 90 — Personal overrides
+// ─────────────────────────────────────────────────────────────────────────────
+// Loaded after the other config.d files, so scalar values set here win.
+// ─────────────────────────────────────────────────────────────────────────────
+
+binds {
+    Mod+X hotkey-overlay-title="Emacs (client)" { spawn "emacsclient" "--create-frame" "--no-wait"; }
+}

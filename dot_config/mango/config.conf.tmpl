@@ -175,7 +175,6 @@ tag_rule=id:{{ $id }},monitor_name:DP-2,layout_name:dwindle
 {{ end -}}
 {{ end }}
 window_rule=is_named_scratchpad:1,width:{{ ternary 0.85 0.6 .laptop }},height:0.55{{ if .laptop }},offset_y:-100{{ end }},app_id:^kitty-dropdown$
-window_rule=is_named_scratchpad:1,width:{{ ternary 0.55 0.35 .laptop }},height:0.35,app_id:^emacs-notes$
 # Main window only; popouts ("Discord Popout" when they open) float pinned instead.
 window_rule=is_named_scratchpad:1,width:{{ ternary 0.88 0.65 .laptop }},height:0.88,app_id:^([Dd]iscord|vesktop)$,title:(Discord|Vesktop)$
 window_rule=is_floating:1,is_global:1,offset_x:100,offset_y:100,width:640,height:360,app_id:^([Dd]iscord|vesktop)$,title:Popout
@@ -203,7 +202,8 @@ bind=CTRL,Print,spawn,dms screenshot window
 bind=SUPER+SHIFT,Escape,spawn,dms ipc call powermenu toggle
 bind=SUPER,b,spawn,zen-browser
 bind=SUPER,e,spawn,dfiles
-bind=SUPER,space,spawn,dms ipc call spotlight toggle
+bind=SUPER,space,spawn,{{ $bin }}/open-sloth-launcher
+bind=SUPER+SHIFT,space,spawn,dms ipc call spotlight toggle
 bind=SUPER,x,spawn,emacsclient --create-frame --no-wait
 bind=SUPER,q,killclient,
 bind=SUPER,Escape,spawn,dms ipc call lock lock
@@ -296,7 +296,6 @@ bind=SUPER+CTRL,Return,restore_minimized
 bind=SUPER,i,minimized,
 bind=SUPER+SHIFT,i,restore_minimized
 bind=SUPER,BackSpace,toggle_named_scratchpad,kitty-dropdown,none,kitty --class kitty-dropdown -o background_opacity=0.90
-bind=SUPER,n,toggle_named_scratchpad,emacs-notes,none,{{ $bin }}/open-capture
 bind=SUPER,d,toggle_named_scratchpad,vesktop,none,vesktop
 bind=SUPER,m,toggle_named_scratchpad,spotify,none,spotify
 bind=SUPER+SHIFT,n,spawn,emacsclient -cn {{ .chezmoi.homeDir }}/obsidian/personal/Inbox.md

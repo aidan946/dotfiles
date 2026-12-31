@@ -2,8 +2,7 @@
 // 40 — Environment variables
 // ─────────────────────────────────────────────────────────────────────────────
 // These are set for every process spawned by Niri (including spawn-at-startup
-// and keybind commands). They are NOT inherited by TTY/SSH sessions — for
-// those, iNiR's setup writes equivalent exports into ~/.bashrc / fish conf.d.
+// and keybind commands).
 // ─────────────────────────────────────────────────────────────────────────────
 
 environment {
@@ -27,7 +26,6 @@ environment {
     QT_LOGGING_RULES "quickshell.dbus.properties=false"
 
     // Qt theming: "kde" reads colors from kdeglobals (requires plasma-integration).
-    // If plasma-integration is not installed, iNiR's setup patches this to "qt6ct".
     QT_QPA_PLATFORMTHEME "kde"
 
     // Darkly is a modern Qt style that follows kdeglobals color schemes.

@@ -1,0 +1,25 @@
+[Unit]
+Description=Dux Modular Shell for Niri
+PartOf=niri.service
+Requisite=niri.service
+After=niri.service
+Before=tray.target
+Wants=mango-kde-colors.path wallpaper-collection.timer
+
+[Service]
+Type=notify
+Environment=QS_DISABLE_CRASH_HANDLER=1
+ExecStartPre=-%h/.local/libexec/dotfiles/desktop-settings
+ExecStartPre=%h/.local/libexec/dotfiles/mango-gtk-colors start
+ExecStart=/usr/bin/dms run --session
+ExecStartPost=-%h/.local/libexec/dotfiles/mango-kde-colors dux
+ExecReload=/usr/bin/kill -USR1 $MAINPID
+ExecStopPost=%h/.local/libexec/dotfiles/mango-gtk-colors stop
+ExecStopPost=-%h/.local/libexec/dotfiles/mango-kde-colors noctalia
+LimitNOFILE=16384:infinity
+Restart=on-failure
+RestartForceExitStatus=TEMPFAIL
+SuccessExitStatus=TEMPFAIL
+RestartSec=1.23
+TimeoutStartSec=90s
+TimeoutStopSec=10s

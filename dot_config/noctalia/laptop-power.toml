@@ -1,0 +1,5 @@
+[hooks]
+started = "~/.local/libexec/dotfiles/laptop-power-profile"
+battery_charging = "~/.local/libexec/dotfiles/laptop-power-profile"
+battery_plugged = "~/.local/libexec/dotfiles/laptop-power-profile"
+battery_discharging = "~/.local/libexec/dotfiles/laptop-power-profile"

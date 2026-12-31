@@ -19,7 +19,8 @@ Edit the files in this repository and run `chezmoi apply`, using `chezmoi diff` 
 | `.chezmoidata/` | Theme palettes, per machine values, and the package list |
 | `.chezmoitemplates/` | Environment variables and aliases, written out for each shell |
 | `.chezmoiscripts/` | Package installs, systemd reloads, desktop settings and macOS defaults |
-| `dot_local/libexec/dotfiles/` | Session and wallpaper scripts used by mango, umbriel and Noctalia |
+| `dot_local/libexec/dotfiles/` | Session, launcher and wallpaper scripts used by the desktops and shells |
+| `doom/`, `niri/`, `nvim/`, `zed/` | Configs symlinked into `~/.config`, so edits are live |
 | `dot_config/systemd/user/` | Units for the shells, Emacs and wallpaper rotation |
 
 ## Coding agents

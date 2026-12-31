@@ -10,7 +10,7 @@ if [ "$1" = dux ]; then
   [ "$(jq -r .isLightMode "$session" 2>/dev/null)" != true ] || scheme=DankMatugenLight
 fi
 [ -f "$schemes/$scheme.colors" ] || exit 0
-# The compositor is already gone when this runs at the end of a mango session.
+# This also runs during session teardown, when the compositor may be gone.
 export QT_QPA_PLATFORM=offscreen
 # Plasma skips a scheme that is already active, even if its colours changed.
 plasma-apply-colorscheme BreezeDark >/dev/null

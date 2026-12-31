@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+if systemd-ac-power; then
+    profile=performance
+else
+    status=$?
+    [ "$status" -eq 1 ] || exit "$status"
+    profile=balanced
+fi
+
+current=$(powerprofilesctl get)
+if [ "$current" != "$profile" ]; then
+    powerprofilesctl set "$profile"
+fi

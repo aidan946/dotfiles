@@ -1,7 +1,6 @@
 # Repository files, not targets. nvim, doom, zed and niri are symlinked into ~/.config.
 README.md
 AGENTS.md
-THIRD_PARTY_LICENSES.md
 doom
 niri
 nvim
@@ -12,6 +11,7 @@ zed
 .config/dms
 .config/fontconfig
 .config/mango
+.config/matugen
 .config/niri
 .config/noctalia
 .config/spotify-flags.conf
@@ -28,6 +28,8 @@ zed
 {{ end }}
 
 {{ if not .laptop }}
+.config/noctalia/laptop-power.toml
+.local/libexec/dotfiles/laptop-power-profile
 .local/libexec/dotfiles/toggle-focus-mode
 {{ end }}
 

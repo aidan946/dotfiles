@@ -1,0 +1,2 @@
+// Dux and Sloth are started by niri.service.
+spawn-sh-at-startup "command -v niri-focused-booster >/dev/null 2>&1 && [ -r /sys/fs/cgroup/dmem.capacity ] && exec niri-focused-booster"

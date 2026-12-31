@@ -5,6 +5,7 @@
 set -euo pipefail
 shopt -s nullglob nocaseglob
 library={{ .wallpaperDirectory | squote }}
+fallback={{ joinPath .chezmoi.workingTree "wallpaper/space.png" | squote }}
 images() {
   for f in "$1"/*.{jpg,jpeg,png,webp}; do
     if [ -r "$f" ]; then realpath -- "$f"; fi
@@ -30,15 +31,20 @@ if systemctl --user is-active --quiet noctalia.service; then
     noctalia msg config-set wallpaper.directory "$value"
   fi
   if [ ! -r "$(noctalia msg wallpaper-get)" ]; then
-    noctalia msg wallpaper-set {{ joinPath .chezmoi.workingTree "wallpaper/space.png" | squote }}
+    noctalia msg wallpaper-set "$fallback"
   fi
-elif systemctl --user is-active --quiet dms-mango.service; then
+elif systemctl --user is-active --quiet dms-mango.service dms-niri.service; then
   # Dux rotates within the folder of the current wallpaper, so move it into
   # the new folder by setting one of its images.
   current=$(dms ipc call wallpaper get)
-  [ "$(dirname -- "$current")" != "$dir" ] || exit 0
+  if [ -r "$current" ] && [ "$(dirname -- "$current")" = "$dir" ]; then
+    exit 0
+  fi
   file=$(images "$dir" | grep -vxF -- "$current" | shuf -n 1 || true)
-  [ -n "$file" ] || exit 0
+  if [ -z "$file" ]; then
+    [ ! -r "$current" ] || exit 0
+    file=$fallback
+  fi
   result=$(dms ipc call wallpaper set "$file")
   if [[ "$result" == ERROR:* ]]; then
     printf '%s\n' "$result" >&2

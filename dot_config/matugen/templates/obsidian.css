@@ -1,0 +1,51 @@
+/* Wallpaper colours for AnuPpuccin, through the theme's own palette variables, so
+   its callouts, rainbow folders, tabs and tags follow along. Dark mode only.
+   Noctalia's version is noctalia/templates/obsidian.css. Dux gives user templates no
+   terminal colours as RGB, so the accents turn its error colour around the hue wheel. */
+body.theme-dark {
+  --ctp-custom-crust: {{colors.surface_container_lowest.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-mantle: {{colors.surface.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-base: {{colors.surface_container_low.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-surface0: {{colors.surface_container_high.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-surface1: {{colors.surface_container_highest.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-surface2: {{colors.outline_variant.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-overlay0: {{colors.outline.dark.rgb | lighten: -12.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-overlay1: {{colors.outline.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-overlay2: {{colors.outline.dark.rgb | lighten: 8.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-subtext0: {{colors.on_surface_variant.dark.rgb | lighten: -6.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-subtext1: {{colors.on_surface_variant.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-text: {{colors.on_surface.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+
+  --ctp-custom-rosewater: {{colors.primary_fixed.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-flamingo: {{colors.tertiary_fixed.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-lavender: {{colors.secondary.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-sapphire: {{colors.primary.dark.rgb | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-red: {{colors.error.dark.rgb | saturate: -30.0, "hsl" | lighten: 3.0 | set_hue: 355.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-maroon: {{colors.error.dark.rgb | saturate: -30.0, "hsl" | lighten: 10.0 | set_hue: 355.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-peach: {{colors.error.dark.rgb | saturate: -30.0, "hsl" | lighten: 10.0 | set_hue: 22.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-yellow: {{colors.error.dark.rgb | saturate: -30.0, "hsl" | lighten: 10.0 | set_hue: 60.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-green: {{colors.error.dark.rgb | saturate: -30.0, "hsl" | lighten: 10.0 | set_hue: 136.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-teal: {{colors.error.dark.rgb | saturate: -30.0, "hsl" | lighten: 3.0 | set_hue: 189.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-sky: {{colors.error.dark.rgb | saturate: -30.0, "hsl" | lighten: 10.0 | set_hue: 189.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-blue: {{colors.error.dark.rgb | saturate: -30.0, "hsl" | lighten: 10.0 | set_hue: 216.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-mauve: {{colors.error.dark.rgb | saturate: -30.0, "hsl" | lighten: 3.0 | set_hue: 284.0 | replace: "rgb(", "" | replace: ")", ""}};
+  --ctp-custom-pink: {{colors.error.dark.rgb | saturate: -30.0, "hsl" | lighten: 10.0 | set_hue: 284.0 | replace: "rgb(", "" | replace: ")", ""}};
+
+  /* Links, buttons and selections. */
+  --ctp-accent: var(--ctp-custom-sapphire);
+  --accent-h: {{colors.primary.dark.hue}};
+  --accent-s: {{colors.primary.dark.saturation}}%;
+  --accent-l: {{colors.primary.dark.lightness}}%;
+  /* Obsidian lightens links from the accent, which washes them out to near white. */
+  --text-accent: {{colors.primary.dark.hex}};
+}
+
+/* Headings step through the wallpaper's three main colours. */
+body.theme-dark.anp-header-color-toggle :is(.app-container, .print) {
+  --h1-color: {{colors.primary.dark.hex}};
+  --h2-color: {{colors.tertiary.dark.hex}};
+  --h3-color: {{colors.secondary.dark.hex}};
+  --h4-color: {{colors.primary.dark.hex}};
+  --h5-color: {{colors.tertiary.dark.hex}};
+  --h6-color: {{colors.secondary.dark.hex}};
+}

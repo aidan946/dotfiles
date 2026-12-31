@@ -180,6 +180,10 @@ community_ids = ["discord", "heroiclauncher", "prismlauncher", "qbittorrent", "h
 input_path = "{{ .chezmoi.homeDir }}/.config/noctalia/templates/obsidian.css"
 output_path = "{{ .chezmoi.homeDir }}/obsidian/personal/.obsidian/snippets/noctalia-palette.css"
 
+[theme.templates.user.sloth_launcher]
+input_path = "{{ .chezmoi.homeDir }}/.config/noctalia/templates/sloth-launcher.toml"
+output_path = "{{ .chezmoi.homeDir }}/.config/sloth-launcher/colors.toml"
+
 [wallpaper]
 directory = {{ .wallpaperDirectory | quote }}
 transition = ["fade"]

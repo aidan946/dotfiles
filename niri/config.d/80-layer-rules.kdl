@@ -1,0 +1,39 @@
+// Put the Dux wallpaper behind windows and workspaces in Niri's overview.
+layer-rule {
+    match namespace="^quickshell$"
+    match namespace="^dms:blurwallpaper$"
+    place-within-backdrop true
+}
+layer-rule {
+    match namespace="^dms:notification-popup$"
+    block-out-from "screencast" kind="hide"
+    // At 1.25 scale the blurred area rounds up to a pixel wider than the card. Blur
+    // what is really underneath, not the wallpaper, so that pixel blends in.
+    background-effect {
+        xray false
+    }
+}
+// Kitty's drop-down terminal. Niri can't clip layers, so its corners stay square.
+layer-rule {
+    match namespace="^kitty-quick-access$"
+    background-effect {
+        blur true
+        xray false
+    }
+    shadow {
+        on
+    }
+}
+// Sloth Launcher asks for blur behind its panel by itself. X-ray shows the blurred
+// wallpaper through it, not the windows behind.
+layer-rule {
+    match namespace="^sloth-launcher$"
+    background-effect {
+        xray false
+    }
+}
+blur {
+    passes 4
+    offset 4.5
+}
+
