@@ -1,5 +1,5 @@
 {{- $bin := joinPath .chezmoi.homeDir ".local/libexec/dotfiles" -}}
-{{- $sloth := joinPath .chezmoi.homeDir ".cargo/bin/sloth_launcher_msg" -}}
+{{- $sloth := joinPath .chezmoi.homeDir ".local/bin/sloth_launcher_msg" -}}
 [animation.dim_unfocused]
 dim = 0.08
 
@@ -75,7 +75,7 @@ accel_profile = "flat"
 {{- if .laptop }}
 
 [input.touchpad]
-disable_while_typing = true
+disable_while_typing = false
 left_handed = false
 natural_scroll = true
 scroll_factor = 0.5

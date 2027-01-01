@@ -3,10 +3,10 @@
 Description=Sloth Launcher - app launcher daemon
 PartOf=graphical-session.target niri.service umbriel-session.target
 After=graphical-session.target niri.service
-ConditionPathExists=%h/.cargo/bin/sloth_launcher
+ConditionPathExists=%h/.local/bin/sloth_launcher
 
 [Service]
-ExecStart=%h/.cargo/bin/sloth_launcher
+ExecStart=%h/.local/bin/sloth_launcher
 Restart=on-failure
 # Apps it launched stay open when it is stopped or restarted.
 KillMode=process

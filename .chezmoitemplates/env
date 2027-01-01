@@ -10,7 +10,7 @@
 {{- if eq .ctx.chezmoi.os "linux" -}}
 {{-   $vars = concat $vars (list (list "XCURSOR_THEME" "Bibata-Modern-Classic")) -}}
 {{- end -}}
-{{- $path := list "$HOME/.local/bin" "$HOME/.config/emacs/bin" "$HOME/.local/share/mise/shims" -}}
+{{- $path := list "$HOME/.local/bin" "$HOME/.config/emacs/bin" "$HOME/.local/share/mise/shims" "$HOME/.blood/bin" -}}
 {{- if eq .ctx.chezmoi.os "darwin" -}}
 {{-   $path = prepend $path "/opt/homebrew/opt/llvm/bin" -}}
 {{- end -}}

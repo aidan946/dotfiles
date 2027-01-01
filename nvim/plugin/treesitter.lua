@@ -72,12 +72,31 @@ local parsers = {
   'zig',
 }
 
-require('nvim-treesitter').install(parsers)
+-- Blood is not in nvim-treesitter's built-in parser list yet.
+vim.api.nvim_create_autocmd('User', {
+  pattern = 'TSUpdate',
+  callback = function()
+    require('nvim-treesitter.parsers').blood = {
+      install_info = {
+        url = 'https://github.com/anomalyco/tree-sitter-blood',
+      },
+    }
+  end,
+})
+
+require('nvim-treesitter.parsers').blood = {
+  install_info = {
+    url = 'https://github.com/anomalyco/tree-sitter-blood',
+  },
+}
+
+require('nvim-treesitter').install(vim.list_extend(vim.deepcopy(parsers), { 'blood' }))
 
 local filetypes = {}
-for _, lang in ipairs(parsers) do
+for _, lang in ipairs(vim.list_extend(vim.deepcopy(parsers), { 'blood' })) do
   vim.list_extend(filetypes, vim.treesitter.language.get_filetypes(lang))
 end
+table.insert(filetypes, 'blood')
 
 vim.api.nvim_create_autocmd('FileType', {
   pattern = filetypes,

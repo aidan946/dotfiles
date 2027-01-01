@@ -1,6 +1,6 @@
 #!/bin/bash
 
-sloth="$HOME/.cargo/bin/sloth_launcher_msg"
+sloth="$HOME/.local/bin/sloth_launcher_msg"
 
 # Ask a running launcher first. Starting the service on every press can hit
 # systemd's restart limit when a development build is already running.

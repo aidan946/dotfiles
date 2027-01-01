@@ -9,6 +9,10 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "1.0.0 - 2.0.0"
     },
+    "blood": {
+      "rev": "fa79d83c95e2277689dca683be31bb74a1e2a89c",
+      "src": "https://github.com/anomalyco/blood"
+    },
     "catppuccin": {
       "rev": "0fc09c2756ba025daca0ade5134665cadd78c5c9",
       "src": "https://github.com/catppuccin/nvim"
