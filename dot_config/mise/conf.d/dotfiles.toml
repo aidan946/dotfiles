@@ -5,7 +5,7 @@
 # runtimes needed by the go: and npm: tools below
 go = "latest"
 node = "latest"
-rust = { version = "latest", components = "rust-analyzer" }
+rust = "latest"
 
 # language servers
 expert = "latest"
